@@ -1277,10 +1277,10 @@ html.embed[data-photo]:not(#ph1):not(#ph2):not(#ph3) .view>.vhead :is(h1,.eyebro
 .d-s360:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
 /* Site Asistan içinde: üstte Site Asistan'daki gibi koyu vurgu bandı (her sekmede aynı) */
-html.embed:not(#b1):not(#b2):not(#b3) body{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#000) 0%,var(--accent) 30%,color-mix(in srgb,var(--accent) 55%,var(--bg)) 62%,var(--bg) 100%) top/100% 210px no-repeat,var(--bg)!important}
+html.embed:not([data-pband="sade"]):not(#b1):not(#b2):not(#b3) body{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#000) 0%,var(--accent) 30%,color-mix(in srgb,var(--accent) 55%,var(--bg)) 62%,var(--bg) 100%) top/100% 210px no-repeat,var(--bg)!important}
 html.embed:not(#b1):not(#b2):not(#b3) .embed-nav{background:var(--bg)!important}
 /* Site Asistan ile birebir yumuşak gradyan; saat şeridi boyası gömülüde yok (ikinci şerit görünüyordu) */
-html.embed:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) body{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#000) 0,color-mix(in srgb,var(--accent) 70%,#000) calc(var(--sa-top,0px) + 4px),color-mix(in srgb,var(--accent) 74%,#000) calc(var(--sa-top,0px) + 34px),color-mix(in srgb,var(--accent) 86%,#000) calc(var(--sa-top,0px) + 80px),var(--accent) calc(var(--sa-top,0px) + 130px),color-mix(in srgb,var(--accent) 80%,var(--bg)) calc(var(--sa-top,0px) + 180px),color-mix(in srgb,var(--accent) 58%,var(--bg)) calc(var(--sa-top,0px) + 230px),color-mix(in srgb,var(--accent) 36%,var(--bg)) calc(var(--sa-top,0px) + 280px),color-mix(in srgb,var(--accent) 17%,var(--bg)) calc(var(--sa-top,0px) + 325px),color-mix(in srgb,var(--accent) 5%,var(--bg)) calc(var(--sa-top,0px) + 365px),var(--bg) calc(var(--sa-top,0px) + 400px)) top/100% calc(var(--sa-top,0px) + 400px) no-repeat,var(--bg)!important}
+html.embed:not([data-pband="sade"]):not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) body{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 70%,#000) 0,color-mix(in srgb,var(--accent) 70%,#000) calc(var(--sa-top,0px) + 4px),color-mix(in srgb,var(--accent) 74%,#000) calc(var(--sa-top,0px) + 34px),color-mix(in srgb,var(--accent) 86%,#000) calc(var(--sa-top,0px) + 80px),var(--accent) calc(var(--sa-top,0px) + 130px),color-mix(in srgb,var(--accent) 80%,var(--bg)) calc(var(--sa-top,0px) + 180px),color-mix(in srgb,var(--accent) 58%,var(--bg)) calc(var(--sa-top,0px) + 230px),color-mix(in srgb,var(--accent) 36%,var(--bg)) calc(var(--sa-top,0px) + 280px),color-mix(in srgb,var(--accent) 17%,var(--bg)) calc(var(--sa-top,0px) + 325px),color-mix(in srgb,var(--accent) 5%,var(--bg)) calc(var(--sa-top,0px) + 365px),var(--bg) calc(var(--sa-top,0px) + 400px)) top/100% calc(var(--sa-top,0px) + 400px) no-repeat,var(--bg)!important}
 html.embed body::before{display:none!important}
 :root.embed:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7) #v-alisveris :is(form,.shop-add) button[type=submit],:root.embed:not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7) #shopAdd{background:var(--accent)!important;color:var(--on-accent,#fff)!important;opacity:1!important;text-transform:none!important;letter-spacing:0!important;font-weight:800!important}
 /* Site Asistan içinde: beyaz parlama/hale yok (gradyan bandın üstünde "patlama" gibi görünüyordu). Kabarık öğeler yalnız alttan koyu gölge,
@@ -1384,6 +1384,12 @@ html.embed:not(#b1):not(#b2):not(#b3):not(#b4) .vhead .vhead-actions .btn:not(.p
 
 /* Site Asistan sa-v486 · tarihli yeni gelen görevde "Yeni" etiketi */
 .task .pill.newp{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:.02em;vertical-align:2px;color:var(--accent,#9b1c1c);box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* Site Asistan sa-v487 · yeni temalar: Turkuaz, Yeşil, Gece Kadran, Gece Sahne */
+:root[data-tvar="turkuaz"]:not(#tv1):not(#tv2){--bg:#E6EBEF;--surface:#E6EBEF;--page:#E6EBEF;--hi:#FFFFFF;--lo:#C5CDD5;--track:#D6DDE3;--ink:#22303A;--ink-2:#46545E;--ink-3:#5E6B75;--accent:#0E7C91;--accent-2:#0A5866;--accent-soft:rgba(14,124,145,.12);--accent-glow:rgba(14,124,145,.3);--on-accent:#FFFFFF}
+:root[data-tvar="yesil"]:not(#tv1):not(#tv2){--bg:#EFEEF3;--surface:#EFEEF3;--page:#EFEEF3;--hi:#FFFFFF;--lo:#D0CFD8;--track:#DEDDE4;--ink:#1E1F24;--ink-2:#54555D;--ink-3:#64656D;--accent:#0C6B46;--accent-2:#084B31;--accent-soft:rgba(12,107,70,.12);--accent-glow:rgba(12,107,70,.3);--on-accent:#FFFFFF}
+:root[data-tvar="kadran"]:not(#tv1):not(#tv2){--bg:#2A2D33;--surface:#2A2D33;--page:#2A2D33;--hi:#363940;--lo:#17181B;--track:#22252A;--ink:#ECECEF;--ink-2:#B4B6BD;--ink-3:#8E9098;--accent:#F0607A;--accent-2:#7C6BF2;--accent-soft:rgba(240,96,122,.12);--accent-glow:rgba(240,96,122,.3);--on-accent:#1A0D12}
+:root[data-tvar="sahne"]:not(#tv1):not(#tv2){--bg:#0E0E0E;--surface:#0E0E0E;--page:#0E0E0E;--hi:#1A1A1A;--lo:#000000;--track:#141414;--ink:#F5F5F4;--ink-2:#B5B5B2;--ink-3:#8F8F8C;--accent:#F59E0B;--accent-2:#F97316;--accent-soft:rgba(245,158,11,.12);--accent-glow:rgba(245,158,11,.3);--on-accent:#0A0A0A}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2425,7 +2431,7 @@ html.embed:not(#b1):not(#b2):not(#b3):not(#b4) .vhead .vhead-actions .btn:not(.p
   if (EMBED) { let fy = scrollY, fr = 0; addEventListener('scroll', () => { if (fr) return; fr = requestAnimationFrame(() => { fr = 0; const y = scrollY, f = document.querySelector('.embed-nav .fab'); if (!f) return;
     if (y > fy + 6 && y > 120) f.classList.add('away'); else if (y < fy - 6 || y < 60) f.classList.remove('away'); fy = y; }); }, { passive: true }); }
   if (EMBED) document.documentElement.classList.add('embed');
-  const HOST_THEME = { ritim: 'light', ritimkrem: 'light', ritimkoyu: 'dark', oled: 'dark', applelight: 'light', apple: 'dark', glassy: 'dark', fumar: 'forest', suet: 'forest', cam: 'dark', kagit: 'light', brut: 'light', gece: 'dark', arduvaz: 'dark', sis: 'light', baris: 'light', kabartma: 'dark', sivicam: 'dark', isvicre: 'light', krem: 'light', noir: 'dark', atmosfer: 'light', banka: 'dark', lumi: 'light', reband: 'dark', taksi: 'light' };
+  const HOST_THEME = { ritim: 'light', ritimkrem: 'light', turkuaz: 'light', yesil: 'light', kadran: 'dark', sahne: 'dark', ritimkoyu: 'dark', oled: 'dark', applelight: 'light', apple: 'dark', glassy: 'dark', fumar: 'forest', suet: 'forest', cam: 'dark', kagit: 'light', brut: 'light', gece: 'dark', arduvaz: 'dark', sis: 'light', baris: 'light', kabartma: 'dark', sivicam: 'dark', isvicre: 'light', krem: 'light', noir: 'dark', atmosfer: 'light', banka: 'dark', lumi: 'light', reband: 'dark', taksi: 'light' };
   const HOST_SKINS = new Set(['cam', 'kagit', 'brut', 'gece', 'arduvaz', 'sis', 'baris', 'kabartma', 'sivicam', 'isvicre', 'krem', 'noir', 'atmosfer', 'banka', 'lumi', 'reband', 'taksi']); let skin = null;
   let saOn = null, replayT = 0;
   const replayView = () => { clearTimeout(replayT); replayT = setTimeout(() => { if (STORE.ready && motionOK() && !document.hidden) enterView(); }, 80); };
@@ -2453,6 +2459,8 @@ html.embed:not(#b1):not(#b2):not(#b3):not(#b4) .vhead .vhead-actions .btn:not(.p
       const ns = HOST_SKINS.has(d.theme) ? d.theme : null;
       if (d.theme) { if (d.theme === 'oled') document.documentElement.dataset.oled = 'on'; else delete document.documentElement.dataset.oled; }
       if (d.theme) { if (d.theme === 'ritimkrem') document.documentElement.dataset.krm = 'on'; else delete document.documentElement.dataset.krm; } /* Site Asistan sa-v475 · Nöromorfik Krem */
+      if (d.theme) { if (['turkuaz', 'yesil', 'kadran', 'sahne'].includes(d.theme)) document.documentElement.dataset.tvar = d.theme; else delete document.documentElement.dataset.tvar; } /* Site Asistan sa-v487 · yeni temalar */
+      if ('pband' in d) { if (d.pband === 'sade') document.documentElement.dataset.pband = 'sade'; else delete document.documentElement.dataset.pband; } /* Site Asistan sa-v488 · sade üst başlık */
       if ('tint' in d) { if (d.tint === 'icon' || d.tint === 'card') document.documentElement.dataset.tint = d.tint; else delete document.documentElement.dataset.tint; } /* Site Asistan sa-v484 · kategori renkleri */
       if ('photo' in d) { if (d.photo) document.documentElement.dataset.photo = '1'; else delete document.documentElement.dataset.photo; } /* Site Asistan › Fotoğraflı görünüm: başlıkta defter fotoğrafı */
       if (nt) theme = nt; accent = na; skin = ns; applyTheme(); }
