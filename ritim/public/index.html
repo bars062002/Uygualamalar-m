@@ -5450,7 +5450,7 @@ html[data-lab-th="yalin"][data-glass="on"]:not([data-acs-scan]):not(#u1):not(#u2
 document.documentElement.style.setProperty('--rt-acc', 'var(--accent)');
 if (window.__rtLayInit) window.__rtLayInit();
 </script>
-<script>/* Site Asistan sa-v519 · acs.js kopyası (yalnız Site Asistan içinde Yazı biçiminde çalışır; sa-v522 Yalın toparlaması dahil) */
+<script>/* Site Asistan sa-v519 · acs.js kopyası (sa-v523 güncel) */
 /* sa-v519 · Vurgu biçimi "Yazı" — ekranda kalan vurgu dolgularını ve SITE ID'leri çalışırken dönüştürür.
    Kullanıcı kuralı (30 Kasım 2026): dolgu yok; düğme = gri kabarık, rozet / hap / çip / ID = gri gömülü; yazı vurgu renginde;
    SITE ID her yerde vurgu renginde; uyarı (gecikme, NOK) kırmızı yazı. CSS'te yakalanamayan (sayfa içi stil, farklı değişken adı)
@@ -5488,6 +5488,8 @@ if (window.__rtLayInit) window.__rtLayInit();
     if ((!isNaN(rg) && Math.abs(r4(rg) - rg) > .3) || (!isNaN(cg) && Math.abs(r4(cg) - cg) > .3)) { o.push('us-g'); setVar(e, '--us-g', (isNaN(rg) ? 0 : r4(rg)) + 'px ' + (isNaN(cg) ? 0 : r4(cg)) + 'px'); }
     var r = parseFloat(cs.borderTopLeftRadius) || 0;
     if (r > 4 && !(Math.abs(w - h) < 3 && r >= w / 2 - 1)) { var want = h <= 24 ? 6 : (ctl || h <= 48) ? 10 : w * h > 120000 ? 16 : 12; if (Math.abs(want - r) > .5) { o.push('us-r'); setVar(e, '--us-r', want + 'px'); } }
+    var bw = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderRightWidth) + parseFloat(cs.borderBottomWidth);
+    if (bw > 0) { var bcs = [cs.borderLeftColor, cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor].map(rgb); if (bcs.some(function (c) { return c && (c[3] == null || c[3] > .3) && Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) > 50; })) o.push('us-bd'); }
     if (!/acs-[rg]/.test(acsCls || '')) {
       var bs = cs.boxShadow, bg = rgb(cs.backgroundColor), neutral = bg && (bg[3] == null || bg[3] > .5) && Math.max(bg[0], bg[1], bg[2]) - Math.min(bg[0], bg[1], bg[2]) < 24;
       if (bs && bs !== 'none') { var inOnly = bs.split(/,(?![^(]*\))/).every(function (x) { return /inset/.test(x); });
@@ -5517,7 +5519,9 @@ if (window.__rtLayInit) window.__rtLayInit();
           var fillAcc = acc(bg) || (gi.length && gi.some(acc)), fillWarn = !fillAcc && ((bg && (bg[3] == null || bg[3] > .55) && isWarn(bg)) || (gi.length && gi.every(isWarn)));
           var sat = function (c) { return c && (c[3] == null || c[3] > .55) && Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) > 70 && Math.max(c[0], c[1], c[2]) < 236; };
           var fillOther = !fillAcc && !fillWarn && (sat(bg) ? bg : gi.length && gi.every(sat) ? gi[0] : null);
-          if ((fillAcc || fillWarn) && w * h < 200000) cls = (ctl ? 'acs-r' : 'acs-g') + (fillWarn ? ' acs-w' : '');
+          var bdc = rgb(cs.borderTopColor), bdw = parseFloat(cs.borderTopWidth) || 0, outl = ctl && bdw > 0 && acc(bdc) && !(bg && (bg[3] == null || bg[3] > .3) && Math.max(bg[0], bg[1], bg[2]) - Math.min(bg[0], bg[1], bg[2]) > 40);
+          if (outl && !fillAcc && w * h < 200000) cls = 'acs-r'; /* sa-v523: çerçeveli vurgu düğmesi de kabarık */
+          else if ((fillAcc || fillWarn) && w * h < 200000) cls = (ctl ? 'acs-r' : 'acs-g') + (fillWarn ? ' acs-w' : '');
           else if (fillOther && w * h < 120000) { cls = (ctl ? 'acs-r' : 'acs-g') + ' acs-o'; var cv = 'rgb(' + Math.round(fillOther[0] * .82) + ', ' + Math.round(fillOther[1] * .82) + ', ' + Math.round(fillOther[2] * .82) + ')'; if (e.style.getPropertyValue('--acs-c') !== cv) e.style.setProperty('--acs-c', cv); }
         }
         if (!cls && own && ID_RE.test(own) && !STOP[own] && /[A-ZÇĞİÖŞÜ].*[A-ZÇĞİÖŞÜ].*[A-ZÇĞİÖŞÜ]/.test(own) && (e.closest(SITE_ATTR) || /(^|[\s_-])(id|kod|code|big|st|sk|k|site|sid|kd)([\s_-]|$)/i.test(e.className || ''))) {
@@ -5549,6 +5553,11 @@ if (window.__rtLayInit) window.__rtLayInit();
     } catch (_) {}
     addEventListener('load', function () { later(300); });
     addEventListener('resize', function () { later(400); });
+    /* sa-v523: gizli açılan modül görünür olunca da tara (gizliyken ölçüler 0 olduğu için dönüştürme atlanıyordu) */
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) later(60); });
+    addEventListener('focus', function () { later(60); });
+    addEventListener('pointerdown', function () { later(500); }, { passive: true });
+    try { new ResizeObserver(function () { later(120); }).observe(document.documentElement); } catch (_) {}
   }
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
