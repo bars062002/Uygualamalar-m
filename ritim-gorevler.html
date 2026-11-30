@@ -1336,6 +1336,9 @@ html.embed:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) :is(#dashHero,.view>.car
 /* Yedekler düğmesi kalemle aynı üst hizada (simetri) */
 @media (max-width:899px){html.embed .vhead:has(.vhead-actions){align-items:flex-start!important}html.embed .vhead .vhead-actions{margin-top:4px}}
 html.embed:not(#b1):not(#b2):not(#b3):not(#b4) .vhead :is(h1,h2,.eyebrow,p,small){color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.2)!important;background:none!important}
+/* Site Asistan › Üst başlık Sade: bant yokken başlık beyaz kalıp gri zeminde okunmuyordu; diğer sekmeler gibi koyu yazı */
+html.embed[data-pband="sade"]:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) .vhead :is(h1,h2,p,small){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;text-shadow:none!important}
+html.embed[data-pband="sade"]:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) .vhead .eyebrow{color:var(--ink-2)!important;-webkit-text-fill-color:var(--ink-2)!important;text-shadow:none!important}
 html.embed:not(#b1):not(#b2):not(#b3):not(#b4) .vhead .vhead-actions .btn:not(.primary){background:var(--bg)!important;color:var(--ink)!important}
 :root.embed:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) .embed-nav{background:var(--bg)!important;opacity:1!important;box-shadow:inset 2px 2px 5px rgba(0,0,0,.14),0 8px 18px -10px rgba(0,0,0,.4)!important}
 :root.embed:not(#b1):not(#b2):not(#b3):not(#b4):not(#b5) .vhead :is(.btn,button){box-shadow:0 6px 14px -8px rgba(0,0,0,.4)!important}
