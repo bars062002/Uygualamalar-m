@@ -1,0 +1,50 @@
+import { json } from '../../lib/http.js';
+
+// Ekip ve bölgeler (Site Asistan › Sahalar › Ekip): bölge ve iş kalemi dağılımı, yıllara göre sorumlu.
+// Ortak kayıt: oturum açan herkes okur; ilk kaydeden yönetici olur, yalnız o (ve doc.eds'teki kullanıcılar) değiştirir.
+// udocs (owner '~ekip' — kullanıcı adında ~ olamaz, col 'ekip'): id 'doc' → { doc, rev, owner, by, name, at } · id 'hist' → son 30 sürüm [{ at, by, name, doc }]
+// GET → { doc, rev, owner, canEdit, me, hist: [{ at, name }] } · GET ?at=<zaman> → { doc } (geçmiş sürüm)
+// POST { doc, rev } → kaydeder (rev eşleşmezse 409 ve güncel kayıt döner)
+const OWN = '~ekip', MAXB = 60000;
+async function get(env, id) {
+  const r = await env.DB.prepare("SELECT data FROM udocs WHERE owner = ? AND col = 'ekip' AND id = ?").bind(OWN, id).first();
+  try { return r && r.data ? JSON.parse(r.data) : null; } catch (_) { return null; }
+}
+const put = (env, id, v) => env.DB.prepare("INSERT INTO udocs (owner, col, id, data, rev) VALUES (?, 'ekip', ?, ?, ?) ON CONFLICT (owner, col, id) DO UPDATE SET data = excluded.data, rev = excluded.rev")
+  .bind(OWN, id, JSON.stringify(v), Date.now());
+const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const ID = /^[a-z0-9]{1,16}$/, YR = /^20\d{2}$/;
+function clean(d) {
+  if (!d || typeof d !== 'object') return null;
+  const yrs = [...new Set((Array.isArray(d.yrs) ? d.yrs : []).map(String).filter(y => YR.test(y)))].sort().slice(-12);
+  if (!yrs.length) return null;
+  const ppl = (Array.isArray(d.ppl) ? d.ppl : []).slice(0, 80).map(p => ({ i: str(p && p.i, 16), a: str(p && p.a, 60) })).filter(p => ID.test(p.i) && p.a);
+  const P = new Set(ppl.map(p => p.i));
+  const sMap = (s, multi) => { const o = {}; for (const y of yrs) { const v = s && s[y]; if (multi) { const a = (Array.isArray(v) ? v : []).filter(x => P.has(x)).slice(0, 6); if (a.length) o[y] = a; } else if (P.has(v)) o[y] = v; } return o; };
+  const rg = (Array.isArray(d.rg) ? d.rg : []).slice(0, 300).map(r => ({ i: str(r && r.i, 16), a: str(r && r.a, 60), n: Math.max(0, Math.min(1e6, Math.round(+(r && r.n) || 0))), g: r && r.g === 'd' ? 'd' : 'a', s: sMap(r && r.s) })).filter(r => ID.test(r.i) && r.a);
+  const it = (Array.isArray(d.it) ? d.it : []).slice(0, 200).map(r => ({ i: str(r && r.i, 16), a: str(r && r.a, 100), f: str(r && r.f, 60), nt: str(r && r.nt, 120), s: sMap(r && r.s, true) })).filter(r => ID.test(r.i) && r.a);
+  const eds = (Array.isArray(d.eds) ? d.eds : []).map(x => str(x, 60)).filter(Boolean).slice(0, 10);
+  return { v: 1, yrs, ppl, rg, it, eds };
+}
+export async function onRequestGet({ request, env, data }) {
+  const me = data.user.username, at = +new URL(request.url).searchParams.get('at');
+  if (at) { const h = (await get(env, 'hist')) || []; const x = h.find(v => v.at === at); return x ? json({ doc: x.doc }) : json({ error: 'Sürüm bulunamadı.' }, 404); }
+  const cur = await get(env, 'doc'), h = (await get(env, 'hist')) || [];
+  const canEdit = !cur || !cur.owner || cur.owner === me || (cur.doc && (cur.doc.eds || []).includes(me));
+  return json({ doc: cur ? cur.doc : null, rev: cur ? cur.rev : 0, owner: cur ? cur.ownerName || cur.owner : '', canEdit, me: { username: me, name: data.user.name || '' },
+    by: cur ? cur.name || cur.by : '', at: cur ? cur.at : 0, hist: h.slice().reverse().map(v => ({ at: v.at, name: v.name || v.by })) });
+}
+export async function onRequestPost({ request, env, data }) {
+  const u = data.user, raw = await request.text();
+  if (raw.length > MAXB) return json({ error: 'Kayıt çok büyük.' }, 413);
+  let b; try { b = JSON.parse(raw); } catch (_) { return json({ error: 'Geçersiz istek.' }, 400); }
+  const cur = await get(env, 'doc');
+  if (cur && cur.owner && cur.owner !== u.username && !((cur.doc && cur.doc.eds) || []).includes(u.username)) return json({ error: 'Bu tabloyu yalnız ' + (cur.ownerName || cur.owner) + ' düzenleyebilir.' }, 403);
+  if (cur && +b.rev !== cur.rev) return json({ error: 'Tablo bu arada değişti; güncel hâli yüklendi.', doc: cur.doc, rev: cur.rev }, 409);
+  const doc = clean(b.doc); if (!doc) return json({ error: 'Tabloda yıl yok.' }, 400);
+  const now = Date.now(), rev = (cur ? cur.rev : 0) + 1;
+  const owner = cur && cur.owner ? cur.owner : u.username, ownerName = cur && cur.owner ? cur.ownerName : (u.name || u.username);
+  const h = (await get(env, 'hist')) || []; h.push({ at: now, by: u.username, name: u.name || u.username, doc }); while (h.length > 30) h.shift();
+  await env.DB.batch([put(env, 'doc', { doc, rev, owner, ownerName, by: u.username, name: u.name || u.username, at: now }), put(env, 'hist', h)]);
+  return json({ doc, rev, owner: ownerName, canEdit: true, by: u.name || u.username, at: now, hist: h.slice().reverse().map(v => ({ at: v.at, name: v.name || v.by })) });
+}
