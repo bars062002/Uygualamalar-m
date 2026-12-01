@@ -5488,7 +5488,7 @@ html:is([data-lab-th^="yalin"],[data-tvar^="yalin"]):not([data-acs-scan]):not(#u
 document.documentElement.style.setProperty('--rt-acc', 'var(--accent)');
 if (window.__rtLayInit) window.__rtLayInit();
 </script>
-<script>/* Site Asistan sa-v519 · acs.js kopyası (sa-v524 güncel) */
+<script>/* Site Asistan sa-v519 · acs.js kopyası (sa-v528 güncel) */
 /* sa-v519 · Vurgu biçimi "Yazı" — ekranda kalan vurgu dolgularını ve SITE ID'leri çalışırken dönüştürür.
    Kullanıcı kuralı (30 Kasım 2026): dolgu yok; düğme = gri kabarık, rozet / hap / çip / ID = gri gömülü; yazı vurgu renginde;
    SITE ID her yerde vurgu renginde; uyarı (gecikme, NOK) kırmızı yazı. CSS'te yakalanamayan (sayfa içi stil, farklı değişken adı)
@@ -5531,7 +5531,7 @@ if (window.__rtLayInit) window.__rtLayInit();
     if (!/acs-[rg]/.test(acsCls || '')) {
       var bs = cs.boxShadow, bg = rgb(cs.backgroundColor), neutral = bg && (bg[3] == null || bg[3] > .5) && Math.max(bg[0], bg[1], bg[2]) - Math.min(bg[0], bg[1], bg[2]) < 24;
       if (bs && bs !== 'none') { var inOnly = bs.split(/,(?![^(]*\))/).every(function (x) { return /inset/.test(x); });
-        o.push(inOnly ? 'us-in' : 'us-sh'); if (neutral) o.push('us-bw'); if (!inOnly && w * h > 60000 && w > 200 && !e.closest('#sheet,.sheet,[role="dialog"],dialog,#saUpd,.sh-panel')) o.push('us-big'); }
+        o.push(inOnly ? 'us-in' : 'us-sh'); if (neutral) o.push('us-bw'); if (!inOnly && w * h > 60000 && w > 200 && cs.position !== 'fixed' && cs.position !== 'sticky' && !e.closest('#sheet,.sheet,[role="dialog"],dialog,#saUpd,.sh-panel,#drawer,.drawer,[class*="drawer"],#slDr,[class*="modal"],[class*="popover"],#apBtn')) o.push('us-big'); }
     }
     return o.join(' ');
   }
@@ -5569,7 +5569,7 @@ if (window.__rtLayInit) window.__rtLayInit();
           cls = chip ? 'acs-id acs-g' : 'acs-id';
         }
         if (YLN) { var u = usPass(e, cs, w, h, ctl, cls); if (u) cls = (cls ? cls + ' ' : '') + u; }
-        else if (GLS && !e.closest('#sheet,.sheet,[role="dialog"],dialog,#saUpd,.sh-panel')) { var bs2 = cs.boxShadow, bg2 = rgb(cs.backgroundColor); if (bs2 && bs2 !== 'none' && !bs2.split(/,(?![^(]*\))/).every(function (x) { return /inset/.test(x); }) && w * h > 60000 && w > 200 && bg2 && (bg2[3] == null || bg2[3] > .5) && Math.max(bg2[0], bg2[1], bg2[2]) - Math.min(bg2[0], bg2[1], bg2[2]) < 30) cls = (cls ? cls + ' ' : '') + 'us-big'; } /* sa-v524: Cam her temada */
+        else if (GLS && cs.position !== 'fixed' && cs.position !== 'sticky' && !e.closest('#sheet,.sheet,[role="dialog"],dialog,#saUpd,.sh-panel,#drawer,.drawer,[class*="drawer"],#slDr,[class*="modal"],[class*="popover"],#apBtn')) { var bs2 = cs.boxShadow, bg2 = rgb(cs.backgroundColor); if (bs2 && bs2 !== 'none' && !bs2.split(/,(?![^(]*\))/).every(function (x) { return /inset/.test(x); }) && w * h > 60000 && w > 200 && bg2 && (bg2[3] == null || bg2[3] > .5) && Math.max(bg2[0], bg2[1], bg2[2]) - Math.min(bg2[0], bg2[1], bg2[2]) < 30) cls = (cls ? cls + ' ' : '') + 'us-big'; } /* sa-v524: Cam her temada */
         plan.push([e, cls]);
       }
       D.removeAttribute('data-acs-scan');
