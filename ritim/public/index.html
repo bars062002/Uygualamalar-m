@@ -1116,7 +1116,7 @@ html.embed .vhead-actions .bk-open{height:52px; border-radius:16px}
 .note-it mark{background:var(--accent-soft); color:inherit; border-radius:4px; padding:0 2px}
 /* sa-v550 · Notlar kategorileri: çipler (sarılır, kaydırma yok), gruplu not kartları, editörde kategori + öneri */
 .ncats{display:flex; flex-wrap:wrap; gap:8px}
-.ncat{position:relative; display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:0 14px; border-radius:20px; border:0; background:var(--surface); box-shadow:var(--raise-sm); color:var(--ink-2); font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; white-space:nowrap}
+.ncat{position:relative; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 14px; border-radius:20px; border:0; background:var(--surface); box-shadow:var(--raise-sm); color:var(--ink-2); font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; white-space:nowrap}
 .ncat::after{content:""; position:absolute; inset:-3px -2px}
 .ncat b{font-weight:700; color:var(--ink-3); font-size:.8rem}
 .ncat.on{box-shadow:var(--inset-sm); color:var(--accent)}
@@ -1124,7 +1124,12 @@ html.embed .vhead-actions .bk-open{height:52px; border-radius:16px}
 .ncat:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .ncat .ndot,.ntag .ndot{width:9px; height:9px; border-radius:50%; flex:none; background:var(--nc,var(--ink-3))}
 .ncat.add{color:var(--accent)}
-.ncat-in{min-height:40px; width:150px; padding:0 14px; border-radius:20px; border:0; outline:none; background:var(--surface); box-shadow:var(--inset-sm); color:var(--ink); font:inherit; font-size:16px}
+.ncat.del{color:var(--ink-2)}
+.ncat.del svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.ncat-ask{flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 12px; border-radius:16px; box-shadow:var(--inset-sm)}
+.ncat-ask p{flex:1 1 100%; margin:0; font-size:.86rem; color:var(--ink-2)}
+.ncat-ask [data-ncdelok]{color:var(--accent)}
+.ncat-in{min-height:44px; width:150px; padding:0 14px; border-radius:20px; border:0; outline:none; background:var(--surface); box-shadow:var(--inset-sm); color:var(--ink); font:inherit; font-size:16px}
 .note-sec{display:flex; justify-content:space-between; align-items:center; margin:6px 4px -2px; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
 .note-it{cursor:pointer}
 .note-it .nt-tags{display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-height:0}
@@ -1610,6 +1615,16 @@ html[data-tvar="hark"] .note-it .nt-s{font-size:14px}
 html[data-tvar="hark"] .note-it .nt-t{font-size:16px}
 html[data-tvar="hark"] .note-it .nt-call{min-height:44px}
 html[data-tvar="hark"] .note-it{border-left:0}
+/* Site Asistan sa-v551 · Görev modülü (her tema, kullanıcı kalıcı kuralları): yatay kaydırmalı şerit yok (liste çipleri sarılır),
+   yazı ≥ 13 px (12,8 / 12,5 / 11,5 px olanlar), dokunma hedefi ≥ 44 px (yıldız, grup başlığı, filtre kaldırma). */
+.list-strip:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10){flex-wrap:wrap!important;overflow:visible!important;margin:0!important;padding:4px 2px 6px!important}
+.list-strip:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) button{flex:0 0 auto!important;min-height:44px!important;font-size:13px!important}
+:root:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) :is(.embed-nav a,.embed-nav a span::after){font-size:13px!important}
+:root:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) :is(.pill,.group-head .hint,.hx-site,.hx-menu small,.hx-li small,.active-filter,.ncat b){font-size:13px!important}
+:root:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) .star{width:44px!important;height:44px!important}
+:root:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) .group-head{min-height:44px!important}
+:root:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) .active-filter button{position:relative}
+:root:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10) .active-filter button::after{content:"";position:absolute;inset:-10px}
 /* >>> sa-v545 hark iskelet (Site Asistan tools/hark/gen-ritim.py ile üretilir) */
 html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk6):not(#hk7):not(#hk8):not(#hk9):not(#hk10):not(#hk11):not(#hk12):not(#hk13):not(#hk14):not(#hk15):not(#hk16):not(#hk17):not(#hk18):not(#hk19):not(#hk20):not(#hk21):not(#hk22):not(#hk23):not(#hk24):not(#hk25):not(#hk26):not(#hk27):not(#hk28):not(#hk29):not(#hk30):not(#hk31):not(#hk32):not(#hk33):not(#hk34):not(#hk35):not(#hk36):not(#hk37):not(#hk38):not(#hk39):not(#hk40):not(#hk41):not(#hk42):not(#hk43):not(#hk44):not(#hk45):not(#hk46):not(#hk47):not(#hk48):not(#hk49):not(#hk50):not(#hk51):not(#hk52) {--accent-glow:rgba(0,0,0,0)!important;--bg:#E4E5E9!important;--surface:#E4E5E9!important;--page:#E4E5E9!important;--hi:#FFFFFF!important;--lo:#B8BCC6!important;--track:#E4E5E9!important;--ink:#2E2F35!important;--ink-2:#4A4C54!important;--ink-3:#62656F!important;--accent:#9B1C1C!important;--accent-2:#7F1414!important;--accent-soft:rgba(155,28,28,.1)!important;--on-accent:#FFFFFF!important}
 html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk6):not(#hk7):not(#hk8):not(#hk9):not(#hk10):not(#hk11):not(#hk12):not(#hk13):not(#hk14):not(#hk15):not(#hk16):not(#hk17):not(#hk18):not(#hk19):not(#hk20):not(#hk21):not(#hk22):not(#hk23):not(#hk24):not(#hk25):not(#hk26):not(#hk27):not(#hk28):not(#hk29):not(#hk30):not(#hk31):not(#hk32):not(#hk33):not(#hk34):not(#hk35):not(#hk36):not(#hk37):not(#hk38):not(#hk39):not(#hk40):not(#hk41):not(#hk42):not(#hk43):not(#hk44):not(#hk45):not(#hk46):not(#hk47):not(#hk48):not(#hk49):not(#hk50):not(#hk51):not(#hk52) body{background:#E4E5E9!important;background-image:none!important}
@@ -2626,7 +2641,8 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
     /* Site Asistan sa-v479 · Bugün › Notlarım: sabitlenenler ve en son düzenlenen 4 not (başlık, kısa metin, saha) */
     { const snip = b => String(b || '').split('\n').filter(l => !/^\s*-\s*Tarih:/.test(l)).join(' ').replace(/[#*_`>\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
       sum.notes = S.notes.slice().sort((a, b) => (b.pinned - a.pinned) || String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 4)
-        .map(n => ({ id: n.id, t: n.title || 'Not', s: snip(n.body), site: n.site || '', at: n.updated || n.created || '', pin: !!n.pinned }));
+        .map(n => { let c = ''; try { c = noteCat(n) || ''; } catch (e) {} let cc = ''; try { cc = c ? ncColor(c) : ''; } catch (e) {}
+          return { id: n.id, t: n.title || 'Not', s: snip(n.body), site: n.site || '', at: n.updated || n.created || '', pin: !!n.pinned, c, cc: /^#[0-9a-f]{6}$/i.test(cc) ? cc : '' }; }); /* Site Asistan sa-v551 · Bugün › Notlarım kartında kategori çipi */
       sum.nn = S.notes.length; }
     /* Site Asistan "Sıradaki" şeridi: bugünün sıradaki saatli görevi ayrı alan (gecikmişler 6'lık listeyi doldursa da gelsin) */
     { const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
@@ -3808,7 +3824,7 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
   { const T = $('#addTitle'), SF = $('#addSite'); let auto = false;
     SF.addEventListener('input', () => { auto = false; });
     T.addEventListener('input', () => { const m = T.value.match(/^\s*([A-Za-zÇĞİÖŞÜçğıöşü]{3,6}\d{0,6})(\s*[·:\-]|\s|$)/), raw = m && m[1];
-      const ok = !!raw && (/^[A-ZÇĞİÖŞÜ]{3,6}\d{2,6}$|^[A-ZÇĞİÖŞÜ]{5}$/.test(raw) || (/[·:\-]/.test(m[2] || '') && raw.length >= 5));
+      const ok = !!raw && (/^[A-ZÇĞİÖŞÜ]{3,6}\d{2,6}$/.test(raw) || (/^[A-ZÇĞİÖŞÜ]{5}$/.test(raw) && (!siteSet().size || siteKnown(raw))) || (/[·:\-]/.test(m[2] || '') && raw.length >= 5)); /* sa-v551: liste varsa yalnız bilinen kod */
       if (ok && (!SF.value.trim() || auto)) { SF.value = raw.toLocaleUpperCase('tr-TR'); auto = true; } else if (!ok && auto) { SF.value = ''; auto = false; } }); }
   $('#addDue').value = today();
   $('#addForm').addEventListener('submit', e => {
@@ -4308,9 +4324,18 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
     return [...NC_DEF.map(([n, c]) => ({ n, c })), ...extra.map((n, i) => ({ n, c: NC_X[i % NC_X.length] }))];
   }
   const ncColor = name => (noteCats().find(x => x.n === name) || {}).c || 'var(--ink-3)';
+  /* Site Asistan sa-v551 · büyük harfli her 5 harfli kelime saha kodu sanılıyordu (ör. ACELE, ANKARA'nın parçası olmayan kısaltmalar).
+     Artık yalnız Site Asistan'ın Sahalar verisinde (Saha Rehberi + Kira Takip) bulunan 5 karakterlik kod saha sayılır. Liste kabuktan
+     'sa-sites' iletisiyle gelir ve bu cihazda saklanır (ritim.siteCodes); liste yoksa metinden saha önerilmez (saha alanı yine elle girilir). */
+  let SITE_SET = null;
+  const siteSet = () => { if (SITE_SET) return SITE_SET; try { const a = JSON.parse(lsGet('ritim.siteCodes') || '[]'); SITE_SET = new Set(Array.isArray(a) ? a : []); } catch (e) { SITE_SET = new Set(); } return SITE_SET; };
+  const siteKnown = w => siteSet().has(String(w || '').toLocaleUpperCase('tr-TR'));
+  if (IN_HOST) addEventListener('message', e => { const d = e.data; if (!d || d.type !== 'sa-sites' || !Array.isArray(d.codes) || !HOST_OK(e.origin)) return;
+    const a = [...new Set(d.codes.filter(c => typeof c === 'string' && /^[A-Z0-9ÇĞİÖŞÜ]{5}$/.test(c)))].slice(0, 20000); if (!a.length) return;
+    SITE_SET = new Set(a); lsSet('ritim.siteCodes', JSON.stringify(a), true); try { if (ui.route === 'notlar') { const n = noteOf(nui.sel); if (n) paintNoteCat(n); renderNoteCats(); } } catch (_) {} });
   function ncSite(t) {
     const m = String(t || '').match(/[A-Za-z0-9ÇĞİÖŞÜçğıöşü-]+/g) || [];
-    for (const w of m) if ((/^[A-Z]{5}$/.test(w) && !NC_STOP.has(w)) || /^[A-Z]{2,}-?\d{3,}$/.test(w) || /^[A-Z]{5}\d{2,}$/.test(w)) return w;
+    for (const w of m) if (/^[A-Z0-9ÇĞİÖŞÜ]{5}$/.test(w) && !NC_STOP.has(w) && siteKnown(w)) return w;
     return '';
   }
   function ncHints(n) {   /* metinden öneriler: [{cat, site?, why}] */
@@ -4344,8 +4369,26 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
     const box = $('#noteCats'); if (!box || box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
     const cnt = {}; S.notes.forEach(n => { const c = noteCat(n); if (c) cnt[c] = (cnt[c] || 0) + 1; });
     if (nui.cat && !noteCats().some(x => x.n === nui.cat)) nui.cat = '';
+    const own = nui.cat && !NC_DEF.some(x => x[0] === nui.cat);
     box.innerHTML = ncChip('', S.notes.length, !nui.cat, 'data-ncat') + noteCats().filter(x => cnt[x.n] || nui.cat === x.n || ncLocal().includes(x.n)).map(x => ncChip(x.n, cnt[x.n] || 0, nui.cat === x.n, 'data-ncat')).join('')
-      + `<button type="button" class="ncat add" data-ncnew="side" aria-label="Yeni kategori">+ Yeni</button>`;
+      + `<button type="button" class="ncat add" data-ncnew="side" aria-label="Yeni kategori">+ Yeni</button>`
+      + (own ? `<button type="button" class="ncat del" data-ncdel="${esc(nui.cat)}" aria-label="“${esc(nui.cat)}” kategorisini sil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Kategoriyi sil</button>` : '');
+  }
+  /* Site Asistan sa-v551 · özel kategori silinebilir: boşsa hemen silinir; notu varsa notlar silinmez, onayla "Kategorisiz"e taşınır (n.cat = '-').
+     Varsayılan beş kategori silinmez (boşken listede zaten görünmez). */
+  function ncDelete(btn, name) {
+    if (!name || NC_DEF.some(x => x[0] === name)) return;
+    const own = S.notes.filter(n => n.cat === name), drop = () => { lsSet('ritim.noteCats', JSON.stringify(ncLocal().filter(x => x !== name))); if (nui.cat === name) nui.cat = ''; };
+    if (!own.length) { drop(); renderNotes(); toast(`“${name}” kategorisi silindi`); return; }
+    const box = document.createElement('div'); box.className = 'ncat-ask'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Kategoriyi sil');
+    box.innerHTML = `<p>“${esc(name)}” kategorisinde ${own.length} not var. Notlar silinmez, “Kategorisiz”e taşınır.</p><button type="button" class="ncat" data-ncdelok="1">Taşı ve sil</button><button type="button" class="ncat" data-ncdelno="1">Vazgeç</button>`;
+    btn.replaceWith(box); box.querySelector('[data-ncdelno]').focus();
+    box.addEventListener('click', e => {
+      if (e.target.closest('[data-ncdelno]')) { renderNotes(); return; }
+      if (!e.target.closest('[data-ncdelok]')) return;
+      const now = new Date().toISOString(); own.forEach(n => { n.cat = '-'; n.updated = now; putNote(n); }); drop(); renderNotes();
+      toast(`“${name}” silindi · ${own.length} not Kategorisiz’e taşındı`);
+    });
   }
   function ncAsk(btn, done) {   /* "+ Yeni" yerinde küçük giriş alanına döner */
     const inp = document.createElement('input'); inp.className = 'ncat-in'; inp.maxLength = 20; inp.placeholder = 'Kategori adı'; inp.setAttribute('aria-label', 'Yeni kategori adı'); inp.enterKeyHint = 'done';
@@ -4446,6 +4489,8 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
   $('#noteList').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('.note-it[data-note]'); if (b && e.target === b) { e.preventDefault(); openNote(b.dataset.note); } });
   $('#noteCats').addEventListener('click', e => {
     const nw = e.target.closest('[data-ncnew]'); if (nw) return ncAsk(nw, v => { if (v) nui.cat = v; renderNotes(); });
+    const dl = e.target.closest('[data-ncdel]'); if (dl) return ncDelete(dl, dl.dataset.ncdel);
+    if (e.target.closest('.ncat-ask')) return;
     const b = e.target.closest('[data-ncat]'); if (!b) return; const c = b.dataset.ncat; nui.cat = nui.cat === c ? '' : c; renderNotes();
   });
   $('#neCats').addEventListener('click', e => {
