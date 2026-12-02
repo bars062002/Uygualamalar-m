@@ -43,3 +43,9 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 - Varsayılan: Saha · Kira · Kişiler · Toplantı · Kişisel; "+ Yeni" ile eklenen boş kategori o cihazda `ritim.noteCats`, notta kullanılınca her yerde görünür.
 - Öneri (`ncHints`/`ncInfer`): saha alanı ya da metinde saha kodu (5 büyük harf ya da harf+rakam) → Saha (kod saha alanına yazılır), kira/ödeme/yenileme → Kira, toplantı/meet → Toplantı, telefon → Kişiler (başlık kişi anlatıyorsa öncelikli).
 - Liste: çipler sarılır (kaydırma yok, boş varsayılan kategori gizli), Sabitlenen / Bu hafta / Daha önce, kartta kategori + saha kodu + sabit + Ara (tel). Editörde metnin altında öneri kutusu + Kategori çipleri. Hark'ta yazı ≥13 px, çip 44 px.
+
+## sa-v551 (2 Aralık 2026, kullanıcı "tüm işleri yap ve tek pakette yayınla")
+- Site Asistan Bugün › Notlarım kategori gösterir: `postSum` notlarına `c` (noteCat) ve `cc` (renk) eklendi.
+- Özel kategori silinir (`ncDelete`, seçili özel kategoride "Kategoriyi sil"): boşsa hemen; notu varsa yerinde onay, notlar silinmez, `cat='-'` (Kategorisiz). Varsayılan beşli silinmez.
+- Otomatik öneri yalnız bilinen saha kodunu saha sayar: kabuk `sa-sites` iletisiyle Sahalar verisindeki 5 karakterlik kodları yollar (`ritim.siteCodes`); liste yoksa metinden saha önerilmez. Görev ekleme alanında ayraçsız 5 büyük harf de (liste varsa) bilinen kod olmalı.
+- Görev modülü (her tema): liste çipleri sarılır (yatay kaydırma yok), 12,5–12,8 px yazılar 13 px, yıldız / grup başlığı / filtre kaldırma ≥ 44 px, kategori çipi 44 px.
