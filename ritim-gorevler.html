@@ -1098,6 +1098,35 @@ html.embed .vhead-actions .bk-open{height:52px; border-radius:16px}
 .note-it .nt-s{font-size:.78rem; color:var(--ink-3); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.45}
 .note-it .nt-d{font-size:.7rem; color:var(--ink-3); font-weight:500}
 .note-it mark{background:var(--accent-soft); color:inherit; border-radius:4px; padding:0 2px}
+/* sa-v550 · Notlar kategorileri: çipler (sarılır, kaydırma yok), gruplu not kartları, editörde kategori + öneri */
+.ncats{display:flex; flex-wrap:wrap; gap:8px}
+.ncat{position:relative; display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:0 14px; border-radius:20px; border:0; background:var(--surface); box-shadow:var(--raise-sm); color:var(--ink-2); font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; white-space:nowrap}
+.ncat::after{content:""; position:absolute; inset:-3px -2px}
+.ncat b{font-weight:700; color:var(--ink-3); font-size:.8rem}
+.ncat.on{box-shadow:var(--inset-sm); color:var(--accent)}
+.ncat.on b{color:var(--accent)}
+.ncat:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.ncat .ndot,.ntag .ndot{width:9px; height:9px; border-radius:50%; flex:none; background:var(--nc,var(--ink-3))}
+.ncat.add{color:var(--accent)}
+.ncat-in{min-height:40px; width:150px; padding:0 14px; border-radius:20px; border:0; outline:none; background:var(--surface); box-shadow:var(--inset-sm); color:var(--ink); font:inherit; font-size:16px}
+.note-sec{display:flex; justify-content:space-between; align-items:center; margin:6px 4px -2px; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
+.note-it{cursor:pointer}
+.note-it .nt-tags{display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-height:0}
+.note-it .nt-tags:empty{display:none}
+.note-it .nt-tags .nt-site{margin:0}
+.note-it .nt-pin{margin-left:auto; display:inline-flex; color:var(--accent)}
+.note-it .nt-pin svg{width:15px; height:15px}
+.ntag{display:inline-flex; align-items:center; gap:6px; padding:3px 10px; min-height:24px; border-radius:12px; box-shadow:var(--inset-sm); font-size:.78rem; font-weight:700; color:var(--ink-2)}
+.note-it .nt-m{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.note-it .nt-call{display:inline-flex; align-items:center; min-height:32px; padding:0 4px; color:var(--accent); font-weight:700; font-size:.82rem; text-decoration:none}
+.ne-cat{display:flex; flex-direction:column; gap:10px}
+.ne-lb{font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
+.ne-sug{padding:12px 14px; border-radius:var(--r-sm); box-shadow:var(--raise-sm); display:flex; flex-direction:column; gap:10px}
+.ne-sug p{margin:0; font-size:.84rem; font-weight:600; color:var(--ink-2)}
+.note-it .nt-tags .nt-site{display:inline-flex; align-items:center; min-height:24px}
+.notes-side > .field,.notes-side > .ncats{flex:none}
+.notes-side > .note-list{flex:1 1 auto; min-height:120px}
+@media (max-width:900px){ html.note-editing .fab{display:none!important} }
 .note-none{padding:18px 8px; text-align:center; color:var(--ink-3); font-size:.85rem}
 .note-ed{padding:22px; min-height:520px; display:flex; flex-direction:column}
 .ne-empty{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; color:var(--ink-3); padding:40px 20px}
@@ -1557,6 +1586,14 @@ html[data-hc="1"]:not(#c1):not(#c2):not(#c3):not(#c4):not(#c5){--rt-tx2:color-mi
 .pp-glass.pp-gon{background:linear-gradient(165deg,#dfe3e1,#ece8e0 46%,#e1e3e7)!important}.pp-glass.pp-gon i{background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .pp-glass.pp-goff i{background:#fff;box-shadow:0 0 0 1px rgba(23,23,23,.08)}
 html:is([data-lab-th^="yalin"],[data-tvar^="yalin"]):not([data-acs-scan]):not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7):not(#u8):not(#u9):not(#u10):not(#u11):not(#u12):not(#u13):not(#u14):not(#u15):not(#u16):not(#u17):not(#u18):not(#u19):not(#u20) .us-bd{border-color:var(--ul-line)!important}
+html[data-tvar="hark"] .ncat{min-height:44px; font-size:14px; padding:0 15px; border-radius:22px}
+html[data-tvar="hark"] .ncat b{font-size:13px}
+html[data-tvar="hark"] .ncat-in{min-height:44px}
+html[data-tvar="hark"] .note-sec,html[data-tvar="hark"] .ne-lb,html[data-tvar="hark"] .ntag,html[data-tvar="hark"] .note-it .nt-d,html[data-tvar="hark"] .note-it .nt-call,html[data-tvar="hark"] .ne-sug p{font-size:13px}
+html[data-tvar="hark"] .note-it .nt-s{font-size:14px}
+html[data-tvar="hark"] .note-it .nt-t{font-size:16px}
+html[data-tvar="hark"] .note-it .nt-call{min-height:44px}
+html[data-tvar="hark"] .note-it{border-left:0}
 /* >>> sa-v545 hark iskelet (Site Asistan tools/hark/gen-ritim.py ile üretilir) */
 html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk6):not(#hk7):not(#hk8):not(#hk9):not(#hk10):not(#hk11):not(#hk12):not(#hk13):not(#hk14):not(#hk15):not(#hk16):not(#hk17):not(#hk18):not(#hk19):not(#hk20):not(#hk21):not(#hk22):not(#hk23):not(#hk24):not(#hk25):not(#hk26):not(#hk27):not(#hk28):not(#hk29):not(#hk30):not(#hk31):not(#hk32):not(#hk33):not(#hk34):not(#hk35):not(#hk36):not(#hk37):not(#hk38):not(#hk39):not(#hk40):not(#hk41):not(#hk42):not(#hk43):not(#hk44):not(#hk45):not(#hk46):not(#hk47):not(#hk48):not(#hk49):not(#hk50):not(#hk51):not(#hk52) {--accent-glow:rgba(0,0,0,0)!important;--bg:#E4E5E9!important;--surface:#E4E5E9!important;--page:#E4E5E9!important;--hi:#FFFFFF!important;--lo:#B8BCC6!important;--track:#E4E5E9!important;--ink:#2E2F35!important;--ink-2:#4A4C54!important;--ink-3:#62656F!important;--accent:#9B1C1C!important;--accent-2:#7F1414!important;--accent-soft:rgba(155,28,28,.1)!important;--on-accent:#FFFFFF!important}
 html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk6):not(#hk7):not(#hk8):not(#hk9):not(#hk10):not(#hk11):not(#hk12):not(#hk13):not(#hk14):not(#hk15):not(#hk16):not(#hk17):not(#hk18):not(#hk19):not(#hk20):not(#hk21):not(#hk22):not(#hk23):not(#hk24):not(#hk25):not(#hk26):not(#hk27):not(#hk28):not(#hk29):not(#hk30):not(#hk31):not(#hk32):not(#hk33):not(#hk34):not(#hk35):not(#hk36):not(#hk37):not(#hk38):not(#hk39):not(#hk40):not(#hk41):not(#hk42):not(#hk43):not(#hk44):not(#hk45):not(#hk46):not(#hk47):not(#hk48):not(#hk49):not(#hk50):not(#hk51):not(#hk52) body{background:#E4E5E9!important;background-image:none!important}
@@ -1801,6 +1838,7 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
       <div class="notes" id="notesWrap">
         <div class="card notes-side">
           <label class="field" for="noteQ"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="noteQ" type="search" placeholder="Notlarda ara…" autocomplete="off" enterkeyhint="search"></label>
+          <div class="ncats" id="noteCats" role="toolbar" aria-label="Not kategorileri"></div>
           <div class="note-list" id="noteList"></div>
         </div>
         <div class="card note-ed" id="noteEd">
@@ -1825,6 +1863,11 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
             </div>
             <textarea class="area ne-body" id="neBody" placeholder="# Başlık&#10;- Toplantı linki: https://…&#10;- Arayacak kişi: 0533 123 45 67&#10;- [ ] Yapılacak&#10;**Önemli:** …"></textarea>
             <div class="ne-prev md" id="nePrev" hidden></div>
+            <div class="ne-cat">
+              <div class="ne-sug" id="neSug" hidden><p id="neSugT"></p><div class="ncats" id="neSugC"></div></div>
+              <span class="ne-lb" id="neCatLb">Kategori</span>
+              <div class="ncats" id="neCats" role="group" aria-labelledby="neCatLb"></div>
+            </div>
             <ul class="files ne-files" id="neFiles"></ul>
             <p class="ne-help">**kalın**, *eğik*, # başlık, - liste, - [ ] yapılacak. Ekran görüntüsünü yapıştır (⌘V / Ctrl+V) ya da ataçla dosya ekle.</p>
           </div>
@@ -2882,7 +2925,7 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
     /* Site Asistan içinde: bölüm sekmeleri sayfa başlığının altında (başlık en üstte, Ana Sayfa ile aynı düzen) */
     if (EMBED) { const nv = $('.embed-nav'), vh = $('#v-' + r + ' .vhead'); if (nv && vh && vh.nextElementSibling !== nv) vh.after(nv); }
     if (ui.route !== r || !ui.shown) ui.entering = true;
-    ui.route = r; ui.shown = true;
+    ui.route = r; ui.shown = true; if (r !== 'notlar') document.documentElement.classList.remove('note-editing');
     render();
     moveIndicators();
     paintTimer();
@@ -4193,13 +4236,13 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
   function normNote(n) {
     const now = new Date().toISOString();
     return { id: String(n.id), title: String(n.title || '').slice(0, 120), body: String(n.body || ''), site: String(n.site || '').toLocaleUpperCase('tr-TR'), pinned: !!n.pinned,
-      created: n.created || now, updated: n.updated || n.created || now, src: n.src || '', files: Array.isArray(n.files) ? n.files.filter(f => f && f.id) : [] };
+      created: n.created || now, updated: n.updated || n.created || now, src: n.src || '', files: Array.isArray(n.files) ? n.files.filter(f => f && f.id) : [], cat: String(n.cat || '').slice(0, 24) };
   }
   const putNote = n => write('notes', n.id, n);
   const fmtSize = b => b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
   const fileUrl = f => `/api/file?id=${encodeURIComponent(f.id)}&k=${encodeURIComponent(f.k)}`;
   const fileTag = f => { const m = /\.([a-z0-9]{1,5})$/i.exec(f.name || ''); return (m ? m[1] : (f.type || '').split('/')[1] || 'DOSYA').slice(0, 4).toUpperCase(); };
-  const nui = { sel: null, mode: 'edit', q: '' };
+  const nui = { sel: null, mode: 'edit', q: '', cat: '' };
   const noteOf = id => S.notes.find(n => n.id === id);
   const noteTitle = n => n.title.trim() || (n.body.trim().split('\n')[0] || '').replace(/^#+\s*|[*_`>]/g, '').trim().slice(0, 60) || 'Adsız not';
   const plain = t => t.replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+(\[[ xX]\]\s*)?/gm, '').replace(/[*_`>]/g, '').replace(/\s+/g, ' ').trim();
@@ -4236,11 +4279,66 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
     return html || '<p style="color:var(--ink-3)">Henüz bir şey yazılmadı.</p>';
   }
 
-  function sortedNotes() {
+  /* sa-v550 · Not kategorileri. Not nesnesine yalnız "cat" eklenir ('' = otomatik öneri, '-' = kategorisiz, diğer = kategori adı);
+     başlık/metin/saha aynı kaldığı için eski sürümler notu aynen okur. Boş yeni kategoriler bu cihazda ritim.noteCats'te durur. */
+  const NC_DEF = [['Saha', '#9B1C1C'], ['Kira', '#C77B6B'], ['Kişiler', '#4F6B8A'], ['Toplantı', '#7A8B4F'], ['Kişisel', '#8A7A9B']];
+  const NC_X = ['#3F7F7A', '#A0703F', '#6A6FA8', '#8A8233', '#8C5E7A', '#4C7A4C'];
+  const NC_STOP = new Set(['HAFTA', 'TOPLU', 'BUGUN', 'YARIN', 'ACELE', 'FOCUS', 'NOTLR', 'ACIKL', 'TAMAM', 'NOT', 'PDF', 'URL']);
+  const NC_PH = /(?:\+90[\s.-]?|0)?5\d{2}[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)/;
+  const ncLocal = () => { try { const a = JSON.parse(lsGet('ritim.noteCats') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string' && x.trim()) : []; } catch (e) { return []; } };
+  function noteCats() {
+    const names = NC_DEF.map(x => x[0]); const extra = [];
+    [...ncLocal(), ...S.notes.map(n => n.cat)].forEach(c => { c = String(c || '').trim(); if (c && c !== '-' && !names.includes(c) && !extra.includes(c)) extra.push(c); });
+    return [...NC_DEF.map(([n, c]) => ({ n, c })), ...extra.map((n, i) => ({ n, c: NC_X[i % NC_X.length] }))];
+  }
+  const ncColor = name => (noteCats().find(x => x.n === name) || {}).c || 'var(--ink-3)';
+  function ncSite(t) {
+    const m = String(t || '').match(/[A-Za-z0-9ÇĞİÖŞÜçğıöşü-]+/g) || [];
+    for (const w of m) if ((/^[A-Z]{5}$/.test(w) && !NC_STOP.has(w)) || /^[A-Z]{2,}-?\d{3,}$/.test(w) || /^[A-Z]{5}\d{2,}$/.test(w)) return w;
+    return '';
+  }
+  function ncHints(n) {   /* metinden öneriler: [{cat, site?, why}] */
+    const t = (n.title || '') + '\n' + (n.body || ''), out = [];
+    const site = (n.site || '').trim() || ncSite(t), ph = NC_PH.test(t), lt = lowerTr(t);
+    if (/kira|ödeme|odeme|tekrarla|yenileme|sözleşme|sozlesme|lehtar|bedel|tahsil/.test(lt)) out.push({ cat: 'Kira', why: 'kira' });
+    if (site) out.push({ cat: 'Saha', site, why: 'saha' });
+    if (/toplantı|toplanti|gündem|gundem|meet\.google|teams\.microsoft|zoom\.us/.test(lt)) out.push({ cat: 'Toplantı', why: 'toplantı' });
+    if (ph) out.push({ cat: 'Kişiler', why: 'telefon' });
+    return out;
+  }
+  function ncInfer(n) {
+    if (n.site || n.src === 'visit' || n.src === 'sa') return 'Saha';
+    const h = ncHints(n); if (!h.length) return '';
+    /* başlık bir kişiyi anlatıyorsa (… Bey, … yöneticisi) telefonlu not Kişiler */
+    if (h.some(x => x.cat === 'Kişiler') && /(^|[\s,])(bey|hanım|hanim|yönetici\S*|yonetici\S*|muhtar\S*|usta\S*)([\s,.]|$)/.test(lowerTr(n.title || ''))) return 'Kişiler';
+    return h[0].cat;
+  }
+  const noteCat = n => n.cat === '-' ? '' : (n.cat || ncInfer(n));
+  function sortedNotes(noCat) {
     const q = lowerTr(nui.q.trim());
     return S.notes
-      .filter(n => !q || lowerTr(n.title + ' ' + (n.site || '') + ' ' + n.body).includes(q))
+      .filter(n => !q || lowerTr(n.title + ' ' + (n.site || '') + ' ' + n.body + ' ' + noteCat(n)).includes(q))
+      .filter(n => noCat || !nui.cat || noteCat(n) === nui.cat)
       .sort((a, b) => (b.pinned - a.pinned) || String(b.updated).localeCompare(String(a.updated)));
+  }
+  function ncChip(name, cnt, on, attr) {
+    return `<button type="button" class="ncat${on ? ' on' : ''}" ${attr}="${esc(name)}" aria-pressed="${on}">${name ? `<i class="ndot" style="--nc:${ncColor(name)}"></i>${esc(name)}` : 'Tümü'}${cnt != null ? ` <b class="num">${cnt}</b>` : ''}</button>`;
+  }
+  function renderNoteCats() {
+    const box = $('#noteCats'); if (!box || box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+    const cnt = {}; S.notes.forEach(n => { const c = noteCat(n); if (c) cnt[c] = (cnt[c] || 0) + 1; });
+    if (nui.cat && !noteCats().some(x => x.n === nui.cat)) nui.cat = '';
+    box.innerHTML = ncChip('', S.notes.length, !nui.cat, 'data-ncat') + noteCats().filter(x => cnt[x.n] || nui.cat === x.n || ncLocal().includes(x.n)).map(x => ncChip(x.n, cnt[x.n] || 0, nui.cat === x.n, 'data-ncat')).join('')
+      + `<button type="button" class="ncat add" data-ncnew="side" aria-label="Yeni kategori">+ Yeni</button>`;
+  }
+  function ncAsk(btn, done) {   /* "+ Yeni" yerinde küçük giriş alanına döner */
+    const inp = document.createElement('input'); inp.className = 'ncat-in'; inp.maxLength = 20; inp.placeholder = 'Kategori adı'; inp.setAttribute('aria-label', 'Yeni kategori adı'); inp.enterKeyHint = 'done';
+    btn.replaceWith(inp); inp.focus(); let fin = false;
+    const end = ok => { if (fin) return; fin = true; const v = inp.value.trim().replace(/\s+/g, ' ').slice(0, 20);
+      if (ok && v && v !== '-') { const L = ncLocal(); if (!noteCats().some(x => lowerTr(x.n) === lowerTr(v))) { L.push(v); lsSet('ritim.noteCats', JSON.stringify(L.slice(-20))); } done(noteCats().find(x => lowerTr(x.n) === lowerTr(v)).n); }
+      else done(null); };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); end(true); } else if (e.key === 'Escape') end(false); });
+    inp.addEventListener('blur', () => end(true));
   }
   function hl(text) {
     const q = nui.q.trim(); const e = esc(text); if (!q) return e;
@@ -4251,17 +4349,24 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
   function renderNotes() {
     const list = sortedNotes();
     if (nui.sel && !noteOf(nui.sel)) nui.sel = null;
-    $('#noteList').innerHTML = list.length ? list.map(n => {
+    renderNoteCats();
+    const card = n => {
       const body = plain(n.body); const q = nui.q.trim();
       let snip = body; if (q) { const i = lowerTr(body).indexOf(lowerTr(q)); if (i > 40) snip = '…' + body.slice(i - 30); }
-      return `<button class="note-it${n.id === nui.sel ? ' on' : ''}" data-note="${n.id}" data-flip="${n.id}">${n.site ? `<span class="chip site num nt-site">${hl(n.site)}</span>` : ''}<span class="nt-t">${n.pinned ? PIN_SVG : ''}${hl(noteTitle(n))}</span><span class="nt-s">${hl(snip.slice(0, 160)) || '&nbsp;'}</span><span class="nt-d num">${fmtNote.format(new Date(n.updated))}</span></button>`;
-    }).join('') : `<p class="note-none">${S.notes.length ? 'Aramaya uyan not yok.' : 'Henüz not yok. “Yeni not” ile başla.'}</p>`;
+      const c = noteCat(n), ph = (n.title + '\n' + n.body).match(NC_PH);
+      return `<div class="note-it${n.id === nui.sel ? ' on' : ''}" role="button" tabindex="0" data-note="${n.id}" data-flip="${n.id}"><span class="nt-tags">${c ? `<span class="ntag"><i class="ndot" style="--nc:${ncColor(c)}"></i>${esc(c)}</span>` : ''}${n.site ? `<span class="chip site num nt-site">${hl(n.site)}</span>` : ''}${n.pinned ? `<span class="nt-pin" aria-label="Sabitlendi">${PIN_SVG}</span>` : ''}</span><span class="nt-t">${hl(noteTitle(n))}</span><span class="nt-s">${hl(snip.slice(0, 160)) || '&nbsp;'}</span><span class="nt-m"><span class="nt-d num">${fmtNote.format(new Date(n.updated))}</span>${ph ? `<a class="nt-call" href="tel:${ph[0].replace(/[^\d+]/g, '')}" data-ncall>Ara</a>` : ''}</span></div>`;
+    };
+    const wk = Date.now() - 7 * 864e5, pin = list.filter(n => n.pinned), rec = list.filter(n => !n.pinned && new Date(n.updated).getTime() >= wk), old = list.filter(n => !n.pinned && new Date(n.updated).getTime() < wk);
+    const sec = (t, a) => a.length ? `<div class="note-sec"><span>${t}</span><span class="num">${a.length}</span></div>` + a.map(card).join('') : '';
+    $('#noteList').innerHTML = list.length ? sec('Sabitlenen', pin) + sec('Bu hafta', rec) + sec('Daha önce', old)
+      : `<p class="note-none">${!S.notes.length ? 'Henüz not yok. “Yeni not” ile başla.' : nui.q.trim() ? 'Aramaya uyan not yok.' : `“${esc(nui.cat)}” kategorisinde not yok.`}</p>`;
     paintNoteEditor();
   }
   function paintNoteEditor(force) {
     const n = noteOf(nui.sel);
     $('#neEmpty').hidden = !!n; $('#neWrap').hidden = !n;
     $('#notesWrap').classList.toggle('editing', !!n && ui.route === 'notlar' && nui.mobileOpen);
+    document.documentElement.classList.toggle('note-editing', !!n && ui.route === 'notlar' && !!nui.mobileOpen);
     if (!n) return;
     const ti = $('#neTitle'), bo = $('#neBody');
     if (force || document.activeElement !== ti) ti.value = n.title;
@@ -4272,7 +4377,23 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
     $$('#neMode button').forEach(b => b.classList.toggle('on', b.dataset.m === nui.mode));
     bo.hidden = nui.mode !== 'edit'; $('#nePrev').hidden = nui.mode === 'edit';
     if (nui.mode !== 'edit') $('#nePrev').innerHTML = mdRender(n.body);
+    paintNoteCat(n);
     renderNoteFiles(n);
+  }
+  function paintNoteCat(n) {
+    const box = $('#neCats'); if (!box || (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) return;
+    box.innerHTML = noteCats().map(x => ncChip(x.n, null, n.cat === x.n, 'data-necat')).join('') + `<button type="button" class="ncat add" data-ncnew="ed" aria-label="Yeni kategori">+ Yeni</button>`;
+    const inf = ncInfer(n), H = n.cat ? [] : ncHints(n).filter((x, i, a) => a.findIndex(y => y.cat === x.cat) === i).sort((a, b) => (b.cat === inf) - (a.cat === inf));
+    $('#neSug').hidden = !H.length;
+    if (H.length) {
+      const why = [...new Set(H.map(x => x.why))]; const wt = why.map(w => ({ saha: 'saha kodu', telefon: 'telefon', kira: 'kira konusu', 'toplantı': 'toplantı' }[w] || w));
+      $('#neSugT').textContent = `Notta ${wt.length > 1 ? wt.slice(0, -1).join(', ') + ' ve ' + wt.slice(-1) : wt[0]} var. Öneri:`;
+      $('#neSugC').innerHTML = H.map(x => `<button type="button" class="ncat" data-nesug="${esc(x.cat)}" data-site="${esc(x.site || '')}"><i class="ndot" style="--nc:${ncColor(x.cat)}"></i>${esc(x.cat)}${x.site ? ' · ' + esc(x.site) : ''}</button>`).join('');
+    }
+  }
+  function setNoteCat(n, cat, site) {
+    n.cat = cat; if (site && !n.site) { n.site = site; const f = $('#neSite'); if (f) f.value = site; }
+    n.updated = new Date().toISOString(); putNote(n); paintNoteCat(n); renderNotes();
   }
   function openNote(id, focusBody) {
     nui.sel = id; nui.mobileOpen = true;
@@ -4283,7 +4404,7 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
   }
   function newNote(title = '', body = '', src = '', site = '') {
     const now = new Date().toISOString();
-    const n = normNote({ id: uid(), title, body, site, created: now, updated: now, src });
+    const n = normNote({ id: uid(), title, body, site, created: now, updated: now, src, cat: nui.cat || '' });
     S.notes.push(n); putNote(n); nui.mode = 'edit'; nui.q = ''; $('#noteQ').value = '';
     openNote(n.id, false);
     setTimeout(() => (title ? $('#neBody') : $('#neTitle')).focus(), 80);
@@ -4291,7 +4412,7 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
   }
   let noteSaveT = 0;
   function touchNote(n) {
-    n.updated = new Date().toISOString();
+    n.updated = new Date().toISOString(); clearTimeout(touchNote.ct); touchNote.ct = setTimeout(() => { if (noteOf(nui.sel) === n) paintNoteCat(n); }, 500);
     clearTimeout(noteSaveT); noteSaveT = setTimeout(() => { putNote(n); renderNotes(); }, 400);
   }
   // Hızlı not: görev ekleme kutusuna "not …" yazınca Karalamalar notunun başına tarihli satır olarak eklenir.
@@ -4305,7 +4426,18 @@ html[data-tvar="hark"]:not(#hk1):not(#hk2):not(#hk3):not(#hk4):not(#hk5):not(#hk
 
   $('#noteNew').addEventListener('click', () => { if (vui.open) setVault(false); newNote(); });
   $('#noteQ').addEventListener('input', e => { nui.q = e.target.value; renderNotes(); });
-  $('#noteList').addEventListener('click', e => { const b = e.target.closest('[data-note]'); if (b) openNote(b.dataset.note); });
+  $('#noteList').addEventListener('click', e => { if (e.target.closest('[data-ncall]')) return; const b = e.target.closest('[data-note]'); if (b) openNote(b.dataset.note); });
+  $('#noteList').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest && e.target.closest('.note-it[data-note]'); if (b && e.target === b) { e.preventDefault(); openNote(b.dataset.note); } });
+  $('#noteCats').addEventListener('click', e => {
+    const nw = e.target.closest('[data-ncnew]'); if (nw) return ncAsk(nw, v => { if (v) nui.cat = v; renderNotes(); });
+    const b = e.target.closest('[data-ncat]'); if (!b) return; const c = b.dataset.ncat; nui.cat = nui.cat === c ? '' : c; renderNotes();
+  });
+  $('#neCats').addEventListener('click', e => {
+    const n = noteOf(nui.sel); if (!n) return;
+    const nw = e.target.closest('[data-ncnew]'); if (nw) return ncAsk(nw, v => { if (v) setNoteCat(n, v); else paintNoteCat(n); });
+    const b = e.target.closest('[data-necat]'); if (!b) return; const c = b.dataset.necat; setNoteCat(n, n.cat === c ? '-' : c);
+  });
+  $('#neSugC').addEventListener('click', e => { const b = e.target.closest('[data-nesug]'), n = noteOf(nui.sel); if (b && n) setNoteCat(n, b.dataset.nesug, b.dataset.site); });
   $('#neBack').addEventListener('click', () => { nui.mobileOpen = false; renderNotes(); });
   $('#neSite').addEventListener('input', e => { const n = noteOf(nui.sel); if (!n) return; n.site = e.target.value.trim().toLocaleUpperCase('tr-TR'); touchNote(n); });
   $('#neTitle').addEventListener('input', e => { const n = noteOf(nui.sel); if (!n) return; n.title = e.target.value; touchNote(n); });
