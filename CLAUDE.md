@@ -37,3 +37,9 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 - Uygulamayı bozan acil düzeltmeler hemen yayınlanabilir; kullanıcıya bildirilir.
 - Her yayından önce kullanıcıya değişiklik listesi ve sürüm numarası verilir.
 - PR açma ve birleştirme için ayrıca onay istenmez (kullanıcının kalıcı talimatı).
+
+## Notlar kategorileri (sa-v550, kullanıcı 2 Aralık 2026 "BEĞENDİM YAPALIM")
+- Not nesnesine yalnız `cat` eklenir: '' = otomatik (metinden çıkarılan kategori gösterilir, yazılmaz), '-' = kategorisiz, diğer = kategori adı. Başlık/metin/saha değişmez; eski sürüm `cat`'i tanımaz ama notu aynen okur (o sürümde düzenlenirse yalnız kategori düşer).
+- Varsayılan: Saha · Kira · Kişiler · Toplantı · Kişisel; "+ Yeni" ile eklenen boş kategori o cihazda `ritim.noteCats`, notta kullanılınca her yerde görünür.
+- Öneri (`ncHints`/`ncInfer`): saha alanı ya da metinde saha kodu (5 büyük harf ya da harf+rakam) → Saha (kod saha alanına yazılır), kira/ödeme/yenileme → Kira, toplantı/meet → Toplantı, telefon → Kişiler (başlık kişi anlatıyorsa öncelikli).
+- Liste: çipler sarılır (kaydırma yok, boş varsayılan kategori gizli), Sabitlenen / Bu hafta / Daha önce, kartta kategori + saha kodu + sabit + Ara (tel). Editörde metnin altında öneri kutusu + Kategori çipleri. Hark'ta yazı ≥13 px, çip 44 px.
