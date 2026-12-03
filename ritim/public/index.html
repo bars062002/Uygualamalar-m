@@ -3947,7 +3947,7 @@ html:not(#gn1):not(#gn2):not(#gn3):not(#gn4):not(#gn5):not(#gn6):not(#gn7):not(#
     if (!/^site-asistan[\w-]*\.brsakpnr\.workers\.dev$|^localhost$/.test(host)) return;
     if (d.type === 'sa-sum') { sumSent = ''; postSum(); return; }
     /* Site Asistan sağ üst kalem: Pano kartlarını ekranda düzenle (aç/kapat) */
-    if (d.type === 'sa-edit') { const L = window.SA_LAY; if (!L) return; const t = () => { try { L.on ? L.exit() : L.enter(); } catch (_) {} }; if (!/^#?pano/.test(location.hash) && !L.on) { location.hash = '#pano'; setTimeout(t, 350); } else t(); return; }
+    if (d.type === 'sa-edit') { /* sa-v561 · Barış: Site Asistan'da Pano yok (v474), kalem görünmeyen Pano'yu düzenliyordu → Görevler'de çoklu seçim/düzenleme kipini aç-kapat */ if (EMBED) { if (ui.route !== 'gorevler') { location.hash = '#gorevler'; setTimeout(() => { const b = $('#selStart'); if (b) b.click(); }, 350); } else { const b = $('#selStart'); if (b) b.click(); } return; } const L = window.SA_LAY; if (!L) return; const t = () => { try { L.on ? L.exit() : L.enter(); } catch (_) {} }; if (!/^#?pano/.test(location.hash) && !L.on) { location.hash = '#pano'; setTimeout(t, 350); } else t(); return; }
     /* Site Asistan ana sayfası: görevi tamamla / yarına ertele */
     if ((d.type === 'sa-done-task' || d.type === 'sa-snooze-task') && typeof d.id === 'string') {
       const f = () => { if (!STORE.ready) return setTimeout(f, 300); const t = byId(d.id); if (!t || t.done) { sumSent = ''; postSum(); return; }
