@@ -567,6 +567,13 @@ body.mp-drag #groups section{transition:box-shadow .2s, background .2s; border-r
 .quick .chips button:hover{color:var(--ink)}
 .quick .chips button:active{box-shadow:var(--inset-sm)}
 .quick .chips button small{color:var(--ink-3); font-size:.72rem}
+/* sa-v561: öneri çipinde kalıcı kaldır düğmesi */
+.quick .qchip{display:inline-flex; align-items:center; border-radius:99px; box-shadow:var(--raise-sm)}
+.quick .qchip>button{box-shadow:none!important; min-height:44px}
+.quick .qchip>button[data-quick]{padding-right:6px}
+.quick .qchip>.qx{width:44px; justify-content:center; padding:0; color:var(--ink-3); border-radius:99px}
+.quick .qchip>.qx .i{width:16px; height:16px}
+.quick .qchip>.qx:active{box-shadow:var(--inset-sm)!important}
 .shop-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px,100%), 1fr)); gap:22px; align-items:start}
 .aisle{padding:20px 20px 12px}
 .aisle .card-head{margin-bottom:8px}
@@ -1906,7 +1913,7 @@ html:not(#gn1):not(#gn2):not(#gn3):not(#gn4):not(#gn5):not(#gn6):not(#gn7):not(#
         <button class="btn sm" id="shopCopy"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Listeyi kopyala</button>
       </header>
       <form class="shop-add" id="shopForm" autocomplete="off">
-        <label class="field" for="shopIn"><svg class="i" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><input id="shopIn" placeholder="2 kg domates, süt, ekmek…" maxlength="300"></label>
+        <label class="field" for="shopIn"><svg class="i" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><input id="shopIn" placeholder="2 kg domates, süt, ekmek…" maxlength="300" autocomplete="off" autocorrect="off"></label>
         <button class="btn primary" type="submit">Ekle</button>
       </form>
       <div class="shop-top">
@@ -5083,7 +5090,7 @@ html:not(#gn1):not(#gn2):not(#gn3):not(#gn4):not(#gn5):not(#gn6):not(#gn7):not(#
   function recordBought(items) {
     items.forEach(i => {
       const key = histKey(i.name), cur = S.shophist[key];
-      S.shophist[key] = { name: i.name, cat: i.cat, count: (cur?.count || 0) + 1, last: new Date().toISOString() };
+      S.shophist[key] = { name: i.name, cat: i.cat, count: (cur?.count || 0) + 1, last: new Date().toISOString(), ...(cur?.hidden ? { hidden: true } : {}) };
       putHist(key);
     });
   }
@@ -5097,12 +5104,13 @@ html:not(#gn1):not(#gn2):not(#gn3):not(#gn4):not(#gn5):not(#gn6):not(#gn7):not(#
 
     // Quick add: most bought items that are not on the list yet; common staples until there is history.
     const onList = new Set(open.map(i => lowerTr(i.name)));
-    const hist = Object.values(S.shophist).filter(h => h && h.name && h.count > 0 && !onList.has(lowerTr(h.name)))
+    const hidden = new Set(Object.values(S.shophist).filter(h => h && h.hidden && h.name).map(h => lowerTr(h.name)));
+    const hist = Object.values(S.shophist).filter(h => h && h.name && h.count > 0 && !h.hidden && !onList.has(lowerTr(h.name)))
       .sort((a, b) => (b.count || 0) - (a.count || 0) || (b.last || '').localeCompare(a.last || '')).slice(0, 12);
     const chips = hist.length ? hist.map(h => ({ name: h.name, note: `${h.count}×` }))
-      : STAPLES.filter(x => !onList.has(lowerTr(x))).map(name => ({ name, note: '' }));
+      : STAPLES.filter(x => !onList.has(lowerTr(x)) && !hidden.has(lowerTr(x))).map(name => ({ name, note: '' }));
     $('#shopQuick').innerHTML = chips.length ? `<span class="lbl" style="margin:0">${hist.length ? 'Sık alınanlar' : 'Hızlı ekle'}</span>
-      <div class="chips">${chips.map(c => `<button data-quick="${esc(c.name)}">+ ${esc(c.name)}${c.note ? ` <small class="num">${c.note}</small>` : ''}</button>`).join('')}</div>` : '';
+      <div class="chips">${chips.map(c => `<span class="qchip"><button data-quick="${esc(c.name)}">+ ${esc(c.name)}${c.note ? ` <small class="num">${c.note}</small>` : ''}</button><button class="qx" data-qdel="${esc(c.name)}" aria-label="${esc(c.name)} önerisini kalıcı olarak kaldır"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`).join('')}</div>` : '';
 
     const itemHTML = i => `<li class="shop-item ${i.done ? 'done' : ''}" data-sid="${i.id}">
       <button class="check" data-stoggle aria-label="${i.done ? 'Sepetten çıkar' : 'Sepete ekle'}: ${esc(i.name)}">${ico('check')}</button>
@@ -5129,6 +5137,12 @@ html:not(#gn1):not(#gn2):not(#gn3):not(#gn4):not(#gn5):not(#gn6):not(#gn7):not(#
     addShopItems(v); $('#shopIn').value = '';
   });
   $('#v-alisveris').addEventListener('click', e => {
+    const qd = e.target.closest('[data-qdel]');
+    if (qd) { // sa-v561 · Barış: önerilen ürünü kalıcı olarak kaldır (yeniden alınsa da önerilmez)
+      const name = qd.dataset.qdel, key = histKey(name), prev = S.shophist[key] ? { ...S.shophist[key] } : null;
+      S.shophist[key] = { ...(prev || { name, cat: guessAisle(name), count: 0, last: null }), hidden: true }; putHist(key); render();
+      return toast(`${name} artık önerilmeyecek`, () => { if (prev) S.shophist[key] = prev; else delete S.shophist[key]; putHist(key); render(); });
+    }
     const q = e.target.closest('[data-quick]');
     if (q) return addShopItems(q.dataset.quick);
     if (e.target.closest('[data-sclear]')) {
@@ -5180,7 +5194,7 @@ html:not(#gn1):not(#gn2):not(#gn3):not(#gn4):not(#gn5):not(#gn6):not(#gn7):not(#
     if (cat !== item.cat) {
       // Remember the chosen aisle so this product goes there next time.
       const key = histKey(name), cur = S.shophist[key];
-      S.shophist[key] = { name, cat, count: cur?.count || 0, last: cur?.last || null }; putHist(key);
+      S.shophist[key] = { name, cat, count: cur?.count || 0, last: cur?.last || null, ...(cur?.hidden ? { hidden: true } : {}) }; putHist(key);
     }
     Object.assign(item, { name, qty: $('#smQty').value.trim(), cat });
     putShop(item); closeShopModal(); render();
