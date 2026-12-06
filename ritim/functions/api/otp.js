@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
     if (nsent > 6) return json({ error: 'Çok fazla kod istendi. Bir saat sonra tekrar dene.' }, 429);
     const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
     if (env.OTP_DEV === '1') { await env.DB.prepare('INSERT OR REPLACE INTO otp (email, h, exp, tries, sent, nsent, win) VALUES (?, ?, ?, 0, ?, 1, ?)').bind(email, await codeHash(email, code), now + 10 * MIN, now, now).run(); return json({ ok: true, wait: 60, dev: code }); }   // yalnız yerel deneme
-    try { await sendMail(env, { to: email, subject: `Site Asistan giriş kodun: ${code}`, ...mailBody(code, m.name) }); }
+    try { const r = await sendMail(env, { to: email, subject: `Site Asistan giriş kodun: ${code}`, ...mailBody(code, m.name) }); if (r && r.held) return json({ error: 'Bu adrese giriş kodu henüz açılmadı. Yöneticine haber ver.' }, 403); }
     catch (e) { console.log('otp mail', String(e)); return json({ error: 'Kod e-postası gönderilemedi. Biraz sonra tekrar dene.' }, 502); }
     await env.DB.prepare('INSERT OR REPLACE INTO otp (email, h, exp, tries, sent, nsent, win) VALUES (?, ?, ?, 0, ?, ?, ?)')
       .bind(email, await codeHash(email, code), now + 10 * MIN, now, nsent, inWin ? o.win : now).run();
