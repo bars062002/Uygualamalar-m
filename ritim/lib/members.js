@@ -11,6 +11,8 @@ export async function ensureMembers(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS login_log (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, email TEXT, how TEXT, at INTEGER)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS login_log_at ON login_log (at)'),
   ]);
+  // Sahip (Barış): yönetici, Ankara, mevcut Ritim hesabına bağlı
+  if (env.OWNER_EMAIL && env.OWNER_USER) await env.DB.prepare("INSERT OR IGNORE INTO members (email, name, bolge, rol, username, active, created) VALUES (?, ?, 'Ankara', 'admin', ?, 1, ?)").bind(normEmail(env.OWNER_EMAIL), env.OWNER_NAME || 'Sahip', env.OWNER_USER, Date.now()).run();
   ready = true;
 }
 export const normEmail = s => String(s || '').trim().toLowerCase();
