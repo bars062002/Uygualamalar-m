@@ -24,4 +24,7 @@ crons = ["* * * * *"]
 enabled = true
 
 [vars]
+OWNER_EMAIL = "brsakpnr@gmail.com"
+OWNER_USER = "brsakpnr"
+OWNER_NAME = "Barış Akpınar"
 GOOGLE_CLIENT_ID = "203367899275-ppsqfs6avfo82ie10ncbblqb8gmjhtb2.apps.googleusercontent.com"
