@@ -49,3 +49,7 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 - Özel kategori silinir (`ncDelete`, seçili özel kategoride "Kategoriyi sil"): boşsa hemen; notu varsa yerinde onay, notlar silinmez, `cat='-'` (Kategorisiz). Varsayılan beşli silinmez.
 - Otomatik öneri yalnız bilinen saha kodunu saha sayar: kabuk `sa-sites` iletisiyle Sahalar verisindeki 5 karakterlik kodları yollar (`ritim.siteCodes`); liste yoksa metinden saha önerilmez. Görev ekleme alanında ayraçsız 5 büyük harf de (liste varsa) bilinen kod olmalı.
 - Görev modülü (her tema): liste çipleri sarılır (yatay kaydırma yok), 12,5–12,8 px yazılar 13 px, yıldız / grup başlığı / filtre kaldırma ≥ 44 px, kategori çipi 44 px.
+
+## sa-v589 · Site Asistan Aylık veri yükleme (6 Aralık 2026)
+- `lib/veri.js` + `functions/api/veri.js`: yalnız sahip (members admin + OWNER_EMAIL / OWNER_USER) yükler, yayınlar, geri alır; `GET /api/data-version` ve `GET /api/data/file` oturumu olan herkese. Tablolar kodda CREATE IF NOT EXISTS (`ensureVeri`) ve `ritim/migrations/0001_veri_yukleme.sql`. Ham Excel `VERI_R2` (R2) bağlıysa orada, değilse D1 parçalarında (son 3 sürüm); JSON son 12 sürüm.
+- Bu depo herkese açık: anahtar/sır yazılmaz; iş verisi (Excel, JSON) depoya konmaz.
