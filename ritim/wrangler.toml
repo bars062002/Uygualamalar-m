@@ -22,3 +22,6 @@ crons = ["* * * * *"]
 # Sunucu kayıtları (Cloudflare → ritim-app → Observability): bildirim gönderimleri burada görünür
 [observability]
 enabled = true
+
+[vars]
+GOOGLE_CLIENT_ID = "203367899275-ppsqfs6avfo82ie10ncbblqb8gmjhtb2.apps.googleusercontent.com"
