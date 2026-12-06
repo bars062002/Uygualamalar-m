@@ -1,8 +1,12 @@
 import { json } from '../../lib/http.js';
 import { USER_RE, hashPassword, newSession, randomKey } from '../../lib/auth.js';
+import { ensureMembers } from '../../lib/members.js';
 
 // POST /api/register {username, password, name} → yeni hesap ve oturum
 export async function onRequestPost({ request, env }) {
+  // Üye listesi kurulduktan sonra yeni hesap yalnız kurumsal e-posta koduyla açılır
+  await ensureMembers(env);
+  if (await env.DB.prepare('SELECT 1 FROM members LIMIT 1').first()) return json({ error: 'Yeni hesaplar kurumsal e-posta koduyla açılıyor. Giriş ekranında "Kurumsal e-posta ile devam et"i seç.' }, 403);
   let b; try { b = await request.json(); } catch { return json({ error: 'Geçersiz istek.' }, 400); }
   const username = String(b.username || '').trim().toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
   const password = String(b.password || ''), name = String(b.name || '').trim().slice(0, 60);

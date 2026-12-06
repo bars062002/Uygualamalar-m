@@ -1,5 +1,6 @@
 import { json } from '../../lib/http.js';
 import { sha, bearer } from '../../lib/auth.js';
+import { ensureMembers, memberByUser } from '../../lib/members.js';
 
 // GET /api/me → hesap bilgisi ve kişisel kestirme adresi;  POST /api/me {logout:true} → oturumu kapat
 export async function onRequestGet({ request, env, data }) {
@@ -12,7 +13,10 @@ export async function onRequestGet({ request, env, data }) {
     const c = Object.fromEntries(r.map(x => [x.col, x.n]));
     if ((c.tasks || 0) + (c.notes || 0) > 0) legacy = { tasks: c.tasks || 0, notes: c.notes || 0 };
   }
-  return json({ username: u.username, name: u.name, quickUrl: `${origin}/api/quick?k=${encodeURIComponent(u.qkey)}`, legacy });
+  await ensureMembers(env);
+  const m = await memberByUser(env, u.username);
+  const member = m && m.active ? { email: m.email, ks: m.ks, bolge: m.bolge, rol: m.rol, gmail: m.gmail || null } : null;
+  return json({ username: u.username, name: u.name, member, quickUrl: `${origin}/api/quick?k=${encodeURIComponent(u.qkey)}`, legacy });
 }
 export async function onRequestPost({ request, env }) {
   await env.DB.prepare('DELETE FROM sessions WHERE token = ?').bind(await sha(bearer(request))).run();
