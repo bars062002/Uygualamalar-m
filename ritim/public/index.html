@@ -1113,6 +1113,11 @@ html.embed .vhead-actions .bk-open{height:52px; border-radius:16px}
 .notes-side{padding:18px; display:flex; flex-direction:column; gap:16px; position:sticky; top:calc(var(--sa-top,0px) + 70px); max-height:calc(100vh - 140px)}
 .note-list{display:flex; flex-direction:column; gap:12px; overflow:auto; padding:6px; margin:-6px; min-height:60px}
 /* Site Asistan sa-v603 · Düzenle paneli */
+/* sa-v604 · Sunum modu: not içeriği ve görevdeki kişi / telefon / adres / not alanları çizgili, bağlantılar kapalı */
+html.sunum .nt-s,html.sunum [data-sunum=gizli]{color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;background-image:repeating-linear-gradient(90deg,rgba(120,124,136,.30) 0 6px,transparent 6px 9px)!important;border-radius:4px;user-select:none}
+html.sunum #dNotes,html.sunum #dPerson,html.sunum #dPhone,html.sunum #dAddr,html.sunum #neBody,html.sunum #nePrev{filter:blur(7px);pointer-events:none;user-select:none}
+@media (prefers-reduced-transparency:reduce){html.sunum #dNotes,html.sunum #dPerson,html.sunum #dPhone,html.sunum #dAddr,html.sunum #neBody,html.sunum #nePrev{filter:none;color:transparent!important;-webkit-text-fill-color:transparent}}
+html.sunum a[href^="tel:"],html.sunum a[href^="mailto:"],html.sunum #dAddrLink,html.sunum .nt-call{pointer-events:none!important;opacity:.45!important}
 .rt-ed{position:fixed;z-index:80;top:calc(var(--sa-top,0px) + 12px);right:16px;width:min(340px,calc(100vw - 32px));padding:16px;display:flex;flex-direction:column;gap:12px}
 .rt-ed-h{display:flex;align-items:center;justify-content:space-between;font-size:16px}
 .rt-ed-p{margin:0;font-size:13px;color:var(--ink-2)}
@@ -3028,6 +3033,44 @@ html[data-tvar="hark"]:not(#gq1):not(#gq2):not(#gq3):not(#gq4):not(#gq5):not(#gq
   if (EMBED) document.documentElement.classList.add('embed');
   const HOST_THEME = { buz: 'dark', hark: 'light', gmavi: 'dark', ghassas: 'dark', altin: 'light', lamba: 'dark', deniz: 'light', yalin: 'light', yalinkoyu: 'dark', orman: 'light', ritim: 'light', ritimkrem: 'light', turkuaz: 'light', yesil: 'light', kadran: 'dark', sahne: 'dark', bordo: 'dark', amoled: 'dark', ritimkoyu: 'dark', oled: 'dark', applelight: 'light', apple: 'dark', glassy: 'dark', fumar: 'forest', suet: 'forest', cam: 'dark', kagit: 'light', brut: 'light', gece: 'dark', arduvaz: 'dark', sis: 'light', baris: 'light', kabartma: 'dark', sivicam: 'dark', isvicre: 'light', krem: 'light', noir: 'dark', atmosfer: 'light', banka: 'dark', lumi: 'light', reband: 'dark', taksi: 'light' };
   const HOST_SKINS = new Set(['cam', 'kagit', 'brut', 'gece', 'arduvaz', 'sis', 'baris', 'kabartma', 'sivicam', 'isvicre', 'krem', 'noir', 'atmosfer', 'banka', 'lumi', 'reband', 'taksi']); let skin = null;
+  /* sa-v604 · Sunum modu (Site Asistan Ayarlar'dan, KVKK): kişi adları baş harfe, telefon / e-posta / IBAN / TC / ₺ tutarları gizlenir;
+     not içeriği ve görevdeki kişi / telefon / adres / not alanları çizgili gösterilir. Veri değişmez; Site Asistan'daki sa-sunum.js ile aynı kurallar. */
+  const SN = (() => {
+    let on = false; const NM = new Map(), ORIG = new WeakMap(), SET = new WeakMap(), TOUCH = new Set();
+    const low = s => s.toLocaleLowerCase('tr-TR');
+    const UNIT = '(?:\\s?(?:bin|Bin|BİN|milyon|Milyon|milyar|Milyar|Mn|mn|Mr|M|B|K))?';
+    const RE_MONEY = new RegExp('[-−+]?₺\\s?\\d[\\d.,]*' + UNIT + '|[-−+]?\\d[\\d.,]*' + UNIT + '\\s?(?:[MBK]?₺|TL(?![\\p{L}])|TRY(?![\\p{L}]))', 'gu');
+    const RE_MAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, RE_IBAN = /\bTR\s?\d{2}(?:\s?\d{4}){5}\s?\d{2}\b/gi;
+    const RE_PHONE = /(?<![\p{L}\d.,/:-])(?:\+90[\s-]?|0[\s-]?)?\(?[2-5]\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\d|[.,/:-]\d)/gu;
+    const RE_ID = /(?<![\p{L}\d.,/:-])\d{10,11}(?!\d|[.,/:-]\d)/gu;
+    const names = t => { if (!NM.size) return t; const l = low(t); if (l.length !== t.length) return t;
+      const re = /[\p{L}\p{N}]+/gu; let m, out = '', last = 0;
+      while ((m = re.exec(l))) { const arr = NM.get(m[0]); if (!arr) continue; const i = m.index;
+        for (const [full, rep] of arr) { if (!l.startsWith(full, i)) continue; const e = i + full.length, nx = l.charAt(e); if (nx && /[\p{L}\p{N}]/u.test(nx)) continue; out += t.slice(last, i) + rep; last = e; re.lastIndex = e; break; } }
+      return last ? out + t.slice(last) : t; };
+    const mask = s => { if (typeof s !== 'string' || s.length < 4) return s; let o = names(s);
+      if (/\d|@/.test(o)) o = o.replace(RE_MAIL, 'e-posta gizli').replace(RE_IBAN, 'TR•• •••• gizli').replace(RE_MONEY, '•••• ₺').replace(RE_PHONE, '0••• ••• •• ••').replace(RE_ID, '•••••••••••');
+      return o; };
+    const SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, TEMPLATE: 1 };
+    const doText = n => { const v = n.nodeValue; if (!v || v.length < 4 || SET.get(n) === v) return; const p = n.parentElement; if (!p || SKIP[p.nodeName] || p.closest('[contenteditable="true"]')) return;
+      const m = mask(v); if (m !== v) { ORIG.set(n, v); SET.set(n, m); TOUCH.add(n); n.nodeValue = m; } };
+    const walk = r => { if (!r) return; if (r.nodeType === 3) return doText(r); if (r.nodeType !== 1 || SKIP[r.nodeName]) return;
+      const tw = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); for (let n = tw.nextNode(); n; n = tw.nextNode()) doText(n); };
+    const mo = new MutationObserver(rs => { if (!on) return; for (const r of rs) r.type === 'childList' ? r.addedNodes.forEach(walk) : doText(r.target); });
+    const restore = () => { TOUCH.forEach(n => { if (ORIG.has(n) && SET.get(n) === n.nodeValue) n.nodeValue = ORIG.get(n); ORIG.delete(n); SET.delete(n); }); TOUCH.clear(); };
+    return {
+      set(v) { v = !!v; if (v === on) return; on = v; document.documentElement.classList.toggle('sunum', on);
+        if (on) { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); walk(document.body); } else { mo.disconnect(); restore(); } },
+      names(list) { NM.clear(); (list || []).forEach(x => { if (!Array.isArray(x) || typeof x[0] !== 'string' || typeof x[1] !== 'string') return; const k = x[0].split(' ')[0]; let a = NM.get(k); if (!a) NM.set(k, a = []); a.push([x[0], x[1]]); });
+        NM.forEach(a => a.sort((p, q) => q[0].length - p[0].length)); if (on) walk(document.body); }
+    };
+  })();
+  addEventListener('message', e => {
+    const d = e.data; if (!EMBED || !d || (d.type !== 'sa-insets' && d.type !== 'sa-sunum-names')) return;
+    let host = ''; try { host = new URL(e.origin).hostname; } catch (_) { return; }
+    if (!/^site-asistan[\w-]*\.brsakpnr\.workers\.dev$|^localhost$/.test(host)) return;
+    if (d.type === 'sa-sunum-names') SN.names(d.names); else if ('sunum' in d) SN.set(d.sunum);
+  });
   let saOn = null, replayT = 0;
   const replayView = () => { clearTimeout(replayT); replayT = setTimeout(() => { if (STORE.ready && motionOK() && !document.hidden) enterView(); }, 80); };
   /* Uygulamaya arka plandan dönünce de (Site Asistan'da Ritim açıksa ya da Ritim tek başına) */
@@ -3618,7 +3661,7 @@ html[data-tvar="hark"]:not(#gq1):not(#gq2):not(#gq3):not(#gq4):not(#gq5):not(#gq
         <span class="ttl">${isInbox(t) && t.due ? '<span class="pill newp">Yeni</span>' : ''}<span class="ttx">${esc(t.title)}</span></span>
         ${(() => { const m = [sdays >= 2 ? `<span class="pill stale num" title="Son değişiklikten bu yana ${sdays} gün geçti">${ico('bell')}${sdays} gündür bekliyor</span>` : '',
             t.subs.length ? `<span class="chip num">${ico('subs')}${sd}/${t.subs.length}</span>` : '',
-            t.person ? `<span class="chip">${ico('user')}${esc(t.person)}</span>` : t.phone ? `<span class="chip">${ico('phone')}${esc(t.phone)}</span>` : ''].join('');
+            t.person ? `<span class="chip">${ico('user')}<span data-sunum="gizli">${esc(t.person)}</span></span>` : t.phone ? `<span class="chip">${ico('phone')}${esc(t.phone)}</span>` : ''].join('');
           return m ? `<span class="meta">${m}</span>` : ''; })()}
       </button>
       <span class="tactions"><button class="star ${t.star ? 'on' : ''}" data-star aria-label="${t.star ? 'Önemli işaretini kaldır' : 'Önemli olarak işaretle'}" aria-pressed="${t.star}">${ico('star')}</button></span>
