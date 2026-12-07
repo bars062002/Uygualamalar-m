@@ -1,20 +1,32 @@
-// Site Asistan · Aylık veri yükleme (sa-v589). Yalnız sahip (Barış) yükler; herkes yayındaki sürümü okur.
-// Tablolar: uploads (sürüm kayıtları), upload_parts (sıkıştırılmış JSON / dizin / ham Excel parçaları), data_active (yayındaki sürüm),
-// upload_log (yayınla / geri al / sil kaydı). Şema kodda CREATE IF NOT EXISTS ile kurulur; aynı şema ritim/migrations/0001_veri_yukleme.sql.
-// Ham Excel: env.VERI_R2 (R2) bağlıysa orada, değilse D1'de 1 MB parçalar hâlinde (D1 boyutu için yalnız son 3 sürüm).
+// Site Asistan · Aylık veri yükleme (sa-v589, şema 2). Yalnız sahip (Barış) yükler; herkes yayındaki sürümü okur.
+// Ağır iş tarayıcıda: Excel ayrıştırma, normalleştirme, önceki sürüme göre fark, gzip (CompressionStream) ve parçalama.
+// Sunucu (Workers ücretsiz plan, istek başına 10 ms CPU) büyük gövdeyi hiç ayrıştırmaz: yalnız yetki, boyut, şema sürümü,
+// özet sayıların tutarlılığı ve gzip kuyruğundaki sağlama toplamını (CRC32 + boyut, 8 bayt) denetler ve parçaları saklar.
+// Parçalar D1'de base64 METİN olarak durur: D1 BLOB okurken/yazarken Array.from ile bayt bayt sayı dizisine çevrilir (MB başına
+// on milisaniyeler CPU); metin olduğu gibi geçer. Her parça ≤ 500.000 karakter (375 KB ham): D1 satır sınırının (2 MB) çok altında ve
+// istek başına iş (gövdeyi okuma + D1'e JSON olarak iletme) ~3 ms'de kalır (ölçüm: neo/v589b/bench.mjs).
+// Tablolar: uploads, upload_parts, data_active, upload_log (CREATE IF NOT EXISTS; aynı şema ritim/migrations/0001_veri_yukleme.sql).
 import { randomKey } from './auth.js';
 import { normEmail } from './members.js';
 
-export const KINDS = { saha: { label: 'Kira raporu', file: 'data.js' }, f12: { label: 'Focus 12', file: 'f12-sum.json' } };
-export const KEEP = 12, KEEP_RAW = 3, PART = 1000 * 1000, MAX_JSON = 12 * 1024 * 1024, MAX_RAW = 20 * 1024 * 1024;
+export const SV = 2;
+// Her türün parçaları: json = uygulamanın okuduğu dosya (gzip), idx = fark için dizin (gzip),
+// f12: mon = Focus 12 sekmesinin yüklenen ay kayıtları (f12-ay.js), ds = o ayın ham kalem listeleri (f12-ds/<ay>.json)
+export const KINDS = {
+  saha: { label: 'Kira raporu', file: 'data.js', parts: { json: 1, idx: 1 }, need: ['json', 'idx'] },
+  f12: { label: 'Focus 12', file: 'f12-sum.json', parts: { json: 1, idx: 1, mon: 1, ds: 1 }, need: ['json', 'idx', 'mon'] },
+};
+export const KEEP = 12, KEEP_RAW = 3, PART = 500 * 1000;
+export const MAX = { json: 16e6, idx: 12e6, mon: 8e6, ds: 16e6, raw: 20 * 1024 * 1024 };   // gzip/ham bayt (raw: .xlsx). json/ds ≤ 16 MB → ≤ 43 parça: Site Asistan sunucusu dosyayı parça parça ister (istek başına en çok 50 alt istek)
+export const MAX_META = 64 * 1024;
 
 let ready = false;
 export async function ensureVeri(env) {
   if (ready) return;
   await env.DB.batch([
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS uploads (id TEXT PRIMARY KEY, kind TEXT NOT NULL, period TEXT, label TEXT, fname TEXT, fsize INTEGER, nrows INTEGER, summary TEXT, status TEXT NOT NULL DEFAULT 'taslak', who TEXT, created INTEGER, published INTEGER, unpublished INTEGER, json_size INTEGER, json_parts INTEGER, idx_parts INTEGER, raw_parts INTEGER NOT NULL DEFAULT 0, raw_where TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS uploads (id TEXT PRIMARY KEY, kind TEXT NOT NULL, period TEXT, label TEXT, fname TEXT, fsize INTEGER, nrows INTEGER, summary TEXT, status TEXT NOT NULL DEFAULT 'taslak', who TEXT, created INTEGER, published INTEGER, unpublished INTEGER, json_size INTEGER, parts TEXT, raw_parts INTEGER NOT NULL DEFAULT 0, raw_where TEXT, sv INTEGER)"),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS uploads_kind ON uploads (kind, created)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS upload_parts (id TEXT NOT NULL, part TEXT NOT NULL, n INTEGER NOT NULL, data BLOB, PRIMARY KEY (id, part, n))'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS upload_parts (id TEXT NOT NULL, part TEXT NOT NULL, n INTEGER NOT NULL, data TEXT, PRIMARY KEY (id, part, n))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS data_active (kind TEXT PRIMARY KEY, upload_id TEXT NOT NULL, at INTEGER, who TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS upload_log (id INTEGER PRIMARY KEY AUTOINCREMENT, upload_id TEXT, kind TEXT, act TEXT, who TEXT, at INTEGER)'),
   ]);
@@ -25,116 +37,92 @@ export async function ensureVeri(env) {
 export async function isOwner(env, username) {
   if (!username) return false;
   const oe = normEmail(env.OWNER_EMAIL);
-  const m = await env.DB.prepare("SELECT email, rol, active FROM members WHERE username = ?").bind(username).first().catch(() => null);
+  const m = await env.DB.prepare('SELECT email, rol, active FROM members WHERE username = ?').bind(username).first().catch(() => null);
   if (m && m.active && m.rol === 'admin' && oe && normEmail(m.email) === oe) return true;
   return !!env.OWNER_USER && username === env.OWNER_USER;
 }
 
-/* ---------- sıkıştırma ve parça deposu ---------- */
-const enc = new TextEncoder(), dec = new TextDecoder();
-async function pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
-export const gzip = bytes => pipe(bytes, new CompressionStream('gzip'));
-export const gunzip = bytes => pipe(bytes, new DecompressionStream('gzip'));
-export const gzText = s => gzip(enc.encode(s));
-export const unGzText = async b => dec.decode(await gunzip(b));
-
-export async function putParts(env, id, part, bytes) {
-  const n = Math.max(1, Math.ceil(bytes.length / PART)), st = [env.DB.prepare('DELETE FROM upload_parts WHERE id = ? AND part = ?').bind(id, part)];
-  for (let i = 0; i < n; i++) st.push(env.DB.prepare('INSERT INTO upload_parts (id, part, n, data) VALUES (?, ?, ?, ?)').bind(id, part, i, bytes.slice(i * PART, (i + 1) * PART).buffer));
-  await env.DB.batch(st);
-  return n;
-}
-export async function getParts(env, id, part) {
-  const rows = (await env.DB.prepare('SELECT data FROM upload_parts WHERE id = ? AND part = ? ORDER BY n').bind(id, part).all()).results || [];
-  if (!rows.length) return null;
-  const L = rows.map(r => new Uint8Array(r.data)), out = new Uint8Array(L.reduce((a, b) => a + b.length, 0));
-  let o = 0; for (const b of L) { out.set(b, o); o += b.length; }
+/* ---------- base64 (yerleşik çözücü; yoksa atob) ---------- */
+export function b64dec(s) {
+  if (typeof Uint8Array.fromBase64 === 'function') return Uint8Array.fromBase64(s);
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
 
-/* ---------- şema denetimi, sayılar, dizin, fark ---------- */
-const YMD = /^(\d{4}-\d{2}-\d{2})?$/;
-const isStr = v => typeof v === 'string';
-export function validate(kind, f) {
-  const err = [], e = (s) => { if (err.length < 20) err.push(s); };
-  if (!f || typeof f !== 'object') return ['Veri boş.'];
+/* ---------- beyan edilen parçaların denetimi (gövde yok, yalnız sayılar) ---------- */
+const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+const isNum = (v, lo, hi) => typeof v === 'number' && isFinite(v) && v >= lo && v <= hi;
+const b64len = n => 4 * Math.ceil(n / 3);
+// parts: { json: { gz, raw, crc, n, b64 } ... }  gz = gzip bayt, raw = açık metin bayt (gzip ISIZE), crc = CRC32 (açık metin), n = parça sayısı, b64 = toplam karakter
+export function checkParts(kind, parts, extra) {
+  const err = [], K = KINDS[kind];
+  if (!parts || typeof parts !== 'object') return ['Parça bilgisi yok.'];
+  for (const p of K.need) if (!parts[p]) err.push(`"${p}" parçası eksik.`);
+  for (const [p, d] of Object.entries(parts)) {
+    if (!K.parts[p]) { err.push(`Bilinmeyen parça: ${p}.`); continue; }
+    if (!d || !isInt(d.gz, 20, MAX[p]) || !isInt(d.raw, 1, 512e6) || !isInt(d.crc, 0, 0xFFFFFFFF) || !isInt(d.n, 1, 400) || !isInt(d.b64, 28, 4 * MAX[p])) { err.push(`"${p}" parça bilgisi geçersiz.`); continue; }
+    if (d.b64 < b64len(d.gz) || d.b64 > b64len(d.gz) + 4 * d.n) err.push(`"${p}" base64 uzunluğu gzip boyutuyla uyuşmuyor.`);
+    if (Math.ceil(d.b64 / PART) > d.n) err.push(`"${p}" parça sayısı az (parça başına en çok ${PART} karakter).`);
+    if (d.raw > 256 * d.gz + 1024) err.push(`"${p}" sıkıştırma oranı olağan dışı.`);
+  }
+  if (extra && extra.raw) { const r = extra.raw; if (!isInt(r.size, 1, MAX.raw) || !isInt(r.n, 1, 80) || !isInt(r.b64, 4, 4 * MAX.raw) || r.b64 !== b64len(r.size)) err.push('Ham dosya bilgisi geçersiz.'); }
+  return err;
+}
+
+/* ---------- özet sayılarının tutarlılığı (tam satır taraması yok) ---------- */
+export function checkStats(kind, s, b) {
+  const err = [], e = t => { if (err.length < 12) err.push(t); };
+  if (!s || typeof s !== 'object') return ['Özet sayılar yok.'];
   if (kind === 'saha') {
-    if (!Array.isArray(f.sites)) return ['sites listesi yok.'];
-    if (f.sites.length < 50 || f.sites.length > 50000) e(`Saha sayısı beklenmedik: ${f.sites.length}.`);
-    if (!f.leh || typeof f.leh !== 'object') e('Lehtar rehberi (leh) yok.');
-    if (!isStr(f.v) || !/^\d{4}-\d{2}-\d{2}$/.test(f.v)) e('Veri tarihi (v) geçersiz.');
-    const seen = new Set();
-    f.sites.forEach((s, i) => {
-      if (!s || !isStr(s.no) || !s.no) return e(`Saha ${i + 1}: Saha No yok.`);
-      if (seen.has(s.no)) e(`Saha No ${s.no} iki kez var.`); seen.add(s.no);
-      for (const k of ['kod', 'ad', 'il', 'ilce', 'dur']) if (!isStr(s[k])) e(`Saha ${s.no}: ${k} metin değil.`);
-      if (!Array.isArray(s.k)) return e(`Saha ${s.no}: sözleşme listesi yok.`);
-      s.k.forEach(k => {
-        if (!k || !isStr(k.no) || !k.no) return e(`Saha ${s.no}: sözleşme no yok.`);
-        if (!Array.isArray(k.l)) e(`Sözleşme ${k.no}: lehtar listesi yok.`);
-        if (k.son) {
-          if (!YMD.test(k.son.bas || '') || !YMD.test(k.son.bit || '')) e(`Sözleşme ${k.no}: tarih biçimi geçersiz.`);
-          if (k.son.tut !== '' && !isFinite(Number(k.son.tut))) e(`Sözleşme ${k.no}: tutar sayı değil.`);
-        }
-      });
-    });
+    if (!isInt(s.sites, 50, 50000)) e(`Saha sayısı beklenmedik: ${s.sites}.`);
+    if (!isInt(s.kontrat, 0, 500000) || s.kontrat < s.sites) e('Sözleşme sayısı saha sayısından az olamaz.');
+    if (!isInt(s.aktif, 0, 500000) || s.aktif > s.kontrat) e('Aktif sözleşme sayısı tutarsız.');
+    if (!isInt(s.tutarYok, 0, 500000) || s.tutarYok > s.kontrat) e('Tutarı boş sözleşme sayısı tutarsız.');
+    if (!isInt(s.bit90, 0, 500000) || s.bit90 > s.aktif) e('90 gün içinde biten sözleşme sayısı tutarsız.');
+    if (!isNum(s.kira, 0, 1e13)) e('Kira toplamı geçersiz.');
+    const il = s.il && typeof s.il === 'object' ? Object.values(s.il) : null;
+    if (!il || il.length > 120 || !il.every(v => isInt(v, 0, 50000)) || il.reduce((a, v) => a + v, 0) !== s.sites) e('İl dağılımı saha sayısıyla aynı değil.');
+    if (b && isInt(b.nrows, 0, 2e6) && b.nrows < s.kontrat) e('Okunan satır sayısı sözleşme sayısından az.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.v || '')) e('Veri tarihi (v) geçersiz.');
   } else if (kind === 'f12') {
-    const chk = (m, nm) => {
-      if (!m || typeof m !== 'object') return e(`${nm} yok.`);
-      if (!/^\d{4}-\d{2}$/.test(m.key || '')) e(`${nm}: dönem (key) geçersiz.`);
-      if (!Array.isArray(m.cat) || m.cat.length !== 12) e(`${nm}: 12 kalem beklenir.`);
-      if (!Array.isArray(m.wt) || m.wt.length !== 12) e(`${nm}: 12 ağırlık beklenir.`);
-      else { const w = m.wt.reduce((a, b) => a + Number(b || 0), 0); if (Math.abs(w - 100) > 0.01) e(`${nm}: ağırlık toplamı ${w}.`); }
-      if (!Array.isArray(m.ks) || m.ks.length < 5 || m.ks.length > 500) return e(`${nm}: KS listesi beklenmedik.`);
-      if (m.n !== m.ks.length) e(`${nm}: n (${m.n}) KS sayısıyla (${m.ks.length}) aynı değil.`);
-      m.ks.forEach((k, i) => {
-        if (!k || !isStr(k.n) || !k.n) return e(`${nm}: ${i + 1}. KS adı yok.`);
-        if (!isFinite(Number(k.tot))) e(`${nm}: ${k.n} toplam puan sayı değil.`);
-        if (k.rk !== i + 1) e(`${nm}: ${k.n} sırası ${k.rk} (beklenen ${i + 1}).`);
-        if (!Array.isArray(k.it) || k.it.length !== 12) e(`${nm}: ${k.n} 12 kalem içermiyor.`);
-      });
-    };
-    chk(f.cur, 'cur');
-    if (f.prev) { chk(f.prev, 'prev'); if (f.cur && f.prev.key >= f.cur.key) e('prev dönemi cur döneminden önce olmalı.'); }
+    if (!isInt(s.ks, 5, 500)) e(`KS sayısı beklenmedik: ${s.ks}.`);
+    if (!isInt(s.bolge, 1, 30)) e('Bölge sayısı geçersiz.');
+    if (!isInt(s.ankara, 0, 500) || s.ankara > s.ks) e('Ankara KS sayısı tutarsız.');
+    if (s.ort !== null && !isNum(s.ort, 0, 100)) e('Ortalama puan 0–100 dışında.');
+    if (s.ankOrt !== null && !isNum(s.ankOrt, 0, 100)) e('Ankara ortalaması 0–100 dışında.');
+    if (!isNum(s.wsum, 99.99, 100.01)) e(`Kalem ağırlıkları toplamı ${s.wsum} (100 olmalı).`);
+    if (!/^\d{4}-\d{2}$/.test(s.key || '') || (b && s.key !== b.period)) e('Özet dönemi yükleme dönemiyle aynı değil.');
+    if (s.prevKey != null && !(String(s.prevKey) < String(s.key))) e('Önceki dönem bu dönemden sonra olamaz.');
+    if (!isInt(s.months, 1, 60) || !isInt(s.dsRows, 0, 5e6)) e('Ay ya da ham liste sayısı geçersiz.');
   } else e('Bilinmeyen veri türü.');
   return err;
 }
-const day = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);   // Europe/Istanbul (UTC+3, yaz saati yok)
-const dayAdd = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-export function stats(kind, f) {
-  if (kind === 'saha') {
-    const s = { sites: 0, kontrat: 0, aktif: 0, kira: 0, bit90: 0, tutarYok: 0, il: {} }, t = day(), t90 = dayAdd(t, 90);
-    for (const x of f.sites) { s.sites++; s.il[x.il || '—'] = (s.il[x.il || '—'] || 0) + 1;
-      for (const k of x.k) { s.kontrat++; if (!k.son || k.son.tut === '') s.tutarYok++;
-        if (k.dur === 'Aktif') { s.aktif++; if (k.son && (k.son.pb || 'TRY') === 'TRY') { const v = Number(k.son.tut); if (isFinite(v)) s.kira += v; }
-          if (k.son && k.son.bit >= t && k.son.bit <= t90) s.bit90++; } } }
-    s.kira = Math.round(s.kira * 100) / 100; return s;
-  }
-  const c = f.cur, ks = c.ks, reg = new Set(ks.map(k => k.reg)), ank = ks.filter(k => k.reg === 'Ankara');
-  const avg = L => L.length ? Math.round(L.reduce((a, k) => a + Number(k.tot || 0), 0) / L.length * 100) / 100 : null;
-  return { key: c.key, label: c.label, ks: ks.length, bolge: reg.size, ort: avg(ks), ankara: ank.length, ankOrt: avg(ank), lider: ks[0] ? ks[0].n : '', prevKey: f.prev ? f.prev.key : null };
+
+/* ---------- parça deposu ---------- */
+export async function partInfo(env, id) {   // parça başına adet + toplam karakter (uzunluğu D1 hesaplar)
+  const rows = (await env.DB.prepare('SELECT part, COUNT(*) c, SUM(length(data)) l FROM upload_parts WHERE id = ? GROUP BY part').bind(id).all()).results || [];
+  const o = {}; for (const r of rows) o[r.part] = { c: r.c, l: r.l }; return o;
 }
-export function index(kind, f) {
-  if (kind === 'saha') { const s = {}, k = {}; for (const x of f.sites) { s[x.no] = 1; for (const c of x.k) k[x.no + '|' + c.no] = [c.dur, c.son ? c.son.tut : '']; } return { s, k }; }
-  const o = {}; for (const k of f.cur.ks) o[k.n] = [k.tot, k.rk, k.reg]; return { key: f.cur.key, ks: o };
+// gzip başı (1f 8b 08 → "H4sI") ve kuyruğu (CRC32 + ISIZE, küçük endian). Yalnız ilk 4 ve son 16 karakter okunur.
+export async function gzTrailer(env, id, part, n) {
+  const a = await env.DB.prepare('SELECT substr(data, 1, 4) h FROM upload_parts WHERE id = ? AND part = ? AND n = 0').bind(id, part).first();
+  const z = await env.DB.prepare('SELECT substr(data, -16) t, length(data) l FROM upload_parts WHERE id = ? AND part = ? AND n = ?').bind(id, part, n - 1).first();
+  if (!a || !z || z.l < 16) return null;
+  const t = b64dec(z.t), k = t.length - 8, u32 = i => (t[i] | (t[i + 1] << 8) | (t[i + 2] << 16) | (t[i + 3] << 24)) >>> 0;
+  return { head: a.h === 'H4sI', crc: u32(k), isize: u32(k + 4) };
 }
-export function diff(kind, a, b) {   // a: yeni dizin, b: önceki dizin (yoksa null)
-  if (!b) return null;
-  if (kind === 'saha') {
-    const d = { yeniSaha: 0, cikanSaha: 0, yeniKontrat: 0, tutarDegisen: 0, sureSonu: 0 };
-    for (const s in a.s) if (!b.s[s]) d.yeniSaha++;
-    for (const s in b.s) if (!a.s[s]) d.cikanSaha++;
-    for (const k in a.k) { const o = b.k[k], n = a.k[k]; if (!o) { d.yeniKontrat++; continue; }
-      if (String(o[1]) !== String(n[1]) && o[1] !== '' && n[1] !== '') d.tutarDegisen++;
-      if (n[0] === 'Süre Sonu' && o[0] !== 'Süre Sonu') d.sureSonu++; }
-    return d;
-  }
-  const d = { yeniKs: 0, cikanKs: 0, siraDegisen: 0, ankara: [], ayni: a.key === b.key };
-  for (const n in a.ks) { const o = b.ks[n]; if (!o) { d.yeniKs++; continue; } if (o[1] !== a.ks[n][1]) d.siraDegisen++;
-    if (a.ks[n][2] === 'Ankara') d.ankara.push([n, a.ks[n][1], o[1], Math.round((a.ks[n][0] - o[0]) * 100) / 100]); }
-  for (const n in b.ks) if (!a.ks[n]) d.cikanKs++;
-  d.ankara.sort((x, y) => x[1] - y[1]);
-  return d;
+export async function partsText(env, id, part) {
+  const rows = (await env.DB.prepare('SELECT data FROM upload_parts WHERE id = ? AND part = ? ORDER BY n').bind(id, part).all()).results || [];
+  return rows.length ? rows.map(r => r.data) : null;
+}
+export async function partsBytes(env, id, part) {   // her parça ayrı çözülür (parçalar 3 baytın katında kesilir)
+  const L = await partsText(env, id, part);
+  return L ? L.map(b64dec) : null;
+}
+
+export async function activeOf(env, kind) {
+  return env.DB.prepare('SELECT u.id, u.kind, u.period, u.label, u.summary, u.parts, u.published, u.json_size, a.at, a.who FROM data_active a JOIN uploads u ON u.id = a.upload_id WHERE a.kind = ?').bind(kind).first();
 }
 // Önceki sürümün sayıları ile yeni sayılar arasındaki farklar (özet kartlarındaki "+13 Ekim'e göre")
 export function delta(kind, s, p) {
@@ -144,23 +132,22 @@ export function delta(kind, s, p) {
   if (kind === 'saha' && p.kira) o.kiraPct = Math.round((s.kira - p.kira) / p.kira * 1000) / 10;
   return o;
 }
-export async function activeOf(env, kind) {
-  return env.DB.prepare('SELECT u.id, u.kind, u.period, u.label, u.summary, u.published, u.json_size, a.at, a.who FROM data_active a JOIN uploads u ON u.id = a.upload_id WHERE a.kind = ?').bind(kind).first();
-}
 export const newId = () => Date.now().toString(36) + '-' + randomKey(6).replace(/[^A-Za-z0-9]/g, 'x');
 export async function logAct(env, id, kind, act, who) {
   await env.DB.prepare('INSERT INTO upload_log (upload_id, kind, act, who, at) VALUES (?, ?, ?, ?, ?)').bind(id, kind, act, who, Date.now()).run();
 }
-// Saklama: türe göre son KEEP sürüm (yayındaki her zaman kalır); ham Excel yalnız son KEEP_RAW sürümde.
+export function refsOf(row) { try { const r = JSON.parse(row.summary || '{}').refs; return r && typeof r === 'object' ? r : {}; } catch (_) { return {}; } }
+// Saklama: türe göre son KEEP sürüm (yayındaki ve onun başvurduğu ham liste sürümleri her zaman kalır); ham Excel yalnız son KEEP_RAW sürümde.
 export async function prune(env, kind) {
-  const act = await env.DB.prepare('SELECT upload_id FROM data_active WHERE kind = ?').bind(kind).first();
+  const act = await activeOf(env, kind), keep = new Set(act ? [act.id, ...Object.values(refsOf(act))] : []);
   const rows = (await env.DB.prepare('SELECT id, raw_parts, raw_where FROM uploads WHERE kind = ? ORDER BY created DESC').bind(kind).all()).results || [];
   const st = [];
   rows.forEach((r, i) => {
-    if (act && r.id === act.upload_id) return;
+    if (keep.has(r.id)) return;
     if (i >= KEEP) { st.push(env.DB.prepare('DELETE FROM upload_parts WHERE id = ?').bind(r.id), env.DB.prepare('DELETE FROM uploads WHERE id = ?').bind(r.id)); return; }
     if (i >= KEEP_RAW && r.raw_parts && r.raw_where === 'd1') st.push(env.DB.prepare("DELETE FROM upload_parts WHERE id = ? AND part = 'raw'").bind(r.id), env.DB.prepare("UPDATE uploads SET raw_parts = 0, raw_where = 'silindi' WHERE id = ?").bind(r.id));
   });
+  const old = (await env.DB.prepare("SELECT id FROM uploads WHERE kind = ? AND status = 'yukleniyor' AND created < ?").bind(kind, Date.now() - 864e5).all()).results || [];   // yarım kalmış yüklemeler (1 gün)
+  for (const r of old) st.push(env.DB.prepare('DELETE FROM upload_parts WHERE id = ?').bind(r.id), env.DB.prepare('DELETE FROM uploads WHERE id = ?').bind(r.id));
   if (st.length) await env.DB.batch(st);
-  if (env.VERI_R2) for (const r of rows.slice(KEEP)) { if (r.raw_where === 'r2') await env.VERI_R2.delete('veri/' + r.id + '.xlsx').catch(() => {}); }
 }
