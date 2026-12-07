@@ -4052,12 +4052,12 @@ html[data-tvar="hark"]:not(#gq1):not(#gq2):not(#gq3):not(#gq4):not(#gq5):not(#gq
   const selIds = () => sel ? [...sel].filter(byId) : [];
   function selEnter(id) {
     if (ui.route !== 'gorevler') return;
-    swClose(true); sel = new Set(id ? [id] : []); document.body.classList.add('selmode');
+    swClose(true); sel = new Set(id ? [id] : []); document.body.classList.add('selmode'); if (IN_HOST) try { parent.postMessage({ type: 'rt-sel', on: true }, hostOrigin); } catch (_) {} /* sa-v603: kabuk + Görev düğmesini seçim çubuğunun üstünden kaldırır */
     if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
     render(); selPaint();
   }
   function selExit(silent) {
-    if (!sel) return; sel = null; document.body.classList.remove('selmode');
+    if (!sel) return; sel = null; document.body.classList.remove('selmode'); if (IN_HOST) try { parent.postMessage({ type: 'rt-sel', on: false }, hostOrigin); } catch (_) {}
     if (!silent) render();
     selPaint();
   }
@@ -4739,6 +4739,8 @@ html[data-tvar="hark"]:not(#gq1):not(#gq2):not(#gq3):not(#gq4):not(#gq5):not(#gq
   rtCsApply();
   function rtEdToggle() {
     let p = $('#rtEd'); if (p) { p.remove(); return; }
+    const selGo = () => { if (ui.route !== 'gorevler') { location.hash = '#gorevler'; setTimeout(() => { const b = $('#selStart'); if (b) b.click(); }, 350); } else { const b = $('#selStart'); if (b) b.click(); } };
+    if (document.documentElement.clientWidth < 900) { selGo(); return; } /* telefonda tek sütun: kart boyu etkisiz, kalem doğrudan seçim kipini açar */
     p = document.createElement('div'); p.id = 'rtEd'; p.className = 'card rt-ed'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Düzenle');
     const paint = () => { const v = rtCsApply();
       p.innerHTML = `<div class="rt-ed-h"><b>Düzenle</b><button type="button" class="btn icon sm" data-rted="x" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -4748,7 +4750,7 @@ html[data-tvar="hark"]:not(#gq1):not(#gq2):not(#gq3):not(#gq4):not(#gq5):not(#gq
     paint(); document.body.appendChild(p);
     p.addEventListener('click', e => { const c = e.target.closest('[data-rtcs]'); if (c) { lsSet('ritim.cs', c.dataset.rtcs); paint(); return; }
       const a = e.target.closest('[data-rted]'); if (!a) return; p.remove();
-      if (a.dataset.rted === 'sel') { if (ui.route !== 'gorevler') { location.hash = '#gorevler'; setTimeout(() => { const b = $('#selStart'); if (b) b.click(); }, 350); } else { const b = $('#selStart'); if (b) b.click(); } } });
+      if (a.dataset.rted === 'sel') selGo(); });
     p.addEventListener('keydown', e => { if (e.key === 'Escape') p.remove(); });
     setTimeout(() => { const f = p.querySelector('[aria-checked="true"]'); if (f) f.focus(); }, 30);
   }
