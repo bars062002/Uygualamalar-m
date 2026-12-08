@@ -6165,7 +6165,7 @@ if (window.__rtLayInit) window.__rtLayInit();
         var hasTxt = own || (e.innerText || '').trim(), ctl = tg === 'BUTTON' || tg === 'A' || e.getAttribute('role') === 'button' || e.getAttribute('role') === 'tab';
         var cs = getComputedStyle(e), cls = '';
         if (ACSON && (hasTxt || (ctl && e.querySelector('svg')))) {
-          var bg = rgb(cs.backgroundColor), bi = cs.backgroundImage, gi = bi && bi !== 'none' && /gradient/.test(bi) ? colorsIn(bi) : [];
+          var bg = rgb(cs.backgroundColor), bi = cs.backgroundImage, gi = bi && bi !== 'none' && /gradient/.test(bi) && !/^0(%|px)? /.test(cs.backgroundSize) ? colorsIn(bi) : [] /* sa-v616: görünmez (0 genişlik) üstü çizili çizgisi dolgu sayılmaz; Cam Akşam'da beyaz vurgu başlıkların arkasına karartı koyuyordu */;
           var fillAcc = acc(bg) || (gi.length && gi.some(acc)), fillWarn = !fillAcc && ((bg && (bg[3] == null || bg[3] > .55) && isWarn(bg)) || (gi.length && gi.every(isWarn)));
           var sat = function (c) { return c && (c[3] == null || c[3] > .55) && Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) > 70 && Math.max(c[0], c[1], c[2]) < 236; };
           var fillOther = !fillAcc && !fillWarn && (sat(bg) ? bg : gi.length && gi.every(sat) ? gi[0] : null);
