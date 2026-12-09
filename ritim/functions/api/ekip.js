@@ -5,7 +5,7 @@ import { json } from '../../lib/http.js';
 // udocs (owner '~ekip' — kullanıcı adında ~ olamaz, col 'ekip'): id 'doc' → { doc, rev, owner, by, name, at } · id 'hist' → son 30 sürüm [{ at, by, name, doc }]
 // GET → { doc, rev, owner, canEdit, me, hist: [{ at, name }] } · GET ?at=<zaman> → { doc } (geçmiş sürüm)
 // POST { doc, rev } → kaydeder (rev eşleşmezse 409 ve güncel kayıt döner)
-const OWN = '~ekip', MAXB = 60000;
+const OWN = '~ekip', MAXB = 90000;
 async function get(env, id) {
   const r = await env.DB.prepare("SELECT data FROM udocs WHERE owner = ? AND col = 'ekip' AND id = ?").bind(OWN, id).first();
   try { return r && r.data ? JSON.parse(r.data) : null; } catch (_) { return null; }
@@ -24,7 +24,20 @@ function clean(d) {
   const rg = (Array.isArray(d.rg) ? d.rg : []).slice(0, 300).map(r => ({ i: str(r && r.i, 16), a: str(r && r.a, 60), n: Math.max(0, Math.min(1e6, Math.round(+(r && r.n) || 0))), g: r && r.g === 'd' ? 'd' : 'a', s: sMap(r && r.s) })).filter(r => ID.test(r.i) && r.a);
   const it = (Array.isArray(d.it) ? d.it : []).slice(0, 200).map(r => ({ i: str(r && r.i, 16), a: str(r && r.a, 100), f: str(r && r.f, 60), nt: str(r && r.nt, 120), s: sMap(r && r.s, true) })).filter(r => ID.test(r.i) && r.a);
   const eds = (Array.isArray(d.eds) ? d.eds : []).map(x => str(x, 60)).filter(Boolean).slice(0, 10);
-  return { v: 1, yrs, ppl, rg, it, eds };
+  const pl = cleanPlan(d.pl, P), o = { v: 1, yrs, ppl, rg, it, eds };
+  if (pl) o.pl = pl;
+  return o;
+}
+// Bölge planı (sa-v641): birimler (il / ilçe, saha sayısı, planlama bölgesi sorumlusu CP) + iki ayrı eşleşme:
+// k = saha sorumluluğu (birim → KS), r = rapor dağılımı (birim → KS); ap = yürürlüğe alındığı yıl ve zaman; t = son değişiklik
+function cleanPlan(p, P) {
+  if (!p || typeof p !== 'object' || !Array.isArray(p.u)) return null;
+  const u = p.u.slice(0, 200).map(x => ({ i: str(x && x.i, 16), a: str(x && x.a, 60), n: Math.max(0, Math.min(1e6, Math.round(+(x && x.n) || 0))), cp: str(x && x.cp, 60), g: x && x.g === 'd' ? 'd' : 'a' })).filter(x => ID.test(x.i) && x.a);
+  const U = new Set(u.map(x => x.i)), map = m => { const o = {}; if (m && typeof m === 'object') for (const k of Object.keys(m)) if (U.has(k) && P.has(m[k])) o[k] = m[k]; return o; };
+  const ap = p.ap && YR.test(String(p.ap.y)) ? { y: String(p.ap.y), at: Math.max(0, Math.round(+p.ap.at || 0)) } : null;
+  const o = { u, k: map(p.k), r: map(p.r), t: Math.max(0, Math.round(+p.t || 0)) };
+  if (ap) o.ap = ap;
+  return o;
 }
 export async function onRequestGet({ request, env, data }) {
   const me = data.user.username, at = +new URL(request.url).searchParams.get('at');
