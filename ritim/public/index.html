@@ -4465,7 +4465,9 @@ html[data-tvar="cam"]:not(#cp1):not(#cp2):not(#cp3):not(#cp4):not(#cp5):not(#cp6
     if (d.type === 'sa-add-task' && typeof d.title === 'string' && d.title.trim()) {
       const f = () => { if (!STORE.ready) return setTimeout(f, 300);
         const due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') ? d.due : '', rem = /^\d{2}:\d{2}$/.test(d.remind || '') ? d.remind : '';
-        const t = addTask(d.title.trim().slice(0, 140), ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, 'med', due, String(d.site || '').slice(0, 24), rem);
+        /* sa-v640: saha alanı boş gelse de başlık bilinen saha koduyla başlıyorsa (ör. "ZAFKA sahası için…") görev o sahaya yazılır; liste yoksa büyük harfli 5 karakter */
+        let site0 = String(d.site || '').trim().slice(0, 24); if (!site0) { const w0 = (d.title.trim().match(/^([A-Za-z0-9ÇĞİÖŞÜçğıöşü]{5})(?=[\s·,:;.\-]|$)/) || [])[1]; if (w0) { const K0 = w0.toLocaleUpperCase('tr-TR'); if (siteKnown(K0) || (!siteSet().size && /^[A-ZÇĞİÖŞÜ0-9]{5}$/.test(w0) && /[A-ZÇĞİÖŞÜ]{3}/.test(w0))) site0 = K0; } }
+        const t = addTask(d.title.trim().slice(0, 140), ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, 'med', due, site0, rem);
         /* Site Asistan hızlı giriş: cümleden ayrılan not (ör. “yer sahibiyle görüşüldü”) görevin notuna yazılır, Saha 360 geçmişinde görünür */
         if (typeof d.note === 'string' && d.note.trim()) { t.notes = d.note.trim().slice(0, 2000); putTask(t); }
         if (d.prio === 'high') { t.pri = 'high'; putTask(t); }
