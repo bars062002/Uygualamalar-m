@@ -4233,10 +4233,12 @@ html[data-tvar="hark"]:not(#gq1):not(#gq2):not(#gq3):not(#gq4):not(#gq5):not(#gq
       const f = () => { if (!STORE.ready) return setTimeout(f, 300); const t = byId(d.id); if (!t || t.done) { sumSent = ''; postSum(); return; }
         if (d.type === 'sa-done-task') toggleDone(d.id);
         else { const n = new Date(); n.setDate(n.getDate() + 1); const hasT = /^\d{2}:\d{2}$/.test(d.remind || ''); /* Site Asistan: özel tarih + hatırlatma saati (bugün ileri saat de olabilir) */
-          t.due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') && (d.due > today() || (d.due === today() && hasT)) ? d.due : ymd(n); if (typeof d.remind === 'string') t.remind = hasT ? d.remind : null; t.reminded = null; putTask(t); render(); }
+          t.due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') && d.due >= today() ? d.due : ymd(n); /* sa-v620: Seni bekleyenler'den bugüne ertelenebilir (saatsiz de) */ if (typeof d.remind === 'string') t.remind = hasT ? d.remind : null; t.reminded = null; putTask(t); render(); }
         sumSent = ''; postSum(); };
       f(); return;
     }
+    /* Site Asistan sa-v620 · kira işi ertelemesinin Geri al'ı: o ertelemeyle eklenen görevi kaldırır */
+    if (d.type === 'sa-drop-task' && typeof d.id === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); const i = S.tasks.findIndex(t => t.id === d.id); if (i >= 0) { S.tasks.splice(i, 1); dropTask(d.id); render(); } sumSent = ''; postSum(); }; f(); return; }
     /* Site Asistan ana sayfası: tamamlanan görevi geri al */
     if (d.type === 'sa-undone-task' && typeof d.id === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); const t = byId(d.id); if (t && t.done) toggleDone(d.id); sumSent = ''; postSum(); }; f(); return; }
     if (d.type === 'sa-open-task' && typeof d.id === 'string') { const go = () => { if (!STORE.ready) return setTimeout(go, 300); location.hash = '#gorevler'; if (S.tasks.some(t => t.id === d.id)) setTimeout(() => openDrawer(d.id), 120); }; go(); return; }
