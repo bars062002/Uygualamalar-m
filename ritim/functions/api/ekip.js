@@ -36,6 +36,7 @@ function cleanPlan(p, P) {
   const U = new Set(u.map(x => x.i)), map = m => { const o = {}; if (m && typeof m === 'object') for (const k of Object.keys(m)) if (U.has(k) && P.has(m[k])) o[k] = m[k]; return o; };
   const ap = p.ap && YR.test(String(p.ap.y)) ? { y: String(p.ap.y), at: Math.max(0, Math.round(+p.ap.at || 0)) } : null;
   const o = { u, k: map(p.k), r: map(p.r), t: Math.max(0, Math.round(+p.t || 0)) };
+  if (YR.test(String(p.y))) o.y = String(p.y); // plan yılı (ör. 2027)
   if (ap) o.ap = ap;
   return o;
 }
