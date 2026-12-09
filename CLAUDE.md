@@ -15,7 +15,7 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 
 ## Site Asistan içindeki görünüm (16–17 Kasım 2026 kararları)
 - Site Asistan'daki tema adı artık **Nöromorfik** (eski "Ritim" teması); bu uygulamanın adı "Ritim" olarak kalır.
-- Bölüm sekmeleri (`.embed-nav`, sa-v630 başlık A, kullanıcı 9 Aralık 2026): başlık satırında sağda, simge + ad, **kabarık** yuva (Site Asistan üst menüsü gibi), seçili sekme vurgu renginde kalın yazı; üst etiket/tarih yok. Görevler'de yeni görev + ara + Süzgeçler tek satır, listeler ve filtreler Süzgeçler panelinde (`ajTop`, `.aj-*`). Telefonda sekmeler başlığın altında tam genişlik, seçili simge + ad, diğerleri yalnız simge.
+- Bölüm sekmeleri (`.embed-nav`, sa-v630 başlık A, kullanıcı 9 Aralık 2026): başlık satırında sağda, simge + ad, yuva yok: her sekme düz zeminde ayrı **kabarık düğme** (sa-v638, Site Asistan üst menüsü gibi); gün şeridi (`hkDays`) kapalı, seçili sekme vurgu renginde kalın yazı; üst etiket/tarih yok. Görevler'de yeni görev + ara + Süzgeçler tek satır, listeler ve filtreler Süzgeçler panelinde (`ajTop`, `.aj-*`). Telefonda sekmeler başlığın altında tam genişlik, seçili simge + ad, diğerleri yalnız simge.
 - Vurgu rengi ev sahibinden `accHex` ile gelir (paletin tepe tonu ya da seçili vurgu); seçili bölüm artık dolgu almaz, yalnız vurgu yazı (sa-v630).
 - Nöromorfik + palet: yüzeyler nöromorfik gri kalır, yalnız vurgu/veri rengi değişir.
 
