@@ -56,3 +56,8 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 - Parçalar D1'de **TEXT (base64)**: D1 bağlaması BLOB'u okurken/yazarken Array.from ile sayı dizisine çevirir (MB başına on ms CPU). Yeni büyük veri saklarken de BLOB kullanma.
 - Focus 12 parçaları: json (f12-sum.json), idx, mon (f12-ay.js), ds (f12-ds/<ay>.json); önceki ayların ham listeleri `summary.refs` ile başvurulur, `prune` bunları silmez. Ham Excel D1'de son 3 sürüm (R2 eklenmedi); JSON son 12 sürüm.
 - Bu depo herkese açık: anahtar/sır yazılmaz; iş verisi (Excel, JSON) depoya konmaz.
+
+## sa-v639 · Tek iskelet (9 Aralık 2026, kullanıcı)
+- Hark düzeni her temada: `[data-tvar="hark"]` kuralları `:not([data-hk0])` kapısıyla geçer; renkler `--k-*` belirteçlerinden. Site Asistan `tools/birlik/birlik.py --ritim ritim-gorevler.html` ile dönüştürülür; Hark kuralı eklenince yeniden çalıştır.
+- Cam: tek açık ton (Pencere ışığı), lacivert vurgu. Kart şeritleri vurgu renginde, Gecikmiş kırmızı; şeritte hale yok.
+
