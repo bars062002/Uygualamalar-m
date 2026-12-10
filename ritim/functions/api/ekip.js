@@ -22,7 +22,11 @@ function clean(d) {
   const P = new Set(ppl.map(p => p.i));
   const sMap = (s, multi) => { const o = {}; for (const y of yrs) { const v = s && s[y]; if (multi) { const a = (Array.isArray(v) ? v : []).filter(x => P.has(x)).slice(0, 6); if (a.length) o[y] = a; } else if (P.has(v)) o[y] = v; } return o; };
   const rg = (Array.isArray(d.rg) ? d.rg : []).slice(0, 300).map(r => ({ i: str(r && r.i, 16), a: str(r && r.a, 60), n: Math.max(0, Math.min(1e6, Math.round(+(r && r.n) || 0))), g: r && r.g === 'd' ? 'd' : 'a', s: sMap(r && r.s) })).filter(r => ID.test(r.i) && r.a);
-  const it = (Array.isArray(d.it) ? d.it : []).slice(0, 200).map(r => ({ i: str(r && r.i, 16), a: str(r && r.a, 100), f: str(r && r.f, 60), nt: str(r && r.nt, 120), s: sMap(r && r.s, true) })).filter(r => ID.test(r.i) && r.a);
+  // sa-v656: rapor kalemi yıla bağlı — td teslim, yd {yıl:{f,td,nt}} o yıldan itibaren geçerli ayrıntı, y0 başladığı yıl, x kaldırıldığı yıl
+  const yd = v => { const o = {}; if (v && typeof v === 'object') for (const y of Object.keys(v).filter(z => YR.test(z)).sort().slice(-12)) { const e = v[y] || {}; o[y] = { f: str(e.f, 60), td: str(e.td, 60), nt: str(e.nt, 120) }; } return o; };
+  const it = (Array.isArray(d.it) ? d.it : []).slice(0, 200).map(r => { const o = { i: str(r && r.i, 16), a: str(r && r.a, 100), f: str(r && r.f, 60), nt: str(r && r.nt, 120), s: sMap(r && r.s, true) };
+    const td = str(r && r.td, 60), y2 = yd(r && r.yd); if (td) o.td = td; if (Object.keys(y2).length) o.yd = y2;
+    if (r && YR.test(String(r.y0))) o.y0 = String(r.y0); if (r && YR.test(String(r.x))) o.x = String(r.x); return o; }).filter(r => ID.test(r.i) && r.a);
   const eds = (Array.isArray(d.eds) ? d.eds : []).map(x => str(x, 60)).filter(Boolean).slice(0, 10);
   const pl = cleanPlan(d.pl, P), o = { v: 1, yrs, ppl, rg, it, eds };
   if (pl) o.pl = pl;
@@ -38,6 +42,11 @@ function cleanPlan(p, P) {
   const o = { u, k: map(p.k), r: map(p.r), t: Math.max(0, Math.round(+p.t || 0)) };
   if (YR.test(String(p.y))) o.y = String(p.y); // plan yılı (ör. 2027)
   if (ap) o.ap = ap;
+  // sa-v656: plan yılının rapor kalemleri (sıklık, teslim, sorumlular; x kaldırılacak, nw yeni), ti son değişiklik, ai yürürlüğe alındığı yıl ve zaman
+  if (Array.isArray(p.it)) o.it = p.it.slice(0, 200).map(x => { const r = { i: str(x && x.i, 16), a: str(x && x.a, 100), f: str(x && x.f, 60), td: str(x && x.td, 60), nt: str(x && x.nt, 120), s: (Array.isArray(x && x.s) ? x.s : []).filter(z => P.has(z)).slice(0, 6) };
+    if (x && x.x) r.x = 1; if (x && x.nw) r.nw = 1; return r; }).filter(x => ID.test(x.i) && x.a);
+  if (+p.ti) o.ti = Math.max(0, Math.round(+p.ti));
+  if (p.ai && YR.test(String(p.ai.y))) o.ai = { y: String(p.ai.y), at: Math.max(0, Math.round(+p.ai.at || 0)) };
   // sa-v645: taslak kopyaları (en çok 8) — ad, zaman, sorumluluk ve rapor eşlemesi
   if (Array.isArray(p.v)) o.v = p.v.slice(-8).map(v => ({ n: str(v && v.n, 40) || 'Taslak', at: Math.max(0, Math.round(+(v && v.at) || 0)), k: map(v && v.k), r: map(v && v.r) })).filter(v => v.at);
   return o;
