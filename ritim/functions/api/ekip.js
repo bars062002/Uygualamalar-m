@@ -38,6 +38,8 @@ function cleanPlan(p, P) {
   const o = { u, k: map(p.k), r: map(p.r), t: Math.max(0, Math.round(+p.t || 0)) };
   if (YR.test(String(p.y))) o.y = String(p.y); // plan yılı (ör. 2027)
   if (ap) o.ap = ap;
+  // sa-v645: taslak kopyaları (en çok 8) — ad, zaman, sorumluluk ve rapor eşlemesi
+  if (Array.isArray(p.v)) o.v = p.v.slice(-8).map(v => ({ n: str(v && v.n, 40) || 'Taslak', at: Math.max(0, Math.round(+(v && v.at) || 0)), k: map(v && v.k), r: map(v && v.r) })).filter(v => v.at);
   return o;
 }
 export async function onRequestGet({ request, env, data }) {
