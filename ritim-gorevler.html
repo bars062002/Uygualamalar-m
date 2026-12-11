@@ -3033,9 +3033,9 @@ html[data-foto="1"]:not(#fo1):not(#fo2):not(#fo3):not(#fo4):not(#fo5):not(#fo6):
       /* son 7 günde günlük tamamlanan (eskiden bugüne) ve 2+ gündür bekleyen önemli/gecikmiş işler */
       wk: Array.from({ length: 7 }, (_, i) => { const d = addDays(today(), i - 6); return S.tasks.filter(t => t.done && !t.sample && doneDay(t) === d).length; }),
       stale: S.tasks.filter(t => staleDays(t) >= 2).length, tmr: S.tasks.filter(t => !t.done && !t.sample && t.due === addDays(today(), 1)).length };
-    /* Site Asistan sa-v479 · Bugün › Notlarım: sabitlenenler ve en son düzenlenen 4 not (başlık, kısa metin, saha) */
+    /* Site Asistan sa-v479 · Bugün › Notlarım: sabitlenenler ve en son düzenlenen 12 not (sa-v671: kart boyunu doldurur) (başlık, kısa metin, saha) */
     { const snip = b => String(b || '').split('\n').filter(l => !/^\s*-\s*Tarih:/.test(l)).join(' ').replace(/[#*_`>\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
-      sum.notes = S.notes.slice().sort((a, b) => (b.pinned - a.pinned) || String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 4)
+      sum.notes = S.notes.slice().sort((a, b) => (b.pinned - a.pinned) || String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 12)
         .map(n => { let c = ''; try { c = noteCat(n) || ''; } catch (e) {} let cc = ''; try { cc = c ? ncColor(c) : ''; } catch (e) {}
           return { id: n.id, t: n.title || 'Not', s: snip(n.body), site: n.site || '', at: n.updated || n.created || '', pin: !!n.pinned, c, cc: /^#[0-9a-f]{6}$/i.test(cc) ? cc : '' }; }); /* Site Asistan sa-v551 · Bugün › Notlarım kartında kategori çipi */
       sum.nn = S.notes.length; }
