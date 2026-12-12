@@ -3032,7 +3032,7 @@ html[data-foto="1"]:not(#fo1):not(#fo2):not(#fo3):not(#fo4):not(#fo5):not(#fo6):
       items: open.slice(0, 6).map(t => ({ id: t.id, t: t.title || 'Görev', late: isLate(t), w: isLate(t) ? dueLabel(t.due) : (t.remind || 'Bugün'), rem: t.remind || '', site: t.site || '' })), day: today(), v: 3,
       /* son 7 günde günlük tamamlanan (eskiden bugüne) ve 2+ gündür bekleyen önemli/gecikmiş işler */
       wk: Array.from({ length: 7 }, (_, i) => { const d = addDays(today(), i - 6); return S.tasks.filter(t => t.done && !t.sample && doneDay(t) === d).length; }),
-      stale: S.tasks.filter(t => staleDays(t) >= 2).length, tmr: S.tasks.filter(t => !t.done && !t.sample && t.due === addDays(today(), 1)).length };
+      stale: S.tasks.filter(t => staleDays(t) >= 2).length, /* Site Asistan sa-v682 · Ajandam 4 haftalık ızgara: bu haftanın pazartesisinden 28 gün, gün başına açık görev */ cal: (() => { const o = {}, t0 = today(), wd = (new Date(t0 + 'T12:00:00').getDay() + 6) % 7, a = addDays(t0, -wd), b = addDays(a, 27); S.tasks.forEach(t => { if (!t.done && !t.sample && t.due && t.due >= a && t.due <= b) o[t.due] = (o[t.due] || 0) + 1; }); return o; })(), tmr: S.tasks.filter(t => !t.done && !t.sample && t.due === addDays(today(), 1)).length };
     /* Site Asistan sa-v479 · Bugün › Notlarım: sabitlenenler ve en son düzenlenen 12 not (sa-v671: kart boyunu doldurur) (başlık, kısa metin, saha) */
     { const snip = b => String(b || '').split('\n').filter(l => !/^\s*-\s*Tarih:/.test(l)).join(' ').replace(/[#*_`>\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 110);
       sum.notes = S.notes.slice().sort((a, b) => (b.pinned - a.pinned) || String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 12)
