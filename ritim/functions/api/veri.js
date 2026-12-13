@@ -22,6 +22,7 @@ async function body(request) { try { return await request.json(); } catch (_) { 
 
 function cleanDiff(kind, d) {
   if (!d || typeof d !== 'object') return null;
+  if (kind === 'kira') return null;
   if (kind === 'saha') return { yeniSaha: int(d.yeniSaha), cikanSaha: int(d.cikanSaha), yeniKontrat: int(d.yeniKontrat), tutarDegisen: int(d.tutarDegisen), sureSonu: int(d.sureSonu) };
   const an = (Array.isArray(d.ankara) ? d.ankara : []).slice(0, 60).map(a => [clip(a && a[0], 60), int(a && a[1]), int(a && a[2]), Number.isFinite(a && a[3]) ? a[3] : 0]);
   return { yeniKs: int(d.yeniKs), cikanKs: int(d.cikanKs), siraDegisen: int(d.siraDegisen), ankara: an, ayni: !!d.ayni };
@@ -40,12 +41,12 @@ export async function onUploadPost({ request, env, data }) {
   const errors = checkParts(kind, b.parts, b).concat(checkStats(kind, b.stats, b));
   // Focus 12: önceki aylardan taşınan ham liste başvuruları (her biri yalnız var olan, aynı türden ve aynı dönemden bir yükleme)
   const refs = {};
-  if (kind === 'f12' && b.refs && typeof b.refs === 'object') {
+  if ((kind === 'f12' || kind === 'kira') && b.refs && typeof b.refs === 'object') {
     const R = Object.entries(b.refs).slice(0, 36);
     for (const [per, rid] of R) {
       if (!P.test(per) || per === b.period) { errors.push(`Geçersiz ham liste başvurusu: ${clip(per, 10)}.`); continue; }
       const u = await env.DB.prepare('SELECT kind, period, parts FROM uploads WHERE id = ?').bind(clip(rid, 40)).first();
-      let ok = false; try { ok = !!(u && u.kind === 'f12' && u.period === per && JSON.parse(u.parts || '{}').ds); } catch (_) {}
+      let ok = false; try { ok = !!(u && u.kind === kind && u.period === per && JSON.parse(u.parts || '{}').ds); } catch (_) {}
       if (ok) refs[per] = rid; else errors.push(`${per} ham listesi sunucuda yok.`);
     }
   }
@@ -207,7 +208,7 @@ export async function onVersionGet({ env }) {
     const a = await activeOf(env, k);
     if (!a) { out[k] = null; continue; }
     out[k] = { id: a.id, label: a.label, period: a.period, at: a.published };
-    if (k === 'f12') { let p = {}; try { p = JSON.parse(a.parts || '{}'); } catch (_) {} out[k].ds = Object.assign({}, refsOf(a), p.ds ? { [a.period]: a.id } : {}); }   // dönem → ham listeyi tutan yükleme
+    if (k === 'f12' || k === 'kira') { let p = {}; try { p = JSON.parse(a.parts || '{}'); } catch (_) {} out[k].ds = Object.assign({}, refsOf(a), p.ds ? { [a.period]: a.id } : {}); }   // dönem → ham listeyi tutan yükleme
   }
   return json(out);
 }

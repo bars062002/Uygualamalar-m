@@ -15,6 +15,8 @@ export const SV = 2;
 export const KINDS = {
   saha: { label: 'Kira raporu', file: 'data.js', parts: { json: 1, idx: 1 }, need: ['json', 'idx'] },
   f12: { label: 'Focus 12', file: 'f12-sum.json', parts: { json: 1, idx: 1, mon: 1, ds: 1 }, need: ['json', 'idx', 'mon'] },
+  // sa-v708 · Kira Takip: json = kira/index.json (ay listesi + açık işler), ds = o ayın kira/<AAAA-AA>.dat içeriği (Yenileme + Tekrarlama)
+  kira: { label: 'Yenileme · Tekrarlama', file: 'kira/index.json', parts: { json: 1, ds: 1 }, need: ['json', 'ds'] },
 };
 export const KEEP = 12, KEEP_RAW = 3, PART = 500 * 1000;
 export const MAX = { json: 16e6, idx: 12e6, mon: 8e6, ds: 16e6, raw: 20 * 1024 * 1024 };   // gzip/ham bayt (raw: .xlsx). json/ds ≤ 16 MB → ≤ 43 parça: Site Asistan sunucusu dosyayı parça parça ister (istek başına en çok 50 alt istek)
@@ -95,6 +97,14 @@ export function checkStats(kind, s, b) {
     if (!/^\d{4}-\d{2}$/.test(s.key || '') || (b && s.key !== b.period)) e('Özet dönemi yükleme dönemiyle aynı değil.');
     if (s.prevKey != null && !(String(s.prevKey) < String(s.key))) e('Önceki dönem bu dönemden sonra olamaz.');
     if (!isInt(s.months, 1, 60) || !isInt(s.dsRows, 0, 5e6)) e('Ay ya da ham liste sayısı geçersiz.');
+  } else if (kind === 'kira') {
+    if (!isInt(s.yen, 1, 200000)) e(`Yenileme satır sayısı beklenmedik: ${s.yen}.`);
+    if (!isInt(s.tek, 1, 200000)) e(`Tekrarlama satır sayısı beklenmedik: ${s.tek}.`);
+    if (!isInt(s.yenG, 0, 200000) || s.yenG > s.yen) e('Gerçekleşen yenileme sayısı tutarsız.');
+    if (!isInt(s.tekG, 0, 200000) || s.tekG > s.tek) e('Gerçekleşen tekrarlama sayısı tutarsız.');
+    if (!isInt(s.open, 0, 400000) || s.open > s.yen + s.tek) e('Açık iş sayısı tutarsız.');
+    if (!isInt(s.months, 1, 120)) e('Ay sayısı geçersiz.');
+    if (!/^\d{4}-\d{2}$/.test(s.key || '') || (b && s.key !== b.period)) e('Özet dönemi yükleme dönemiyle aynı değil.');
   } else e('Bilinmeyen veri türü.');
   return err;
 }
@@ -127,7 +137,7 @@ export async function activeOf(env, kind) {
 // Önceki sürümün sayıları ile yeni sayılar arasındaki farklar (özet kartlarındaki "+13 Ekim'e göre")
 export function delta(kind, s, p) {
   if (!p) return null;
-  const keys = kind === 'saha' ? ['sites', 'kontrat', 'aktif', 'kira', 'bit90', 'tutarYok'] : ['ks', 'bolge', 'ort', 'ankOrt'];
+  const keys = kind === 'saha' ? ['sites', 'kontrat', 'aktif', 'kira', 'bit90', 'tutarYok'] : kind === 'kira' ? ['yen', 'tek', 'yenG', 'tekG', 'open'] : ['ks', 'bolge', 'ort', 'ankOrt'];
   const o = {}; for (const k of keys) if (typeof s[k] === 'number' && typeof p[k] === 'number') o[k] = Math.round((s[k] - p[k]) * 100) / 100;
   if (kind === 'saha' && p.kira) o.kiraPct = Math.round((s.kira - p.kira) / p.kira * 1000) / 10;
   return o;
