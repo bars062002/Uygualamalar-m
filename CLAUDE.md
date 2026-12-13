@@ -55,6 +55,7 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 - **CPU sınırı (ücretsiz plan, istek başına 10 ms):** sunucu büyük gövdeyi ayrıştırmaz, sıkıştırmaz, fark hesaplamaz — bunlar Site Asistan'da tarayıcıda. Akış: `POST /api/admin/upload` (≤64 KB özet: `sv:2`, özet sayılar, fark, parça beyanı; tutarlılık denetimi `checkStats`/`checkParts`) → `PUT /api/admin/upload/part?id=&p=&n=` (tek parça, base64 metin ≤500.000 karakter) → `POST /api/admin/upload/done` (parça sayısı + `length()` toplamı + gzip kuyruğu CRC32/ISIZE: yalnız ilk 4 ve son 16 karakter okunur). Okuma da parça parça (`/api/data/file?…&n=`, `/api/admin/upload/raw?id=&n=`), her istek tek parça çözer.
 - Parçalar D1'de **TEXT (base64)**: D1 bağlaması BLOB'u okurken/yazarken Array.from ile sayı dizisine çevirir (MB başına on ms CPU). Yeni büyük veri saklarken de BLOB kullanma.
 - Focus 12 parçaları: json (f12-sum.json), idx, mon (f12-ay.js), ds (f12-ds/<ay>.json); önceki ayların ham listeleri `summary.refs` ile başvurulur, `prune` bunları silmez. Ham Excel D1'de son 3 sürüm (R2 eklenmedi); JSON son 12 sürüm.
+- **Yenileme · Tekrarlama** (`kira` türü, sa-v708): parçalar `json` (kira/index.json) + `ds` (o ayın kira/<ay>.dat içeriği); önceki yüklenen aylar `summary.refs` ile (f12 gibi), `data-version` `kira.ds` dönem → yükleme eşlemesini verir.
 - Bu depo herkese açık: anahtar/sır yazılmaz; iş verisi (Excel, JSON) depoya konmaz.
 
 ## sa-v639 · Tek iskelet (9 Aralık 2026, kullanıcı)
