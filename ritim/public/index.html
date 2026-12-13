@@ -3059,6 +3059,8 @@ html[data-foto="1"]:not(#fo1):not(#fo2):not(#fo3):not(#fo4):not(#fo5):not(#fo6):
         .map(n => { let c = ''; try { c = noteCat(n) || ''; } catch (e) {} let cc = ''; try { cc = c ? ncColor(c) : ''; } catch (e) {}
           return { id: n.id, t: n.title || 'Not', s: snip(n.body), site: n.site || '', at: n.updated || n.created || '', pin: !!n.pinned, c, cc: /^#[0-9a-f]{6}$/i.test(cc) ? cc : '' }; }); /* Site Asistan sa-v551 · Bugün › Notlarım kartında kategori çipi */
       sum.nn = S.notes.length; }
+    /* Site Asistan sa-v691 · Haftalık ajanda: ileri tarihli açık görevler (8 hafta, en çok 80) */
+    { const lim = addDays(today(), 63); sum.up = S.tasks.filter(t => !t.done && !t.sample && t.due && t.due > today() && t.due <= lim).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0) || String(a.remind || '99').localeCompare(String(b.remind || '99'))).slice(0, 80).map(t => ({ id: t.id, t: t.title || 'Görev', due: t.due, rem: t.remind || '', site: t.site || '' })); }
     /* Site Asistan "Sıradaki" şeridi: bugünün sıradaki saatli görevi ayrı alan (gecikmişler 6'lık listeyi doldursa da gelsin) */
     { const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       const nx = S.tasks.filter(t => !t.done && !t.sample && t.due === today() && /^\d{2}:\d{2}$/.test(t.remind || '') && t.remind >= hm).sort((a, b) => a.remind.localeCompare(b.remind))[0];
