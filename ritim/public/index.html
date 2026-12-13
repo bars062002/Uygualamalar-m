@@ -3045,7 +3045,7 @@ html[data-foto="1"]:not(#fo1):not(#fo2):not(#fo3):not(#fo4):not(#fo5):not(#fo6):
       .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0) || String(a.remind || '99').localeCompare(String(b.remind || '99')));
     const sum = { today: open.filter(t => t.due === today()).length, late: open.filter(isLate).length,
       done: S.tasks.filter(t => t.done && !t.sample && doneDay(t) === today()).length,
-      items: open.slice(0, 6).map(t => ({ id: t.id, t: t.title || 'Görev', late: isLate(t), w: isLate(t) ? dueLabel(t.due) : (t.remind || 'Bugün'), rem: t.remind || '', site: t.site || '' })), day: today(), v: 3,
+      items: open.slice(0, 6).map(t => ({ id: t.id, t: t.title || 'Görev', late: isLate(t), w: isLate(t) ? dueLabel(t.due) : (t.remind || 'Bugün'), rem: t.remind || '', site: t.site || '', n: String(t.notes || '').replace(/[#*_`>\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 220) /* Site Asistan sa-v685 · İşler kartında görev açıklaması */ })), day: today(), v: 3,
       /* son 7 günde günlük tamamlanan (eskiden bugüne) ve 2+ gündür bekleyen önemli/gecikmiş işler */
       wk: Array.from({ length: 7 }, (_, i) => { const d = addDays(today(), i - 6); return S.tasks.filter(t => t.done && !t.sample && doneDay(t) === d).length; }),
       stale: S.tasks.filter(t => staleDays(t) >= 2).length, tmr: S.tasks.filter(t => !t.done && !t.sample && t.due === addDays(today(), 1)).length };
