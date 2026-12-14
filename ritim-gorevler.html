@@ -4,7 +4,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..700&family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
-<style>
+<style>/* Site Asistan sa-v723 · canlılık */@keyframes saHb{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(.94)}45%{transform:scale(1.07)}60%{transform:scale(1)}}
+html[data-samf="1"] :is(section,div):has(> .group-head.late) .task:not(.done) .check{animation:saHb 1.2s ease-in-out infinite}
+html[data-samf="1"] .task{transition:transform .18s cubic-bezier(.2,.8,.2,1)}html[data-samf="1"] .task:active{transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){html[data-samf="1"] *{animation:none!important}}
+
 /* Layout: soft-clay workspace. A raised sidebar rail beside a content grid; the round sign-in card becomes the progress disc and the focus timer. */
 :root{
   --spring:cubic-bezier(.34,1.45,.64,1); --ease-out:cubic-bezier(.2,.8,.2,1); --ease-io:cubic-bezier(.65,0,.35,1);
@@ -3195,6 +3199,11 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
       if ('acs' in d) { if (d.acs === 'yazi') document.documentElement.dataset.acs = 'yazi'; else delete document.documentElement.dataset.acs; } /* Site Asistan sa-v518 · vurgu biçimi */
       if ('pband' in d) { if (d.pband === 'sade') document.documentElement.dataset.pband = 'sade'; else delete document.documentElement.dataset.pband; } /* Site Asistan sa-v488 · sade üst başlık */
       if ('tint' in d) { if (d.tint === 'icon' || d.tint === 'card') document.documentElement.dataset.tint = d.tint; else delete document.documentElement.dataset.tint; } /* Site Asistan sa-v484 · kategori renkleri */
+      /* Site Asistan sa-v723 · Akıcı: Ajandam her görünüşte kartlar sırayla gelir, gecikmiş görevler nabız atar */
+      { const was = window.__saOnPrev; window.__saOnPrev = !!d.on; document.documentElement.dataset.samf = d.motion === 'full' ? '1' : '';
+        if (d.on && !was && d.motion === 'full' && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => { const H = innerHeight; let n = 0;
+          document.querySelectorAll('.card,.group-head,.task,.cal-day,.fday').forEach(el => { if (n > 16) return; const r = el.getBoundingClientRect(); if (r.height < 8 || r.bottom < 0 || r.top > H || r.height > H * .8) return;
+            el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 40 + n++ * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); }); }); }
       if ('gece' in d) { if (d.gece) document.documentElement.dataset.gece = '1'; else delete document.documentElement.dataset.gece; } /* Site Asistan sa-v720 · Gece tek palet */
       if ('photo' in d) { if (d.photo) document.documentElement.dataset.photo = '1'; else delete document.documentElement.dataset.photo; } /* Site Asistan › Fotoğraflı görünüm: başlıkta defter fotoğrafı */
       if (nt) theme = nt; accent = na; skin = ns; applyTheme(); try { typeof hkDays === 'function' && hkDays(); } catch (_) {} } /* Site Asistan sa-v584: tema iletisi ilk çizimden sonra gelirse gün şeridi de çizilsin */
