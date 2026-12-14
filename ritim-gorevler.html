@@ -5643,9 +5643,10 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
   const myTpl = () => { try { const t = JSON.parse(lsGet('ritim.tpl') || 'null'); return t && Array.isArray(t.subs) && t.subs.length ? t : null; } catch (e) { return null; } };
   const allTpl = () => { const m = myTpl(); return m ? TEMPLATES.concat([{ id: 'mine', name: m.name || 'Benim şablonum', subs: m.subs }]) : TEMPLATES; };
   function renderTpl(t) {
-    $('#dTpl').innerHTML = `<small>Şablon</small>${allTpl().map(x => `<button type="button" data-tpl="${x.id}" title="${esc(x.subs.join(' · '))}">${ico('subs')}${esc(x.name)}</button>`).join('')}`
-      + (t && t.subs.length >= 2 ? `<button type="button" class="save" data-tplsave>Bunu şablon yap</button>` : '');
+    setH($('#dTpl'), `<small>Şablon</small>${allTpl().map(x => `<button type="button" data-tpl="${x.id}" title="${esc(x.subs.join(' · '))}">${ico('subs')}${esc(x.name)}</button>`).join('')}`
+      + (t && t.subs.length >= 2 ? `<button type="button" class="save" data-tplsave>Bunu şablon yap</button>` : ''));
   }
+  function setH(el, h) { if (el && el.__h !== h) { el.__h = h; el.innerHTML = h; } } /* sa-v713: değişmediyse yeniden çizme (yazarken panel zıplıyordu) */
   $('#dTpl').addEventListener('click', e => {
     const t = byId(ui.open); if (!t) return;
     if (e.target.closest('[data-tplsave]')) {
@@ -5740,16 +5741,16 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
     const sd = t.subs.filter(s => s.d).length;
     $('#dSubsLbl').textContent = t.subs.length ? `Alt görevler · ${sd}/${t.subs.length}` : 'Alt görevler';
     renderTpl(t);
-    $('#dSubs').innerHTML = t.subs.map(s => `<li class="${s.d ? 'done' : ''}" data-sub="${s.id}">
+    setH($('#dSubs'), t.subs.map(s => `<li class="${s.d ? 'done' : ''}" data-sub="${s.id}">
       <button class="check" data-subtoggle aria-label="Alt görevi işaretle">${ico('check')}</button><span>${esc(s.t)}${s.at && validAt(s.at) ? `<time class="sub-at" datetime="${new Date(s.at).toISOString()}">${fmtNote.format(new Date(s.at))}</time>` : ''}</span>
-      <button class="rm" data-subrm aria-label="Alt görevi sil">${ico('x')}</button></li>`).join('');
+      <button class="rm" data-subrm aria-label="Alt görevi sil">${ico('x')}</button></li>`).join(''));
     const created = new Date(t.createdAt);
     const okAge = validAt(t.createdAt), n = okAge ? ageDays(t.createdAt) : 0, done = t.done && t.doneAt ? new Date(t.doneAt) : null;
     const took = done && okAge ? Math.max(0, Math.round((new Date(done).setHours(0, 0, 0, 0) - new Date(t.createdAt).setHours(0, 0, 0, 0)) / 864e5)) : null;
     $('#dAge').hidden = !okAge;
-    $('#dAge').innerHTML = !okAge ? '' : `<div><small>${t.src === 'quick' ? 'Eylem Düğmesi ile' : t.src === 'note' ? 'Nottan' : 'Kayıt tarihi'}</small><b>${fmtAge.format(created)}<i>saat ${fmtTime.format(created)}</i></b></div>`
+    setH($('#dAge'), !okAge ? '' : `<div><small>${t.src === 'quick' ? 'Eylem Düğmesi ile' : t.src === 'note' ? 'Nottan' : 'Kayıt tarihi'}</small><b>${fmtAge.format(created)}<i>saat ${fmtTime.format(created)}</i></b></div>`
       + (done ? `<div class="n"><small>Tamamlandı</small><b>${took === 0 ? 'Aynı gün' : took + '<em>günde</em>'}</b></div><div class="full"><small>Bitiş</small><b>${fmtAge.format(done)}<i>saat ${fmtTime.format(done)}</i></b></div>`
-      : `<div class="n ${ageCls(n)}"><small>Geçen süre</small><b>${n === 0 ? 'Bugün' : n === 1 ? '1<em>gün</em>' : n + '<em>gün</em>'}</b></div>`);
+      : `<div class="n ${ageCls(n)}"><small>Geçen süre</small><b>${n === 0 ? 'Bugün' : n === 1 ? '1<em>gün</em>' : n + '<em>gün</em>'}</b></div>`));
     $('#dMeta').textContent = t.pomo ? `${t.pomo} odak seansı` : '';
   }
   const cur = () => byId(ui.open);
@@ -5795,11 +5796,11 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
     const api = STORE.mode === 'api';
     $('#dFileAdd').hidden = !api; $('#dFileHint').textContent = api ? 'Fotoğraf, PDF, Excel… Dosya başına en fazla 10 MB.' : 'Dosya eklemek için hesabınla giriş yapmalısın.';
     const up = uploading.get(t.id) || [];
-    $('#dFiles').innerHTML = (t.files || []).map(f => `<li data-fid="${esc(f.id)}"><a href="${fileUrl(f)}" target="_blank" rel="noopener">
+    setH($('#dFiles'), (t.files || []).map(f => `<li data-fid="${esc(f.id)}"><a href="${fileUrl(f)}" target="_blank" rel="noopener">
         <span class="fi">${/^image\/(jpeg|png|gif|webp)$/.test(f.type) ? `<img src="${fileUrl(f)}" alt="" loading="lazy">` : esc(fileTag(f))}</span>
         <span class="fn"><b>${esc(f.name)}</b><small>${fmtSize(f.size || 0)}</small></span></a>
         <button class="btn icon sm" data-fdel="${esc(f.id)}" aria-label="Eki sil">${ico('x')}</button></li>`).join('')
-      + up.map(n => `<li class="up"><span class="fi">…</span><span class="fn"><b>${esc(n)}</b><small>Yükleniyor…</small></span></li>`).join('');
+      + up.map(n => `<li class="up"><span class="fi">…</span><span class="fn"><b>${esc(n)}</b><small>Yükleniyor…</small></span></li>`).join(''));
   }
   $('#dFileIn').addEventListener('change', e => { const files = [...e.target.files]; e.target.value = ''; addTaskFiles(files); });
   /* Görev açıkken Ctrl+V / ⌘V: panodaki ekran görüntüsü ya da dosya göreve eklenir (metin yapıştırma bozulmaz) */
@@ -6359,8 +6360,8 @@ if (window.__rtLayInit) window.__rtLayInit();
     for (let i = 0; i < 3 && n && n !== document.body; i++, n = n.parentElement) { const r = n.getBoundingClientRect(); if (r.height > 96) break; if (solid(getComputedStyle(n).backgroundColor)) return n; } return e; };
   document.addEventListener('input', ev => { const e = ev.target; if (!ok(e)) return;
     let t = TG.get(e); if (!t || !t.isConnected) { try { t = pick(e); } catch (_) { t = e; } TG.set(e, t); }
-    if (!t.classList.contains('sa-ty-on')) { try { let n = t, c = ''; while (n && n.nodeType === 1) { c = getComputedStyle(n).backgroundColor; if (solid(c)) break; c = ''; n = n.parentElement; } if (c) t.style.setProperty('--sa-ty-bg', c); } catch (_) {} t.classList.add('sa-ty-on'); }
+    if (!t.classList.contains('sa-ty-on')) { try { let n = t, c = ''; while (n && n.nodeType === 1) { c = getComputedStyle(n).backgroundColor; if (solid(c)) break; c = ''; n = n.parentElement; } if (c) t.style.setProperty('--sa-ty-bg', c); } catch (_) {} try { const cs = getComputedStyle(t), P = {}; ['top','right','bottom','left'].forEach(s => { P[s] = Math.max(0, parseFloat(cs['padding' + s[0].toUpperCase() + s.slice(1)]) + parseFloat(cs['border' + s[0].toUpperCase() + s.slice(1) + 'Width']) - 1.5); }); ['top','right','bottom','left'].forEach(s => t.style.setProperty('padding-' + s, P[s] + 'px', 'important')); t.__saTyP = 1; } catch (_) {} /* sa-v713: çerçeve alanı büyütmesin (yazarken sayfa zıplıyordu) */ t.classList.add('sa-ty-on'); }
     t.classList.add('sa-ty'); clearTimeout(T.get(t)); T.set(t, setTimeout(() => t.classList.remove('sa-ty'), 1000)); }, true);
-  document.addEventListener('focusout', ev => { const e = ev.target, t = e && TG.get(e); if (!t) return; clearTimeout(T.get(t)); t.classList.remove('sa-ty', 'sa-ty-on'); }, true);
+  document.addEventListener('focusout', ev => { const e = ev.target, t = e && TG.get(e); if (!t) return; clearTimeout(T.get(t)); t.classList.remove('sa-ty', 'sa-ty-on'); if (t.__saTyP) { t.__saTyP = 0; ['top','right','bottom','left'].forEach(s => t.style.removeProperty('padding-' + s)); } }, true);
 })();
 </script>
