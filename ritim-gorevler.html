@@ -3195,6 +3195,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
       if ('acs' in d) { if (d.acs === 'yazi') document.documentElement.dataset.acs = 'yazi'; else delete document.documentElement.dataset.acs; } /* Site Asistan sa-v518 · vurgu biçimi */
       if ('pband' in d) { if (d.pband === 'sade') document.documentElement.dataset.pband = 'sade'; else delete document.documentElement.dataset.pband; } /* Site Asistan sa-v488 · sade üst başlık */
       if ('tint' in d) { if (d.tint === 'icon' || d.tint === 'card') document.documentElement.dataset.tint = d.tint; else delete document.documentElement.dataset.tint; } /* Site Asistan sa-v484 · kategori renkleri */
+      if ('gece' in d) { if (d.gece) document.documentElement.dataset.gece = '1'; else delete document.documentElement.dataset.gece; } /* Site Asistan sa-v720 · Gece tek palet */
       if ('photo' in d) { if (d.photo) document.documentElement.dataset.photo = '1'; else delete document.documentElement.dataset.photo; } /* Site Asistan › Fotoğraflı görünüm: başlıkta defter fotoğrafı */
       if (nt) theme = nt; accent = na; skin = ns; applyTheme(); try { typeof hkDays === 'function' && hkDays(); } catch (_) {} } /* Site Asistan sa-v584: tema iletisi ilk çizimden sonra gelirse gün şeridi de çizilsin */
     /* Site Asistan › Ayarlar › Renk paleti: Sis renkleri ev sahibinin paletinden gelir (null → varsayılan Sis) */
@@ -6365,5 +6366,49 @@ if (window.__rtLayInit) window.__rtLayInit();
     if (!t.classList.contains('sa-ty-on')) { try { let n = t, c = ''; while (n && n.nodeType === 1) { c = getComputedStyle(n).backgroundColor; if (solid(c)) break; c = ''; n = n.parentElement; } if (c) t.style.setProperty('--sa-ty-bg', c); } catch (_) {} try { const cs = getComputedStyle(t), P = {}; ['top','right','bottom','left'].forEach(s => { P[s] = Math.max(0, parseFloat(cs['padding' + s[0].toUpperCase() + s.slice(1)]) + parseFloat(cs['border' + s[0].toUpperCase() + s.slice(1) + 'Width']) - 1.5); }); ['top','right','bottom','left'].forEach(s => t.style.setProperty('padding-' + s, P[s] + 'px', 'important')); t.__saTyP = 1; } catch (_) {} /* sa-v713: çerçeve alanı büyütmesin (yazarken sayfa zıplıyordu) */ t.classList.add('sa-ty-on'); }
     t.classList.add('sa-ty'); clearTimeout(T.get(t)); T.set(t, setTimeout(() => t.classList.remove('sa-ty'), 1000)); }, true);
   document.addEventListener('focusout', ev => { const e = ev.target, t = e && TG.get(e); if (!t) return; clearTimeout(T.get(t)); t.classList.remove('sa-ty', 'sa-ty-on'); if (t.__saTyP) { t.__saTyP = 0; ['top','right','bottom','left'].forEach(s => t.style.removeProperty('padding-' + s)); } }, true);
+})();
+</script>
+<script>/* sa-v720 · Gece teması tek palet: zemin #000, kart #141416, kabartı #1C1C1F, vurgu #E5432F.
+   Koyu nöromorfik temanın sabit yazılmış renkleri (#26272C vb.) stil kurallarında Gece açıkken değiştirilir, kapanınca geri alınır.
+   Kabukta html[data-lab-th="gece"], gömülü sayfalarda html[data-gece] ile çalışır. */
+(function () {
+  if (window.SA_GECE) return;
+  var MAP = { '#26272c': '#141416', '#242529': '#141416', '#22252a': '#141416', '#2a2d33': '#141416', '#2a2b30': '#141416', '#313238': '#1c1c1f', '#363940': '#1c1c1f', '#3a3c43': '#1c1c1f', '#33353b': '#1c1c1f', '#17181b': '#000000', '#1d1e22': '#000000',
+    'rgb(38, 39, 44)': '#141416', 'rgb(38,39,44)': '#141416', 'rgb(49, 50, 56)': '#1c1c1f', 'rgb(49,50,56)': '#1c1c1f', 'rgb(23, 24, 27)': '#000000', 'rgb(23,24,27)': '#000000' };
+  var KEYS = Object.keys(MAP), RE = new RegExp(KEYS.map(function (k) { return k.replace(/[()]/g, '\\$&'); }).join('|'), 'gi');
+  var D = document.documentElement, saved = [], seen = new WeakSet(), on = false, CH = '';
+  for (var i = 1; i <= 300; i++) CH += ':not(#gz' + i + ')'; for (i = 1; i <= 60; i++) CH += ':not(.gzc' + i + ')'; /* tarayıcı kimlik sayısını 255'te keser; sınıf sayısı da üstün gelsin */
+  var P = 'html:is([data-lab-th="gece"],[data-gece])' + CH;
+  var CSS = [
+    P + ',' + P + ' body{background:#000!important}',
+    P + ' #tabbar #tabs{background:#141416!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.6)!important}',
+    P + ' #tabbar #tabs::before{background:#141416!important;background-image:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.07)!important}',
+    P + ' #tabbar #tabs .tab{color:#8E8E95!important}',
+    P + ' #tabbar #tabs .tab.on,' + P + ' #tabbar #tabs .tab.on>span,' + P + ' #tabbar #tabs .tab.on svg{color:#E5432F!important}',
+    P + ' #tabbar #tabs .tab.on{background:#26262A!important;background-image:none!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08)!important}',
+    P + ' #tabbar #tabs .tab.on::before{background:#26262A!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important}'
+  ].join('\n');
+  function isOn() { return D.getAttribute('data-lab-th') === 'gece' || D.hasAttribute('data-gece'); }
+  function walk(rules) {
+    for (var i = 0; i < rules.length; i++) { var r = rules[i];
+      if (r.cssRules && !r.style) { walk(r.cssRules); continue; }
+      var st = r.style; if (!st || seen.has(st)) continue; seen.add(st);
+      var t = st.cssText; if (!t || !RE.test(t)) { RE.lastIndex = 0; continue; } RE.lastIndex = 0;
+      for (var j = 0; j < st.length; j++) { var p = st[j], v = st.getPropertyValue(p); if (!v || !RE.test(v)) { RE.lastIndex = 0; continue; } RE.lastIndex = 0;
+        var pr = st.getPropertyPriority(p); saved.push([st, p, v, pr]); st.setProperty(p, v.replace(RE, function (m) { return MAP[m.toLowerCase().replace(/\s+/g, ' ')] || MAP[m.toLowerCase()] || m; }), pr); }
+      if (r.cssRules) walk(r.cssRules);
+    }
+  }
+  function paint() { if (!on) return; var S = document.styleSheets; for (var i = 0; i < S.length; i++) { try { if (S[i].ownerNode && S[i].ownerNode.id === 'saGeceCss') continue; walk(S[i].cssRules); } catch (e) {} } }
+  function restore() { for (var i = saved.length - 1; i >= 0; i--) { var s = saved[i]; try { s[0].setProperty(s[1], s[2], s[3]); } catch (e) {} } saved = []; seen = new WeakSet(); }
+  function css(v) { var el = document.getElementById('saGeceCss'); if (v && !el) { el = document.createElement('style'); el.id = 'saGeceCss'; el.textContent = CSS; D.appendChild(el); } /* belge sonunda: eşit özgüllükte son sözü söyler (tarayıcı kimlik sayısını 255'te keser) */ else if (!v && el) el.remove(); }
+  function sync() { var v = isOn(); if (v === on) { if (v) paint(); return; } on = v; css(v); if (v) paint(); else restore(); }
+  var t = 0; function later() { clearTimeout(t); t = setTimeout(sync, 60); }
+  new MutationObserver(later).observe(D, { attributes: true, attributeFilter: ['data-lab-th', 'data-gece'] });
+  new MutationObserver(function () { if (on) later(); }).observe(document.head || D, { childList: true, subtree: true });
+  addEventListener('load', function () { if (on) paint(); });
+  document.addEventListener('load', function (e) { if (on && e.target && e.target.tagName === 'LINK') later(); }, true);
+  window.SA_GECE = { sync: sync, paint: paint };
+  sync();
 })();
 </script>
