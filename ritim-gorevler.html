@@ -3204,7 +3204,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
         if (d.on && !was && d.motion === 'full' && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => { const H = innerHeight; let n = 0;
           document.querySelectorAll('.card,.group-head,.task,.cal-day,.fday').forEach(el => { if (n > 16) return; const r = el.getBoundingClientRect(); if (r.height < 8 || r.bottom < 0 || r.top > H || r.height > H * .8) return;
             el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 40 + n++ * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); }); }); }
-      if ('gece' in d) { if (d.gece) document.documentElement.dataset.gece = '1'; else delete document.documentElement.dataset.gece; } /* Site Asistan sa-v720 · Gece tek palet */
+      if ('gece' in d) { if (d.gece) document.documentElement.dataset.gece = '1'; else delete document.documentElement.dataset.gece; } if ('net' in d) { if (d.net) document.documentElement.dataset.net = '1'; else delete document.documentElement.dataset.net; } /* Site Asistan sa-v737 · Net teması */ /* Site Asistan sa-v720 · Gece tek palet */
       if ('photo' in d) { if (d.photo) document.documentElement.dataset.photo = '1'; else delete document.documentElement.dataset.photo; } /* Site Asistan › Fotoğraflı görünüm: başlıkta defter fotoğrafı */
       if (nt) theme = nt; accent = na; skin = ns; applyTheme(); try { typeof hkDays === 'function' && hkDays(); } catch (_) {} } /* Site Asistan sa-v584: tema iletisi ilk çizimden sonra gelirse gün şeridi de çizilsin */
     /* Site Asistan › Ayarlar › Renk paleti: Sis renkleri ev sahibinin paletinden gelir (null → varsayılan Sis) */
@@ -6418,6 +6418,73 @@ if (window.__rtLayInit) window.__rtLayInit();
   addEventListener('load', function () { if (on) paint(); });
   document.addEventListener('load', function (e) { if (on && e.target && e.target.tagName === 'LINK') later(); }, true);
   window.SA_GECE = { sync: sync, paint: paint };
+  sync();
+})();
+</script>
+<script>/* sa-v737 · Net teması (kullanıcı 15 Aralık 2026: "isteğimi yerine getir; normallik bozulmasın diye ayrı tema"):
+   Linear / Things tarzı düz yüzey: açık gri zemin, beyaz kart, 1 px ince çerçeve, gölge ve kabartı yok, tek vurgu rengi.
+   Nöromorfik tabanın üzerinde çalışır: gölgeler ince çerçeveye, nöromorfik gri yüzeyler beyaz kart / açık alan / zemin tonuna çevrilir; tema kapanınca hepsi geri alınır.
+   Kabukta html[data-lab-th="net"], gömülü sayfalarda ve Ajandam'da html[data-net] ile çalışır. Diğer temalara dokunmaz. */
+(function () {
+  if (window.SA_NET) return;
+  var D = document.documentElement, saved = [], seen = new WeakSet(), on = false, CH = '';
+  for (var i = 1; i <= 300; i++) CH += ':not(#nz' + i + ')'; for (i = 1; i <= 60; i++) CH += ':not(.nzc' + i + ')';
+  var P = 'html:is([data-lab-th="net"],[data-net])' + CH;
+  var LN = '#E4E4E7', BG = '#F7F7F8', SF = '#FFFFFF', FD = '#F3F4F6', TX = '#18181B', T2 = '#52525B';
+  var RAISE = '0 0 0 1px ' + LN + ',0 1px 2px rgba(0,0,0,.04)', INSET = 'inset 0 0 0 1px ' + LN;
+  var CSS = [
+    P + '{--rt-bg:' + BG + '!important;--rt-field:' + FD + '!important;--rt-raise:' + RAISE + '!important;--rt-raise-sm:' + RAISE + '!important;--rt-inset:' + INSET + '!important;--rt-inset-sm:' + INSET + '!important;' +
+      '--k-surf:' + SF + '!important;--k-strip:' + FD + '!important;--k-wbg:' + BG + '!important;--k-tx:' + TX + '!important;--k-tx2:' + T2 + '!important;--k-line:' + LN + '!important;--k-raise:' + RAISE + '!important;--k-in:' + INSET + '!important;' +
+      '--fd-sh:' + RAISE + '!important;--up:' + RAISE + '!important;--up2:' + RAISE + '!important;--dn:' + INSET + '!important;--dn2:' + INSET + '!important;--fd-pn:' + SF + '!important;--fd-pn2:' + BG + '!important;--fd-tx:' + TX + '!important;--fd-mu:' + T2 + '!important;--nt-line:' + LN + ';--nt-surf:' + SF + ';--nt-field:' + FD + '}',
+    P + ',' + P + ' body{background:' + BG + '!important;background-image:none!important}',
+    P + ' *{text-shadow:none!important}',
+    P + ' h1:not([class*=strip]){color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important}',
+    P + ' :focus-visible{outline:2px solid var(--rt-acc,#1F3A5F)!important;outline-offset:2px!important}',
+    /* hiyerarşi kutu yığınıyla değil yazıyla: tür hapları gri, kırmızı yalnız gecikme gününde */
+    P + ' .fd-tag:not(.fd-st){background:' + FD + '!important;color:' + T2 + '!important;box-shadow:none!important;border:0!important}',
+    P + ' .fd-dot,' + P + ' .fd-st.fd-bad::before{display:none!important}',
+    P + ' .fd-st.fd-bad{padding-left:0!important}',
+    P + ' :is(.fd-is,.fd-od,.fd-vd,.fd-ev){transition:background-color .15s ease!important}',
+    P + ' :is(.fd-is,.fd-od,.fd-vd,.fd-ev):hover{background:' + BG + '!important}',
+    P + ' :is(button,[role=button],a):active{transform:none!important}',
+    P + ' :is(b,strong,em,small,span,time,td,th,.fd-num,.a3-num b,.kpi b){font-variant-numeric:tabular-nums}',
+    /* Kira: önce liste (göstergeler listenin altında) */
+    P + ' #kpis{order:5}',
+    '@media (prefers-reduced-motion:reduce){' + P + ' *{transition:none!important}}'
+  ].join('\n');
+  function isOn() { return D.getAttribute('data-lab-th') === 'net' || D.hasAttribute('data-net'); }
+  function hexRgb(s) { s = s.replace('#', ''); if (s.length === 3) s = s.replace(/./g, '$&$&'); if (s.length !== 6) return null; return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)]; }
+  /* nöromorfik yüzey grisi: renksiz (kanallar arası fark ≤ 12) ve açık (ortalama 196–244) */
+  function neuGray(c) { var m = /^#/.test(c) ? hexRgb(c) : (c.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number); if (!m || m.length < 3) return false; if (/rgba/.test(c)) { var a = (c.match(/\d*\.?\d+/g) || [])[3]; if (a != null && +a < .9) return false; }
+    var mx = Math.max(m[0], m[1], m[2]), mn = Math.min(m[0], m[1], m[2]), av = (m[0] + m[1] + m[2]) / 3; return mx - mn <= 12 && av >= 196 && av <= 244; }
+  var CRE = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)/gi;
+  function set(st, p, v) { var pr = st.getPropertyPriority(p); saved.push([st, p, st.getPropertyValue(p), pr]); st.setProperty(p, v, pr); }
+  function walk(rules) {
+    for (var i = 0; i < rules.length; i++) { var r = rules[i];
+      if (r.cssRules && !r.style) { walk(r.cssRules); continue; }
+      var st = r.style; if (!st || seen.has(st)) continue; seen.add(st);
+      if (r.selectorText && /#map|maplibre|leaflet|ks-|\.mk|canvas/.test(r.selectorText)) continue; /* harita katmanlarına dokunma */
+      var kind = '', bs = st.getPropertyValue('box-shadow');
+      if (bs && bs !== 'none' && bs !== 'initial' && !/acc/.test(bs)) { var outer, inset;
+        if (/var\(/.test(bs) && !/\d+px/.test(bs)) { inset = /--(dn|rt-inset|k-in|in|inset)/.test(bs); outer = !inset; } /* yalnız değişkenli gölge: adından */
+        else { inset = /inset/.test(bs); outer = bs.split(/,(?![^(]*\))/).some(function (x) { return !/inset/.test(x); }); }
+        kind = outer ? 'raise' : 'inset'; set(st, 'box-shadow', outer ? RAISE : INSET); }
+      ['background', 'background-color', 'background-image'].forEach(function (p) { var v = st.getPropertyValue(p); if (!v || !CRE.test(v)) { CRE.lastIndex = 0; return; } CRE.lastIndex = 0; var hit = false;
+        var nv = v.replace(CRE, function (c) { if (!neuGray(c)) return c; hit = true; return kind === 'raise' ? SF : kind === 'inset' ? FD : BG; });
+        if (hit) set(st, p, /gradient/.test(nv) && kind ? nv.replace(/(?:linear|radial)-gradient\([^]*\)/, kind === 'raise' ? SF : FD) : nv); });
+      if (r.cssRules) walk(r.cssRules);
+    }
+  }
+  function paint() { if (!on) return; var S = document.styleSheets; for (var i = 0; i < S.length; i++) { try { if (S[i].ownerNode && /^sa(Net|Gece)Css$/.test(S[i].ownerNode.id)) continue; walk(S[i].cssRules); } catch (e) {} } }
+  function restore() { for (var i = saved.length - 1; i >= 0; i--) { var s = saved[i]; try { if (s[2]) s[0].setProperty(s[1], s[2], s[3]); else s[0].removeProperty(s[1]); } catch (e) {} } saved = []; seen = new WeakSet(); }
+  function css(v) { var el = document.getElementById('saNetCss'); if (v && !el) { el = document.createElement('style'); el.id = 'saNetCss'; el.textContent = CSS; D.appendChild(el); } else if (!v && el) el.remove(); }
+  function sync() { var v = isOn(); if (v === on) { if (v) paint(); return; } on = v; css(v); if (v) paint(); else restore(); }
+  var t = 0; function later() { clearTimeout(t); t = setTimeout(sync, 60); }
+  new MutationObserver(later).observe(D, { attributes: true, attributeFilter: ['data-lab-th', 'data-net'] });
+  new MutationObserver(function () { if (on) later(); }).observe(document.head || D, { childList: true, subtree: true });
+  addEventListener('load', function () { if (on) paint(); });
+  document.addEventListener('load', function (e) { if (on && e.target && e.target.tagName === 'LINK') later(); }, true);
+  window.SA_NET = { sync: sync, paint: paint };
   sync();
 })();
 </script>
