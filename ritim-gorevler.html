@@ -6467,7 +6467,14 @@ if (window.__rtLayInit) window.__rtLayInit();
   ].concat(AC ? [
     /* Orman: sabit orman yeşili vurgu, seçili seçim düğmesi ve sayı kartı vurgu dolgulu (videodaki gibi), köşe 20 */
     P + '{--rt-acc:' + AC + '!important;--hk-acc:' + AC + '!important;--sa-acc:' + AC + '!important;--k-acc-strip:' + AC + '!important;--rt-on:' + AO + '!important;--acc:' + AC + '!important}',
-    P + ' :is([aria-pressed="true"],[aria-selected="true"]):is(.seg button,.sg button,.tgl button,[role=tab],.ap-seg button,.a3-sw button){background:' + AC + '!important;color:' + AO + '!important;box-shadow:none!important}'
+    P + ' :is([aria-pressed="true"],[aria-selected="true"]):is(.seg button,.sg button,.tgl button,[role=tab],.ap-seg button,.a3-sw button){background:' + AC + '!important;color:' + AO + '!important;box-shadow:none!important}',
+    /* sa-v752 · Orman: gölgesiz temada panel düğmeleri ve anahtarlar kart tonunda (yoksa görünmüyordu) */
+    P + ' .drawer :is(.btn:not(.icon):not(.primary),.tpl button){background:' + SF + '!important;box-shadow:none!important}',
+    P + ' .drawer .switch:not([aria-checked="true"]){background:' + FD + '!important;box-shadow:none!important}',
+    P + ' .drawer .switch:not([aria-checked="true"])::after{background:' + (DK === 'ormk' ? T2 : '#FFFFFF') + '!important;box-shadow:none!important}',
+    P + ' .drawer .switch[aria-checked="true"]{background:' + AC + '!important;box-shadow:none!important}',
+    P + ' .drawer .btn.primary{background:' + AC + '!important;color:' + AO + '!important;box-shadow:none!important}',
+    P + ' .drawer .switch[aria-checked="true"]::after{background:' + AO + '!important;box-shadow:none!important}'
   ] : []).concat(dk ? [P + '{color-scheme:dark}', P + ' :is(p,small,label,li,td,th){color:inherit}',
     /* sa-v743 · koyu zeminde Kira hedefi çubuğu soluk kalıyordu: vurgu tonu ve görünür iz */
     P + ' .fd-gt{background:#2A2C31!important;box-shadow:none!important}', P + ' .fd-gt i.fd-gk{background:color-mix(in srgb,var(--rt-acc) 85%,#fff)!important}'] : []).join('\n'); }
