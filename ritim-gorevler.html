@@ -6458,6 +6458,11 @@ if (window.__rtLayInit) window.__rtLayInit();
     P + ' :is(b,strong,em,small,span,time,td,th,.fd-num,.a3-num b,.kpi b){font-variant-numeric:tabular-nums}',
     /* Kira: önce liste (göstergeler listenin altında) */
     P + ' #kpis{order:5}',
+    /* sa-v752 · Ajandam görev paneli: Ritim kendi değişkenleriyle (--surface, --inset) çizer; panel zemin tonunda, alanlar kart tonunda */
+    P + '{--bg:' + BG + '!important;--surface:' + SF + '!important;--track:' + FD + '!important}',
+    P + ' .drawer{background:' + BG + '!important}',
+    P + ' .drawer .d-title{margin:0!important;width:100%!important}',
+    P + ' .drawer :is(.field,textarea:not(.d-title),select){background:' + SF + '!important;box-shadow:' + INSET + '!important}',
     '@media (prefers-reduced-motion:reduce){' + P + ' *{transition:none!important}}'
   ].concat(AC ? [
     /* Orman: sabit orman yeşili vurgu, seçili seçim düğmesi ve sayı kartı vurgu dolgulu (videodaki gibi), köşe 20 */
