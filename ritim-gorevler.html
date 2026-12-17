@@ -6448,6 +6448,9 @@ if (window.__rtLayInit) window.__rtLayInit();
     P + ' *{text-shadow:none!important}',
     P + ' h1:not([class*=strip]){color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important}',
     P + ' :focus-visible{outline:2px solid var(--rt-acc,#1F3A5F)!important;outline-offset:2px!important}',
+    /* sa-v767 · yazı alanında odak çizgisi içteki saydam kutuya kare çiziliyordu: çizgi yuvarlak saran kutuda */
+    P + ' :is(label,.field,.qt-f,.s3p-in,.aj-srch,.a3-qa,.srch,.search) > :is(input,textarea,select):focus-visible{outline:none!important}',
+    P + ' :is(label,.field,.qt-f,.s3p-in,.aj-srch,.a3-qa,.srch,.search):has(> :is(input,textarea,select):focus-visible){outline:2px solid var(--rt-acc,#1F3A5F)!important;outline-offset:2px!important}',
     /* hiyerarşi kutu yığınıyla değil yazıyla: tür hapları gri, kırmızı yalnız gecikme gününde */
     P + ' .fd-tag:not(.fd-st){background:' + FD + '!important;color:' + T2 + '!important;box-shadow:none!important;border:0!important}',
     P + ' .fd-dot,' + P + ' .fd-st.fd-bad::before{display:none!important}',
