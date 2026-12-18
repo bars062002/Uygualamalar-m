@@ -4506,6 +4506,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
         try { e.source.postMessage({ type: 'rt-added', rid: d.rid, ok: true, id: t.id, due: t.due, remind: t.remind }, e.origin); } catch (_) {} };
       f(); return;
     }
+    if (d.type === 'sa-route' && typeof d.r === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); if (ROUTES.includes(d.r)) location.hash = '#' + d.r; }; f(); return; } /* sa-v773 · Site Asistan aramasından bölüm aç */
     if (d.type === 'sa-new-note') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); location.hash = '#notlar'; setTimeout(() => { const b = document.getElementById('noteNew'); b && b.click(); }, 250); }; f(); return; }
     if (d.type === 'sa-open-note' && typeof d.id === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); location.hash = '#notlar'; setTimeout(() => { if (noteOf(d.id)) openNote(d.id); }, 150); }; f(); return; }
     if (d.type !== 'sa-search' || typeof d.q !== 'string') return;
