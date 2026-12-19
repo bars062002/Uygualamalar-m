@@ -3220,7 +3220,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
         if (d.on && !was && d.motion === 'full' && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => { const H = innerHeight; let n = 0;
           document.querySelectorAll('.card,.group-head,.task,.cal-day,.fday').forEach(el => { if (n > 16) return; const r = el.getBoundingClientRect(); if (r.height < 8 || r.bottom < 0 || r.top > H || r.height > H * .8) return;
             el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 40 + n++ * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); }); }); }
-      if ('gece' in d) { if (d.gece) document.documentElement.dataset.gece = '1'; else delete document.documentElement.dataset.gece; } if ('net' in d) { if (d.net) document.documentElement.dataset.net = /^(k|o|ok|p|pk)$/.test(d.net) ? d.net : '1'; else delete document.documentElement.dataset.net; } /* Site Asistan sa-v737 · Net teması */ /* Site Asistan sa-v720 · Gece tek palet */
+      if ('gece' in d) { if (d.gece) document.documentElement.dataset.gece = '1'; else delete document.documentElement.dataset.gece; } if ('net' in d) { if (d.net) document.documentElement.dataset.net = /^(k|o|ok|p|pk|d)$/.test(d.net) ? d.net : '1'; else delete document.documentElement.dataset.net; } /* Site Asistan sa-v737 · Net teması */ /* Site Asistan sa-v720 · Gece tek palet */
       if ('photo' in d) { if (d.photo) document.documentElement.dataset.photo = '1'; else delete document.documentElement.dataset.photo; } /* Site Asistan › Fotoğraflı görünüm: başlıkta defter fotoğrafı */
       if (nt) theme = nt; accent = na; skin = ns; applyTheme(); try { typeof hkDays === 'function' && hkDays(); } catch (_) {} } /* Site Asistan sa-v584: tema iletisi ilk çizimden sonra gelirse gün şeridi de çizilsin */
     /* Site Asistan › Ayarlar › Renk paleti: Sis renkleri ev sahibinin paletinden gelir (null → varsayılan Sis) */
@@ -6446,14 +6446,15 @@ if (window.__rtLayInit) window.__rtLayInit();
   if (window.SA_NET) return;
   var D = document.documentElement, saved = [], seen = new WeakSet(), on = false, CH = '';
   for (var i = 1; i <= 300; i++) CH += ':not(#nz' + i + ')'; for (i = 1; i <= 60; i++) CH += ':not(.nzc' + i + ')';
-  var P = 'html:is([data-lab-th="net"],[data-lab-th="netk"],[data-lab-th="orm"],[data-lab-th="ormk"],[data-lab-th="kag"],[data-lab-th="kagk"],[data-net])' + CH;
+  var P = 'html:is([data-lab-th="net"],[data-lab-th="netk"],[data-lab-th="orm"],[data-lab-th="ormk"],[data-lab-th="kag"],[data-lab-th="kagk"],[data-lab-th="pnl"],[data-net])' + CH;
   /* sa-v749 · Orman (kullanıcı videosu, 15 Aralık 2026): adaçayı zemin, zeminden bir ton koyu çerçevesiz kartlar, orman yeşili vurgu; Orman Koyu aynı düzen koyu zeminde. Kabukta data-lab-th="orm"/"ormk", modüllerde data-net="o"/"ok". */
   /* sa-v742 · karar 11A: Net Koyu (kabukta data-lab-th="netk", modüllerde data-net="k"): aynı düzen, koyu zemin #111214 */
   var LN, BG, SF, FD, TX, T2, RAISE, INSET, CSS, DK = null, MD = null, AC, AO;
-  function mode() { var t = D.getAttribute('data-lab-th'), n = D.getAttribute('data-net'); return t === 'netk' || n === 'k' ? 'netk' : t === 'kag' || n === 'p' ? 'kag' : t === 'kagk' || n === 'pk' ? 'kagk' : t === 'orm' || n === 'o' ? 'orm' : t === 'ormk' || n === 'ok' ? 'ormk' : 'net'; }
+  function mode() { var t = D.getAttribute('data-lab-th'), n = D.getAttribute('data-net'); return t === 'netk' || n === 'k' ? 'netk' : t === 'kag' || n === 'p' ? 'kag' : t === 'kagk' || n === 'pk' ? 'kagk' : t === 'pnl' || n === 'd' ? 'pnl' : t === 'orm' || n === 'o' ? 'orm' : t === 'ormk' || n === 'ok' ? 'ormk' : 'net'; }
   function isDk() { return mode(); }
-  function tok(md) { MD = md; var dk = md === 'netk' || md === 'ormk' || md === 'kagk'; DK = md; AC = AO = '';
+  function tok(md) { MD = md; var dk = md === 'netk' || md === 'ormk' || md === 'kagk' || md === 'pnl'; DK = md; AC = AO = '';
     if (md === 'kag') { LN = 'rgba(0,0,0,.08)'; BG = '#FFFFFF'; SF = '#F2F2F2'; FD = '#E8E8E8'; TX = '#111111'; T2 = '#4D4D4D'; RAISE = 'none'; INSET = 'none'; AC = '#111111'; AO = '#FFFFFF'; } /* sa-v768 · Kâğıt */
+    else if (md === 'pnl') { LN = '#26282B'; BG = '#0E0F10'; SF = '#17181A'; FD = '#1D1F21'; TX = '#F2F3F4'; T2 = '#9A9EA4'; RAISE = '0 0 0 1px #26282B'; INSET = 'inset 0 0 0 1px #26282B'; AC = '#4FD1C5'; AO = '#0E0F10'; } /* sa-v779 · Panel (kullanıcı videosu, 19 Aralık 2026): koyu enerji paneli, ince çerçeveli kart, turkuaz vurgu */
     else if (md === 'kagk') { LN = 'rgba(255,255,255,.08)'; BG = '#121212'; SF = '#1C1C1C'; FD = '#262626'; TX = '#F2F2F2'; T2 = '#A6A6A6'; RAISE = 'none'; INSET = 'none'; AC = '#F2F2F2'; AO = '#111111'; }
     else if (md === 'orm') { LN = 'rgba(14,20,17,.10)'; BG = '#DDE9E4'; SF = '#CEDDD6'; FD = '#C3D4CC'; TX = '#0E1411'; T2 = '#46524C'; RAISE = 'none'; INSET = 'none'; AC = '#1B4332'; AO = '#FFFFFF'; }
     else if (md === 'ormk') { LN = 'rgba(255,255,255,.07)'; BG = '#111412'; SF = '#1A1F1C'; FD = '#242A26'; TX = '#E6ECE9'; T2 = '#A1ADA7'; RAISE = 'none'; INSET = 'none'; AC = '#9EC4B1'; AO = '#0E1411'; }
@@ -6493,7 +6494,7 @@ if (window.__rtLayInit) window.__rtLayInit();
     /* sa-v752 · Orman: gölgesiz temada panel düğmeleri ve anahtarlar kart tonunda (yoksa görünmüyordu) */
     P + ' .drawer :is(.btn:not(.icon):not(.primary),.tpl button){background:' + SF + '!important;box-shadow:none!important}',
     P + ' .drawer .switch:not([aria-checked="true"]){background:' + FD + '!important;box-shadow:none!important}',
-    P + ' .drawer .switch:not([aria-checked="true"])::after{background:' + (DK === 'ormk' || DK === 'kagk' ? T2 : '#FFFFFF') + '!important;box-shadow:none!important}',
+    P + ' .drawer .switch:not([aria-checked="true"])::after{background:' + (DK === 'ormk' || DK === 'kagk' || DK === 'pnl' ? T2 : '#FFFFFF') + '!important;box-shadow:none!important}',
     P + ' .drawer .switch[aria-checked="true"]{background:' + AC + '!important;box-shadow:none!important}',
     P + ' .drawer .btn.primary{background:' + AC + '!important;color:' + AO + '!important;box-shadow:none!important}',
     P + ' .drawer .switch[aria-checked="true"]::after{background:' + AO + '!important;box-shadow:none!important}',
@@ -6508,11 +6509,11 @@ if (window.__rtLayInit) window.__rtLayInit();
     /* sa-v743 · koyu zeminde Kira hedefi çubuğu soluk kalıyordu: vurgu tonu ve görünür iz */
     P + ' .fd-gt{background:#2A2C31!important;box-shadow:none!important}', P + ' .fd-gt i.fd-gk{background:color-mix(in srgb,var(--rt-acc) 85%,#fff)!important}'] : []).join('\n'); }
   tok(mode());
-  function isOn() { var t = D.getAttribute('data-lab-th'); return t === 'net' || t === 'netk' || t === 'orm' || t === 'ormk' || t === 'kag' || t === 'kagk' || D.hasAttribute('data-net'); }
+  function isOn() { var t = D.getAttribute('data-lab-th'); return t === 'net' || t === 'netk' || t === 'orm' || t === 'ormk' || t === 'kag' || t === 'kagk' || t === 'pnl' || D.hasAttribute('data-net'); }
   function hexRgb(s) { s = s.replace('#', ''); if (s.length === 3) s = s.replace(/./g, '$&$&'); if (s.length !== 6) return null; return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)]; }
   /* nöromorfik yüzey grisi: renksiz (kanallar arası fark ≤ 12) ve açık (ortalama 196–244) */
   function neuGray(c) { var m = /^#/.test(c) ? hexRgb(c) : (c.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number); if (!m || m.length < 3) return false; if (/rgba/.test(c)) { var a = (c.match(/\d*\.?\d+/g) || [])[3]; if (a != null && +a < .9) return false; }
-    var mx = Math.max(m[0], m[1], m[2]), mn = Math.min(m[0], m[1], m[2]), av = (m[0] + m[1] + m[2]) / 3; return mx - mn <= 12 && (DK === 'netk' || DK === 'ormk' || DK === 'kagk' ? av >= 18 && av <= 96 : av >= 196 && av <= 244); } /* koyu tabanda nöromorfik koyu griler */
+    var mx = Math.max(m[0], m[1], m[2]), mn = Math.min(m[0], m[1], m[2]), av = (m[0] + m[1] + m[2]) / 3; return mx - mn <= 12 && (DK === 'netk' || DK === 'ormk' || DK === 'kagk' || DK === 'pnl' ? av >= 18 && av <= 96 : av >= 196 && av <= 244); } /* koyu tabanda nöromorfik koyu griler */
   var CRE = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)/gi;
   function set(st, p, v) { var pr = st.getPropertyPriority(p); saved.push([st, p, st.getPropertyValue(p), pr]); st.setProperty(p, v, pr); }
   function walk(rules) {
