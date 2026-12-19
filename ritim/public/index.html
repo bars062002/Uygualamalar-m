@@ -546,6 +546,13 @@ body.mp-drag #groups section{transition:box-shadow .2s, background .2s; border-r
 .cal-week span{font-size:.72rem; font-weight:600; letter-spacing:normal; text-transform:none; color:var(--ink-3); text-align:center}
 .cal-day{min-height:108px; border-radius:16px; box-shadow:var(--raise-sm); padding:8px; display:flex; flex-direction:column; gap:4px; text-align:left; min-width:0; transition:box-shadow .2s}
 .cal-day:hover{box-shadow:var(--raise)}
+/* sa-v789 · ay takvimi altı haftalık özet: üç gömülü değer kutusu, aynı boy */
+.cal-sum{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px}
+.cal-sum>div{display:flex; flex-direction:column; gap:2px; min-width:0; padding:10px 12px; border-radius:14px; box-shadow:var(--inset-sm)}
+.cal-sum small{font-size:13px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cal-sum b{font-size:20px; font-weight:700; color:var(--accent)}
+.cal-sum span{font-size:13px; color:var(--ink-2)}
+.cal-sum .bad b{color:var(--bad)}
 .cal-day.out{opacity:.4}
 .cal-day.sel{box-shadow:var(--inset-sm)}
 .cal-day .dn{width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:.82rem; font-weight:600; color:var(--ink-2); flex:none}
@@ -2363,6 +2370,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
           </div>
           <div class="cal-week" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
           <div class="cal" id="cal" aria-label="Aylık takvim"></div>
+          <div class="cal-sum" id="calSum" aria-live="polite"></div>
         </div>
         <div class="card daypanel">
           <div><p class="eyebrow" id="dayEyebrow">Seçili gün</p><h2 id="dayTitle" style="font-size:1.2rem">Bugün</h2></div>
@@ -3902,6 +3910,15 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
       </button>`;
     }
     $('#cal').innerHTML = html;
+    /* sa-v789 · ay takviminin altında seçili haftanın özeti (Site Asistan kullanıcı videosu: "This week 287 booked · Utilization 86%"):
+       gömülü üç kutu — bu hafta görev · tamamlanan oranı · gecikmiş (kırmızı yalnız sayı > 0) */
+    { const p = parse(ui.calSel), ws = addDays(ui.calSel, -((p.getDay() + 6) % 7)), we = addDays(ws, 6);
+      const W = S.tasks.filter(x => x.due && x.due >= ws && x.due <= we), dn = W.filter(x => x.done).length, lt = W.filter(x => isLate(x)).length;
+      const pc = W.length ? Math.round(dn / W.length * 1000) / 10 : 0, pcs = String(pc).replace('.', ',');
+      const thisW = ws <= t && t <= we, fR = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' });
+      $('#calSum').innerHTML = `<div><small>${thisW ? 'Bu hafta' : esc(fR.format(parse(ws)) + ' – ' + fR.format(parse(we)))}</small><b class="num">${W.length}</b><span>görev</span></div>`
+        + `<div><small>Biten</small><b class="num">%${pcs}</b><span>${dn} / ${W.length}</span></div>`
+        + `<div class="${lt ? 'bad' : ''}"><small>Gecikmiş</small><b class="num">${lt}</b><span>${lt ? 'bu haftadan' : 'yok'}</span></div>`; }
     const sel = ui.calSel, items = (byDay[sel] || []).sort(sortTasks), n = diffDays(sel);
     $('#dayEyebrow').textContent = n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : n === -1 ? 'Dün' : cap(fmtWeekday.format(parse(sel)));
     $('#dayTitle').textContent = fmtLong.format(parse(sel));
