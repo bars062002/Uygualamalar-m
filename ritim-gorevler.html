@@ -771,6 +771,8 @@ body.selmode .tabbar{transform:translateY(calc(100% + 64px)); transition:transfo
 .inbox-link .i{width:15px; height:15px}
 .d-foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:14px 26px 22px}
 html.embed .d-foot{padding-bottom:calc(var(--sa-bottom, 0px) + 22px)!important}
+/* Site Asistan sa-v790: Alışveriş sekmesi Site Asistan içinde gösterilmez (kurumsal bağlam); bağımsız Ritim'de durur */
+html.embed [data-route="alisveris"]{display:none!important}
 html.embed .drawer{padding-top:var(--sa-top, 0px)}
 .d-foot .btn{flex:1 1 auto; min-width:0; padding-left:12px; padding-right:12px; justify-content:center; white-space:nowrap}
 .d-foot .btn span{overflow:hidden; text-overflow:ellipsis}
@@ -3452,7 +3454,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
   const ROUTES = ['pano', 'gorevler', 'alisveris', 'notlar', 'takvim', 'odak'];
   function route() {
     const r0 = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pano';
-    const r = EMBED && r0 === 'pano' ? 'gorevler' : r0; /* sa-v474: Site Asistan içinde Pano yok (Bugün onun yerini tutar) */
+    const r = EMBED && (r0 === 'pano' || r0 === 'alisveris') ? 'gorevler' : r0; /* sa-v474: Site Asistan içinde Pano yok (Bugün onun yerini tutar) · sa-v790: kurumsal bağlam dışı Alışveriş de yok (bağımsız Ritim'de kalır) */
     if (IN_HOST) try { parent.postMessage({ type: 'rt-route', r }, hostOrigin); } catch (_) {} /* sa-v479: kabuğun ekle düğmesi bölüme uyar (Notlar'da + Not) */
     ROUTES.forEach(x => { $('#v-' + x).hidden = x !== r; });
     $$('[data-route]').forEach(a => a.classList.toggle('on', a.dataset.route === r));
@@ -3780,6 +3782,8 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
   /* Önemli ya da gecikmiş iş kaç gündür ele alınmadı (son değişiklikten bu yana) */
   function staleDays(t) {
     if (!t || t.done || t.sample || !(t.star || isLate(t))) return 0;
+    /* Site Asistan sa-v790: günü gelmemiş (bugün, yarın ya da ileri tarihli) yıldızlı iş "N gündür bekliyor" sayılmaz; Yarın grubunda gecikmiş gibi görünüyordu */
+    if (t.due && diffDays(t.due) >= 0) return 0;
     const at = +t.touched || +new Date(t.createdAt || 0) || 0; if (!at) return 0;
     return Math.floor((Date.now() - at) / 864e5);
   }
@@ -3837,7 +3841,7 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
       const canDrag = dragOn && k !== 'done';
       return `<section>
         <button class="group-head ${k === 'late' ? 'late' : ''}" data-group="${k}" aria-expanded="${!collapsed}">${ico('chev')}${label}<span class="n num">${items.length}</span>${dragOn && DROPPABLE.includes(k) ? '<span class="hint">Buraya bırakın</span>' : ''}</button>
-        ${collapsed ? '' : `<ul class="tlist" data-group="${k}">${items.map(t => taskHTML(t, canDrag)).join('')}</ul>`}
+        ${collapsed ? '' : `<ul class="tlist" data-group="${k}">${items.map(t => taskHTML(t, canDrag)).join('')}${!items.length ? `<li class="empty g-empty" style="padding:18px 16px;list-style:none;border-radius:14px;box-shadow:var(--inset-sm)"><b>${k === 'today' ? 'Bugün için iş yok' : 'Yarın için iş yok'}</b>${k === 'today' ? 'Gecikmiş ya da yaklaşan bir görevi buraya sürükleyin ya da yukarıdan yeni görev yazın.' : 'Bir görevi buraya sürükleyerek yarına alın.'}</li>` : ''}</ul>`}
       </section>`;
     }).join('');
     if (dragOn) $$('#groups ul.tlist').forEach(ul => {
