@@ -62,3 +62,8 @@ Kaydırma, sürükleme, alt panel, yay animasyonu, basma geri bildirimi ya da ge
 - Hark düzeni her temada: `[data-tvar="hark"]` kuralları `:not([data-hk0])` kapısıyla geçer; renkler `--k-*` belirteçlerinden. Site Asistan `tools/birlik/birlik.py --ritim ritim-gorevler.html` ile dönüştürülür; Hark kuralı eklenince yeniden çalıştır.
 - Cam: tek açık ton (Pencere ışığı), lacivert vurgu. Kart şeritleri vurgu renginde, Gecikmiş kırmızı; şeritte hale yok.
 
+
+## sa-v795 · Site Asistan "Yeni" tema (20 Aralık 2026)
+- Kabuk `sa-insets` iletisinde `yt` ('a' Açık | 'k' Koyu | '') ve `ytc` (vurgu tonları: ac, tx, fill, on, txon) gönderir; `ytApply` yalnız `yt` gelince `html[data-yt]` koyar ve `#rtYt` stilini (200 kimlikli `html.embed[data-yt]` öneki, her bildirim !important) bir kez ekler. `yt` anahtarı yoksa (eski kabuk) hiçbir şey değişmez; diğer temalar aynen kalır.
+- Renkler: Açık zemin/kart #ECEDF1 + yumuşak kabarık gölge, yazı #1F2024 / #62656D; Koyu zemin #0B0C0E, kart #141518 + 1 px #1F2125, yazı #F2F2F3 / #8B8D94. Vurgu yalnız seçili sekme, onay, yıldız ve küçük vurgularda; Gecikmiş başlığı dolgusuz (--bad yazı), giriş alanları kart rengi + ince çerçeve.
+- Kendi alt menüsü embed'de zaten gizli; alt boşluk kabuğun `#ytNav` yüksekliğinden gelen `--sa-bottom` ile.

@@ -3239,7 +3239,60 @@ html:not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#
       const dk = isDarkTheme(), a = dk ? d.accHex[2] : d.accHex[0], a2 = dk ? d.accHex[3] : d.accHex[1], [r, g, b] = hexRgb(a);
       R.style.setProperty('--accent', a); R.style.setProperty('--accent-2', a2); R.style.setProperty('--sa-acc', a); R.style.setProperty('--sa-acc2', a2); /* sa-v630: Hark da Site Asistan vurgusunu kullanır */ R.style.setProperty('--accent-soft', `rgba(${r},${g},${b},.14)`); R.style.setProperty('--accent-glow', `rgba(${r},${g},${b},.35)`); R.style.setProperty('--on-accent', lum(a) > .45 ? '#111' : '#fff'); R.dataset.accOzel = '1';
     } else { R.style.removeProperty('--sa-acc'); R.style.removeProperty('--sa-acc2'); if (R.dataset.accOzel) delete R.dataset.accOzel; } /* tema ve palet vurgusu yukarıda yeniden yazıldı */
+    if ('yt' in d) ytApply(d); /* Site Asistan sa-v795 · Yeni tema */
   });
+  /* >>> sa-v795 yt */
+  /* Site Asistan sa-v795 · "Yeni" tema (Açık / Koyu + Özel vurgu): ev sahibi sa-insets iletisinde yt ('a' | 'k') ve ytc (vurgu tonları) gönderir.
+     Yalnız bu bayrak varken devreye girer (html[data-yt]); diğer temalar ve eski kabuk (yt göndermez) aynen kalır. Veri ve işlev değişmez.
+     Açık: zemin ve kart #ECEDF1, yumuşak kabarık gölge, yazı #1F2024 / #62656D. Koyu: zemin #0B0C0E, kart #141518 + 1 px #1F2125 çerçeve, yazı #F2F2F3 / #8B8D94.
+     Vurgu yalnız seçili sekme, onay ve küçük vurgularda; dolgulu bordo alan yok. Kendi alt menüsü yok (kabuğun #ytNav'ı var), alt boşluk --sa-bottom ile. */
+  const YT_CSS = String.raw`
+@P{--accent:var(--yt-tx);--accent-2:var(--yt-tx);--accent-soft:rgba(var(--yt-rgb),.12);--accent-glow:rgba(var(--yt-rgb),.26);--on-accent:var(--yt-txon);--sa-acc:var(--yt-tx);--sa-acc2:var(--yt-tx);--rt-acc:var(--yt-tx);--p1:var(--yt-tx);font-family:'Urbanist',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+@A{--bg:#ECEDF1;--surface:#ECEDF1;--page:#ECEDF1;--hi:#FFFFFF;--lo:#C9CCD4;--track:#DADCE2;--ink:#1F2024;--ink-2:#45474E;--ink-3:#62656D;--raise:6px 6px 14px #C9CCD4,-6px -6px 14px #FFFFFF;--raise-sm:4px 4px 10px #C9CCD4,-4px -4px 10px #FFFFFF;--inset:inset 3px 3px 8px #C9CCD4,inset -3px -3px 8px #FFFFFF;--inset-sm:inset 2px 2px 5px #C9CCD4,inset -2px -2px 5px #FFFFFF;--k-surf:#ECEDF1;--k-strip:#E2E4E9;--k-wbg:#ECEDF1;--k-tx:#1F2024;--k-tx2:#62656D;--k-line:#DADCE2;--k-raise:6px 6px 14px #C9CCD4,-6px -6px 14px #FFFFFF;--k-in:inset 2px 2px 5px #C9CCD4,inset -2px -2px 5px #FFFFFF;--ok:#23704F;--warn:#8D5A0D;--bad:#B42318;--rt-field:#ECEDF1;--rt-bg:#ECEDF1;--yt-card:#ECEDF1;--yt-fld:#ECEDF1;--yt-line:#DADCE2;--yt-bd:transparent;--yt-sh:6px 6px 14px #C9CCD4,-6px -6px 14px #FFFFFF;--yt-sh-sm:3px 3px 8px #C9CCD4,-3px -3px 8px #FFFFFF;--yt-fsh:inset 0 0 0 1px #D5D8DE;--yt-sel:#E2E4E9;--yt-chk:#8B8E96;--scrim:rgba(31,32,36,.32);color-scheme:light;background:#ECEDF1}
+@K{--bg:#0B0C0E;--surface:#141518;--page:#0B0C0E;--hi:transparent;--lo:transparent;--track:#1D1F24;--ink:#F2F2F3;--ink-2:#C4C5CA;--ink-3:#8B8D94;--raise:0 0 0 1px #1F2125;--raise-sm:0 0 0 1px #1F2125;--inset:inset 0 0 0 1px #1F2125;--inset-sm:inset 0 0 0 1px #24262B;--k-surf:#141518;--k-strip:#1E2024;--k-wbg:#141518;--k-tx:#F2F2F3;--k-tx2:#8B8D94;--k-line:#1F2125;--k-raise:0 0 0 1px #1F2125;--k-in:inset 0 0 0 1px #1F2125;--ok:#5CC497;--warn:#E2AA4C;--bad:#FF6E61;--rt-field:#141518;--rt-bg:#0B0C0E;--yt-card:#141518;--yt-fld:#141518;--yt-line:#1F2125;--yt-bd:#1F2125;--yt-sh:0 0 0 1px #1F2125;--yt-sh-sm:0 0 0 1px #24262B;--yt-fsh:inset 0 0 0 1px #24262B;--yt-sel:#1E2024;--yt-chk:#6A6D75;--scrim:rgba(0,0,0,.55);color-scheme:dark;background:#0B0C0E}
+@P body{background:var(--bg);background-image:none;color:var(--ink)}
+@P .rt-ytnav-gap{display:none}
+@P .tabbar,@P .tab-ind,@P .side{display:none}
+@P .vhead .embed-nav a{background:var(--yt-card);box-shadow:var(--yt-sh-sm);color:var(--ink-3)}
+@P .vhead .embed-nav a.on{color:var(--yt-tx);font-weight:700}
+@P .vhead .embed-nav a.on svg{stroke:var(--yt-tx)}
+@P label.field,@P .field.aj-srch{background:var(--yt-fld);background-image:none;box-shadow:var(--yt-fsh);border:0}
+@P label.field:focus-within{box-shadow:inset 0 0 0 1.5px var(--yt-tx)}
+@P .seg,@P #calMode{background:var(--yt-fld);box-shadow:var(--yt-fsh)}
+@P .seg button{background:transparent;box-shadow:none;color:var(--ink-3)}
+@P .seg button.on{background:var(--yt-sel);box-shadow:none;color:var(--yt-tx)}
+@P .flow-bar{background:var(--yt-card);box-shadow:var(--yt-sh)}
+@P .fsnz{background:var(--yt-card);box-shadow:var(--yt-sh-sm)}
+@P #groups>section:has(.group-head.late) .group-head{background:transparent;background-image:none;color:var(--bad)}
+@P #groups>section:has(.group-head.late) .group-head svg{stroke:var(--bad)}
+@P .group-head .n{background:var(--yt-sel);background-image:none;box-shadow:none;color:var(--ink-2)}
+@P #groups>section:has(.group-head.late) .group-head .n{color:var(--bad)}
+@P .d-title:focus,@P .d-title:focus-visible{background:var(--yt-fld);box-shadow:inset 0 0 0 1.5px var(--yt-tx)}
+@P .task .check{filter:none}
+@P .task:not(.done) .check,@P .shop-item:not(.done) .check,@P .subs li:not(.done) .check{background:transparent;background-image:none;box-shadow:inset 0 0 0 1.5px var(--yt-chk)}
+@P .task.done .check,@P .shop-item.done .check,@P .subs li.done .check{background:var(--yt-fill);background-image:none;box-shadow:none;color:var(--yt-on)}
+@P #groups>section:has(.group-head.late) .task .check{box-shadow:inset 0 0 0 2px var(--bad)}
+`;
+  let ytDone = false;
+  function ytCss() {
+    if (ytDone) return; ytDone = true;
+    const N = n => Array.from({ length: n }, (_, i) => ':not(#ytq' + i + ')').join('');
+    const P = 'html.embed[data-yt]' + N(200), A = 'html.embed[data-yt="a"]' + N(200), K = 'html.embed[data-yt="k"]' + N(200);
+    const css = YT_CSS.replace(/@P/g, P).replace(/@A/g, A).replace(/@K/g, K)
+      .replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() && !/!important/.test(x) ? x + '!important' : x).join(';') + '}');
+    const el = document.createElement('style'); el.id = 'rtYt'; el.textContent = css; document.head.appendChild(el);
+  }
+  function ytApply(d) {
+    const R = document.documentElement, m = d.yt === 'a' || d.yt === 'k' ? d.yt : '';
+    if (!m) { if (R.dataset.yt) { delete R.dataset.yt; ['--yt-ac', '--yt-tx', '--yt-fill', '--yt-on', '--yt-txon', '--yt-rgb'].forEach(k => R.style.removeProperty(k)); } return; }
+    ytCss(); R.dataset.yt = m;
+    const C = d.ytc && typeof d.ytc === 'object' ? d.ytc : {}, ok = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+    const ac = ok(C.ac) ? C.ac : '#E5432F', tx = ok(C.tx) ? C.tx : (m === 'k' ? '#F06A58' : '#C33928'), fill = ok(C.fill) ? C.fill : ac;
+    const on = ok(C.on) ? C.on : (lum(fill) > .4 ? '#0B0C0E' : '#FFFFFF'), txon = ok(C.txon) ? C.txon : (lum(tx) > .4 ? '#0B0C0E' : '#FFFFFF');
+    [['--yt-ac', ac], ['--yt-tx', tx], ['--yt-fill', fill], ['--yt-on', on], ['--yt-txon', txon], ['--yt-rgb', hexRgb(ac).join(',')]].forEach(([k, v]) => { if (R.style.getPropertyValue(k) !== v) R.style.setProperty(k, v); });
+    const bg = m === 'k' ? '#0B0C0E' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
+  }
+  /* <<< sa-v795 yt */
   const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const lum = h => { const [r, g, b] = hexRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const isDarkTheme = () => theme ? theme !== 'light' : matchMedia('(prefers-color-scheme: dark)').matches;
