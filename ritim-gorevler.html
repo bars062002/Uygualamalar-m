@@ -772,7 +772,7 @@ body.selmode .tabbar{transform:translateY(calc(100% + 64px)); transition:transfo
 .d-foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:14px 26px 22px}
 html.embed .d-foot{padding-bottom:calc(var(--sa-bottom, 0px) + 22px)!important}
 /* Site Asistan sa-v790: Alışveriş sekmesi Site Asistan içinde gösterilmez (kurumsal bağlam); bağımsız Ritim'de durur */
-html.embed [data-route="alisveris"]{display:none!important}
+/* sa-v818 · Alışveriş Site Asistan içinde de görünür */
 html.embed .drawer{padding-top:var(--sa-top, 0px)}
 .d-foot .btn{flex:1 1 auto; min-width:0; padding-left:12px; padding-right:12px; justify-content:center; white-space:nowrap}
 .d-foot .btn span{overflow:hidden; text-overflow:ellipsis}
@@ -3551,7 +3551,7 @@ html[data-ytpn] #ajPn[hidden],html:not([data-ytpn]) #ajPn{display:none!important
   const ROUTES = ['pano', 'gorevler', 'alisveris', 'notlar', 'takvim', 'odak'];
   function route() {
     const r0 = ROUTES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pano';
-    const r = EMBED && (r0 === 'pano' || r0 === 'alisveris') ? 'gorevler' : r0; /* sa-v474: Site Asistan içinde Pano yok (Bugün onun yerini tutar) · sa-v790: kurumsal bağlam dışı Alışveriş de yok (bağımsız Ritim'de kalır) */
+    const r = EMBED && r0 === 'pano' ? 'gorevler' : r0; /* sa-v818 · Barış: Alışveriş Site Asistan içinde de açık (sa-v790 kararı geri alındı) */ /* sa-v474: Site Asistan içinde Pano yok (Bugün onun yerini tutar) · sa-v790: kurumsal bağlam dışı Alışveriş de yok (bağımsız Ritim'de kalır) */
     if (IN_HOST) try { parent.postMessage({ type: 'rt-route', r }, hostOrigin); } catch (_) {} /* sa-v479: kabuğun ekle düğmesi bölüme uyar (Notlar'da + Not) */
     ROUTES.forEach(x => { $('#v-' + x).hidden = x !== r; });
     $$('[data-route]').forEach(a => a.classList.toggle('on', a.dataset.route === r));
