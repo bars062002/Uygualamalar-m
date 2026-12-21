@@ -3331,6 +3331,20 @@ html[data-ytpn] #ajPn[hidden],html:not([data-ytpn]) #ajPn{display:none!important
 @NP label.field,@NP .field.aj-srch{border-radius:999px;background:var(--yt-fld);box-shadow:var(--yt-fsh);border:0}
 @NP #groups>section{border-radius:32px;background:var(--yt-card);box-shadow:var(--yt-sh);border:0}
 @NP .flow-bar{border-radius:28px}
+/* Site Asistan sa-v824 · Dingin tema (kabuk ytv=g): sıcak nötr zemin, ince çizgi, en çok 2 px gölge, sabit mürekkep mavisi vurgu */
+@GA{--bg:#F5F5F3;--surface:#FBFBFA;--page:#F5F5F3;--hi:#FBFBFA;--lo:#E4E4E0;--track:#EDEDEA;--ink:#18181B;--ink-2:#3F3F46;--ink-3:#52525B;--bad:#B42318;--raise:0 0 0 1px rgba(24,24,27,.07),0 1px 2px rgba(24,24,27,.04);--raise-sm:0 0 0 1px rgba(24,24,27,.07),0 1px 2px rgba(24,24,27,.04);--inset:inset 0 0 0 1px rgba(24,24,27,.06);--inset-sm:inset 0 0 0 1px rgba(24,24,27,.06);--k-surf:#FBFBFA;--k-strip:#EEEEEB;--k-wbg:#FBFBFA;--k-tx:#18181B;--k-tx2:#52525B;--k-line:rgba(24,24,27,.09);--k-raise:0 0 0 1px rgba(24,24,27,.07),0 1px 2px rgba(24,24,27,.04);--k-in:inset 0 0 0 1px rgba(24,24,27,.06);--rt-field:#EFEFEC;--rt-bg:#F5F5F3;--yt-card:#FBFBFA;--yt-fld:#EFEFEC;--yt-line:rgba(24,24,27,.09);--yt-bd:transparent;--yt-sh:0 0 0 1px rgba(24,24,27,.07),0 1px 2px rgba(24,24,27,.04);--yt-sh-sm:0 0 0 1px rgba(24,24,27,.07),0 1px 2px rgba(24,24,27,.04);--yt-fsh:inset 0 0 0 1px rgba(24,24,27,.06);--yt-sel:#FBFBFA;--ym-trk:inset 0 0 0 1px rgba(24,24,27,.06);--ym-seg:0 0 0 1px rgba(24,24,27,.07),0 1px 2px rgba(24,24,27,.04);color-scheme:light;background:#F5F5F3;--scrim:rgba(24,24,27,.22)}
+@GK{--bg:#111113;--surface:#18181B;--page:#111113;--hi:transparent;--lo:transparent;--track:#1C1C1F;--ink:#F4F4F5;--ink-2:#D4D4D8;--ink-3:#A1A1AA;--bad:#FF6E61;--raise:0 0 0 1px rgba(255,255,255,.07);--raise-sm:0 0 0 1px rgba(255,255,255,.07);--inset:inset 0 0 0 1px rgba(255,255,255,.07);--inset-sm:inset 0 0 0 1px rgba(255,255,255,.07);--k-surf:#18181B;--k-strip:#232326;--k-wbg:#18181B;--k-tx:#F4F4F5;--k-tx2:#A1A1AA;--k-line:rgba(255,255,255,.08);--k-raise:0 0 0 1px rgba(255,255,255,.07);--k-in:inset 0 0 0 1px rgba(255,255,255,.07);--rt-field:#141416;--rt-bg:#111113;--yt-card:#18181B;--yt-fld:#141416;--yt-line:rgba(255,255,255,.08);--yt-bd:transparent;--yt-sh:0 0 0 1px rgba(255,255,255,.07);--yt-sh-sm:0 0 0 1px rgba(255,255,255,.07);--yt-fsh:inset 0 0 0 1px rgba(255,255,255,.07);--yt-sel:#232326;--ym-trk:inset 0 0 0 1px rgba(255,255,255,.07);--ym-seg:0 0 0 1px rgba(255,255,255,.07);color-scheme:dark;background:#111113;--scrim:rgba(0,0,0,.5)}
+@GP body{background:var(--bg);background-image:none}
+@GP .vhead .embed-nav{display:flex;gap:0;padding:4px;border-radius:999px;background:var(--track);box-shadow:none}
+@GP .vhead .embed-nav a{background:transparent;box-shadow:none;border:0;border-radius:999px;color:var(--ink-3);min-height:36px}
+@GP .vhead .embed-nav a.on{background:var(--yt-sel);box-shadow:var(--yt-sh-sm);color:var(--ink);font-weight:600}
+@GP .vhead .embed-nav a svg,@GP .vhead .embed-nav a.on svg{stroke:currentColor}
+@GP .seg,@GP #calMode{padding:4px;border-radius:999px;background:var(--track);box-shadow:none;border:0}
+@GP .seg button,@GP #calMode button{min-height:32px;border-radius:999px;background:transparent;box-shadow:none;color:var(--ink-3);font-size:13px;font-weight:500}
+@GP .seg button.on,@GP #calMode button.on{background:var(--yt-sel);box-shadow:var(--yt-sh-sm);color:var(--ink);font-weight:600}
+@GP label.field,@GP .field.aj-srch{border-radius:12px;background:var(--yt-fld);box-shadow:var(--yt-fsh);border:0}
+@GP #groups>section{border-radius:20px;background:var(--yt-card);box-shadow:var(--yt-sh);border:0}
+@GP .flow-bar{border-radius:20px}
 `;
   let ytDone = false;
   function ytCss() {
@@ -3338,19 +3352,20 @@ html[data-ytpn] #ajPn[hidden],html:not([data-ytpn]) #ajPn{display:none!important
     const N = n => Array.from({ length: n }, (_, i) => ':not(#ytq' + i + ')').join('');
     const P = 'html.embed[data-yt]' + N(200), A = 'html.embed[data-yt="a"]' + N(200), K = 'html.embed[data-yt="k"]' + N(200);
     const NP = 'html.embed[data-yt][data-ytv="n"]' + N(200), NA = 'html.embed[data-yt="a"][data-ytv="n"]' + N(200), NK = 'html.embed[data-yt="k"][data-ytv="n"]' + N(200);
-    const css = YT_CSS.replace(/@NP/g, NP).replace(/@NA/g, NA).replace(/@NK/g, NK).replace(/@P/g, P).replace(/@A/g, A).replace(/@K/g, K)
+    const GP = 'html.embed[data-yt][data-ytv="g"]' + N(200), GA = 'html.embed[data-yt="a"][data-ytv="g"]' + N(200), GK = 'html.embed[data-yt="k"][data-ytv="g"]' + N(200); /* sa-v824 · Dingin */
+    const css = YT_CSS.replace(/@GP/g, GP).replace(/@GA/g, GA).replace(/@GK/g, GK).replace(/@NP/g, NP).replace(/@NA/g, NA).replace(/@NK/g, NK).replace(/@P/g, P).replace(/@A/g, A).replace(/@K/g, K)
       .replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() && !/!important/.test(x) ? x + '!important' : x).join(';') + '}');
     const el = document.createElement('style'); el.id = 'rtYt'; el.textContent = css; document.head.appendChild(el);
   }
   function ytApply(d) {
     const R = document.documentElement, m = d.yt === 'a' || d.yt === 'k' ? d.yt : '';
     if (!m) { if (R.dataset.ytpn) delete R.dataset.ytpn; if (R.dataset.ytv) delete R.dataset.ytv; if (R.dataset.yt) { delete R.dataset.yt; ['--yt-ac', '--yt-tx', '--yt-fill', '--yt-on', '--yt-txon', '--yt-rgb'].forEach(k => R.style.removeProperty(k)); } return; }
-    ytCss(); R.dataset.yt = m; if (d.ytv === 'n') R.dataset.ytv = 'n'; else if (R.dataset.ytv) delete R.dataset.ytv; /* sa-v809 · Yumuşak */ { const pn = d.ytpn ? '1' : ''; if ((R.dataset.ytpn || '') !== pn) { if (pn) R.dataset.ytpn = pn; else delete R.dataset.ytpn; try { renderTasks(); } catch (_) {} } } /* sa-v817 · Pano dili */
-    const C = d.ytc && typeof d.ytc === 'object' ? d.ytc : {}, ok = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+    ytCss(); R.dataset.yt = m; if (d.ytv === 'n' || d.ytv === 'g') R.dataset.ytv = d.ytv; else if (R.dataset.ytv) delete R.dataset.ytv; /* sa-v809 · Yumuşak */ { const pn = d.ytpn ? '1' : ''; if ((R.dataset.ytpn || '') !== pn) { if (pn) R.dataset.ytpn = pn; else delete R.dataset.ytpn; try { renderTasks(); } catch (_) {} } } /* sa-v817 · Pano dili */
+    const C = d.ytv === 'g' ? (m === 'k' ? { ac: '#9DB4F0', tx: '#9DB4F0', fill: '#9DB4F0', on: '#111113', txon: '#111113' } : { ac: '#2F4FA8', tx: '#2F4FA8', fill: '#2F4FA8', on: '#FBFBFA', txon: '#FBFBFA' }) : d.ytc && typeof d.ytc === 'object' ? d.ytc : {}, ok = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
     const ac = ok(C.ac) ? C.ac : '#E5432F', tx = ok(C.tx) ? C.tx : (m === 'k' ? '#F06A58' : '#C33928'), fill = ok(C.fill) ? C.fill : ac;
     const on = ok(C.on) ? C.on : (lum(fill) > .4 ? '#0B0C0E' : '#FFFFFF'), txon = ok(C.txon) ? C.txon : (lum(tx) > .4 ? '#0B0C0E' : '#FFFFFF');
     [['--yt-ac', ac], ['--yt-tx', tx], ['--yt-fill', fill], ['--yt-on', on], ['--yt-txon', txon], ['--yt-rgb', hexRgb(ac).join(',')]].forEach(([k, v]) => { if (R.style.getPropertyValue(k) !== v) R.style.setProperty(k, v); });
-    const bg = d.ytv === 'n' ? (m === 'k' ? '#191A1C' : '#FFFFFF') : m === 'k' ? '#0B0C0E' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
+    const bg = d.ytv === 'g' ? (m === 'k' ? '#111113' : '#F5F5F3') : d.ytv === 'n' ? (m === 'k' ? '#191A1C' : '#FFFFFF') : m === 'k' ? '#0B0C0E' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
   }
   /* <<< sa-v795 yt */
   const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
