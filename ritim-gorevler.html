@@ -2312,14 +2312,14 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
           <h1 class="emboss" id="h-notlar">Notlar</h1>
         </div>
         <div class="vhead-actions">
-          <button class="btn" id="vaultBtn" aria-pressed="false" title="Yalnız senin görebildiğin dosyalar"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Dosyalarım</span></button>
+          <button class="btn" id="vaultBtn" aria-pressed="false" title="Yalnız sizin görebildiğiniz dosyalar"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Dosyalarım</span></button>
           <button class="btn primary" id="noteNew" aria-label="Yeni not"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Yeni not</span></button>
         </div>
       </header>
       <div class="vault card" id="vault" hidden>
         <div class="vt-head">
           <span class="vt-ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-          <div class="vt-ttl"><b>Dosyalarım</b><small>Yalnız sen görürsün. Bağlantıyla paylaşılamaz, açmak için oturumun gerekir.</small></div>
+          <div class="vt-ttl"><b>Dosyalarım</b><small>Yalnız siz görürsünüz. Bağlantıyla paylaşılamaz, açmak için oturumunuz gerekir.</small></div>
           <label class="btn primary sm" id="vaultAdd" for="vaultIn"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Dosya yükle</span></label>
           <input type="file" id="vaultIn" multiple hidden>
         </div>
@@ -2566,12 +2566,12 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     </div>
     <div class="qk-box bk-auto" id="bkAuto" hidden>
       <div class="bk-h"><span class="lbl">Otomatik yedekler</span><button type="button" class="btn sm" id="bkNow">Şimdi yedekle</button></div>
-      <p class="hint-txt" style="font-size:.8rem; margin:0">Her pazar 03:00'te görev ve notların otomatik yedeklenir; son 4 yedek saklanır. İndirdiğin dosyanın içeriğini yukarıdaki kutuya yapıştırıp içe aktarabilirsin.</p>
+      <p class="hint-txt" style="font-size:.8rem; margin:0">Her pazar 03:00'te görev ve notların otomatik yedeklenir; son 4 yedek saklanır. İndirdiğin dosyanın içeriğini yukarıdaki kutuya yapıştırıp içe aktarabilirsiniz.</p>
       <ul class="bk-list" id="bkList"></ul>
     </div>
     <div class="qk-box" id="qkBox" hidden>
       <span class="lbl">iPhone kestirmesi · Eylem Düğmesi</span>
-      <p class="hint-txt" style="font-size:.8rem; margin:0">Bu adres <b>sana özeldir</b>, kimseyle paylaşma. Kestirmede “URL içeriğini al” eylemi bu adrese <b>POST</b> ile <b>{"text": "…"}</b> gönderir. “not …” ile başlayan metin Notlar’a, diğerleri görev olarak eklenir; başta saha kodu, “yarın 14:30” gibi ifadeler anlaşılır.</p>
+      <p class="hint-txt" style="font-size:.8rem; margin:0">Bu adres <b>size özeldir</b>, kimseyle paylaşma. Kestirmede “URL içeriğini al” eylemi bu adrese <b>POST</b> ile <b>{"text": "…"}</b> gönderir. “not …” ile başlayan metin Notlar’a, diğerleri görev olarak eklenir; başta saha kodu, “yarın 14:30” gibi ifadeler anlaşılır.</p>
       <div style="display:flex; gap:10px; align-items:center"><label class="field" style="flex:1; height:44px"><input id="qkUrl" readonly></label><button type="button" class="btn sm" id="qkCopy">Kopyala</button></div>
     </div>
     <div class="modal-foot">
@@ -2585,14 +2585,14 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 <div class="modal solid" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="lgTitle">
   <form class="card modal-card login" id="loginForm" autocomplete="on">
     <h2 class="emboss" id="lgTitle">Ritim</h2>
-    <p class="sub" id="lgSub">Hesabına giriş yap</p>
+    <p class="sub" id="lgSub">Hesabınıza giriş yapın</p>
     <div class="seg lg-seg" id="lgSeg" role="tablist"><button type="button" data-m="login" class="on">Giriş yap</button><button type="button" data-m="register">Hesap oluştur</button></div>
-    <label class="field" for="lgName" id="lgNameF" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgName" autocomplete="name" placeholder="Adın soyadın" maxlength="60"></label>
+    <label class="field" for="lgName" id="lgNameF" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgName" autocomplete="name" placeholder="Adınız soyadınız" maxlength="60"></label>
     <label class="field" for="lgUser"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Kullanıcı adı" maxlength="32"></label>
     <label class="field" for="lgPw"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" id="lgPw" autocomplete="current-password" placeholder="Şifre"></label>
     <p class="err" id="lgErr" role="alert"></p>
     <button class="btn primary" type="submit" id="lgGo">Giriş yap</button>
-    <p class="sub" style="font-size:.76rem" id="lgHint">Her kişinin kendi hesabı vardır; görevlerini ve notlarını yalnızca sen görürsün. Bu cihaz oturumu hatırlar.</p>
+    <p class="sub" style="font-size:.76rem" id="lgHint">Her kişinin kendi hesabı vardır; görevlerinizi ve notlarınızı yalnızca siz görürsünüz. Bu cihaz oturumu hatırlar.</p>
   </form>
   <div class="card modal-card login" id="lgLegacy" hidden>
     <h2 class="emboss">Önceki veriler</h2>
@@ -2968,7 +2968,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     $$('#lgSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     $('#lgNameF').hidden = mode !== 'register';
     $('#lgGo').textContent = mode === 'register' ? 'Hesap oluştur' : 'Giriş yap';
-    $('#lgSub').textContent = mode === 'register' ? 'Kendi kullanıcı adını ve şifreni belirle' : 'Hesabına giriş yap';
+    $('#lgSub').textContent = mode === 'register' ? 'Kendi kullanıcı adını ve şifreni belirle' : 'Hesabınıza giriş yapın';
     $('#lgPw').setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
     $('#lgErr').textContent = '';
   }
@@ -3049,7 +3049,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       $('#loginForm').hidden = true; $('#lgLegacy').hidden = false;
       $('#lgLegacyYes').onclick = async () => {
         $('#lgLegacyYes').disabled = true;
-        try { const n = await uploadLegacy(legacy); toast(`${n} kayıt hesabına aktarıldı`); } catch (err) { toast('Aktarım tamamlanamadı; Yedekle ve taşı ile tekrar deneyebilirsin'); }
+        try { const n = await uploadLegacy(legacy); toast(`${n} kayıt hesabına aktarıldı`); } catch (err) { toast('Aktarım tamamlanamadı; Yedekle ve taşı ile tekrar deneyebilirsiniz'); }
         $('#lgLegacyYes').disabled = false; [KEY, KEY_REV].forEach(k => lsSet(k, null)); await finish();
       };
       $('#lgLegacyNo').onclick = async () => { [KEY, KEY_REV, KEY_PENDING].forEach(k => lsSet(k, null)); pending.clear(); S.tasks = []; S.notes = []; S.shop = []; await finish(); };
@@ -3350,6 +3350,10 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 @GP label.field,@GP .field.aj-srch{border-radius:12px;background:var(--yt-fld);box-shadow:var(--yt-fsh);border:0}
 @GP #groups>section{border-radius:20px;background:var(--yt-card);box-shadow:var(--yt-sh);border:0}
 @GP .flow-bar{border-radius:20px}
+/* Site Asistan sa-v836 · koyu modda Gecikmiş başlığı 2,2 ve saatler 2,7 kontrasttaydı; seçili Akış | Ay 4,2 */
+@K .fday.late > h3,@K .fday.late h3{color:#FF8A7D}
+@P .tl-row .ft,@P .tl-row .ft small{color:var(--ink-2,inherit)}@K .tl-row .ft,@K .tl-row .ft small{color:#B4B6BE}
+@P .cal-mode button.on{color:var(--ink)}@K .cal-mode button.on{color:#F2F2F3}
 `;
   let ytDone = false;
   function ytCss() {
@@ -4543,7 +4547,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       const f = () => { if (!STORE.ready) return setTimeout(f, 300); const t = byId(d.id); if (!t || t.done) { sumSent = ''; postSum(); return; }
         if (d.type === 'sa-done-task') toggleDone(d.id);
         else { const n = new Date(); n.setDate(n.getDate() + 1); const hasT = /^\d{2}:\d{2}$/.test(d.remind || ''); /* Site Asistan: özel tarih + hatırlatma saati (bugün ileri saat de olabilir) */
-          t.due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') && d.due >= today() ? d.due : ymd(n); /* sa-v620: Seni bekleyenler'den bugüne ertelenebilir (saatsiz de) */ if (typeof d.remind === 'string') t.remind = hasT ? d.remind : null; t.reminded = null; putTask(t); render(); }
+          t.due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') && d.due >= today() ? d.due : ymd(n); /* sa-v620: Sizi bekleyenler'den bugüne ertelenebilir (saatsiz de) */ if (typeof d.remind === 'string') t.remind = hasT ? d.remind : null; t.reminded = null; putTask(t); render(); }
         sumSent = ''; postSum(); };
       f(); return;
     }
@@ -4585,7 +4589,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       };
       run(); return;
     }
-    /* Saha 360 › Saha ziyareti: fotoğraflar Dosyalarım'a (saha kodlu, yalnız sen görürsün), ziyaret notu Notlar'a */
+    /* Saha 360 › Saha ziyareti: fotoğraflar Dosyalarım'a (saha kodlu, yalnız siz görürsünüz), ziyaret notu Notlar'a */
     /* Saha 360 › Not: sahaya bağlı kısa not (konum/fotoğraf yok) */
     if (d.type === 'sa-add-note' && d.rid && typeof d.text === 'string' && d.text.trim()) { if (typeof d.site !== 'string') d.site = '';
       const reply = (ok, extra) => { try { e.source.postMessage(Object.assign({ type: 'rt-note-added', rid: d.rid, ok }, extra || {}), e.origin); } catch (_) {} };
@@ -4600,7 +4604,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       const reply = (ok, extra) => { try { e.source.postMessage(Object.assign({ type: 'rt-visit', rid: d.rid, ok }, extra || {}), e.origin); } catch (_) {} };
       const run = async () => {
         if (!STORE.ready) return setTimeout(run, 300);
-        if (STORE.mode !== 'api') return reply(false, { error: 'Ritim hesabınla giriş yapmalısın.' });
+        if (STORE.mode !== 'api') return reply(false, { error: 'Ritim hesabınızla giriş yapmalısınız.' });
         const site = d.site.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20), at = new Date(), p2 = x => String(x).padStart(2, '0');
         const stamp = `${p2(at.getDate())}.${p2(at.getMonth() + 1)}.${at.getFullYear()} ${p2(at.getHours())}.${p2(at.getMinutes())}`;
         const files = (Array.isArray(d.photos) ? d.photos : []).filter(f => f instanceof Blob).slice(0, 6), saved = [];
@@ -4807,13 +4811,13 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     const ul = $('#bkList'); ul.innerHTML = '<li class="bk-none">Yükleniyor…</li>';
     try { const r = await api('backup'); const j = await r.json(); const L = j.list || [];
       ul.innerHTML = L.length ? L.map(b => `<li><span><b>${fmtBk.format(new Date(b.at))}</b><small>${b.n} kayıt · ${fmtSize(b.size)}</small></span><button type="button" class="btn sm" data-bkat="${b.at}">İndir</button></li>`).join('')
-        : '<li class="bk-none">Henüz otomatik yedek yok. İlki pazar gecesi alınır; “Şimdi yedekle” ile hemen alabilirsin.</li>';
-    } catch (e) { ul.innerHTML = '<li class="bk-none">Yedekler alınamadı — bağlantını kontrol et.</li>'; }
+        : '<li class="bk-none">Henüz otomatik yedek yok. İlki pazar gecesi alınır; “Şimdi yedekle” ile hemen alabilirsiniz.</li>';
+    } catch (e) { ul.innerHTML = '<li class="bk-none">Yedekler alınamadı — bağlantınızı kontrol edin.</li>'; }
   }
   $('#bkNow').addEventListener('click', async e => {
     const b = e.currentTarget; b.disabled = true; b.textContent = 'Yedekleniyor…';
     try { const r = await fetch('/api/backup', { method: 'POST', headers: { authorization: 'Bearer ' + (lsGet(KEY_PW) || '') } }); const j = await r.json().catch(() => ({}));
-      toast(r.ok ? `Yedek alındı · ${j.n} kayıt` : (j.error || 'Yedek alınamadı')); } catch (err) { toast('Yedek alınamadı — bağlantını kontrol et'); }
+      toast(r.ok ? `Yedek alındı · ${j.n} kayıt` : (j.error || 'Yedek alınamadı')); } catch (err) { toast('Yedek alınamadı — bağlantınızı kontrol edin'); }
     b.disabled = false; b.textContent = 'Şimdi yedekle'; loadBackups();
   });
   $('#bkList').addEventListener('click', async e => {
@@ -5122,7 +5126,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     const wk = Date.now() - 7 * 864e5, pin = list.filter(n => n.pinned), rec = list.filter(n => !n.pinned && new Date(n.updated).getTime() >= wk), old = list.filter(n => !n.pinned && new Date(n.updated).getTime() < wk);
     const sec = (t, a) => a.length ? `<div class="note-sec"><span>${t}</span><span class="num">${a.length}</span></div>` + a.map(card).join('') : '';
     $('#noteList').innerHTML = list.length ? sec('Sabitlenen', pin) + sec('Bu hafta', rec) + sec('Daha önce', old)
-      : `<p class="note-none">${!S.notes.length ? 'Henüz not yok. “Yeni not” ile başla.' : nui.q.trim() ? 'Aramaya uyan not yok.' : `“${esc(nui.cat)}” kategorisinde not yok.`}</p>`;
+      : `<p class="note-none">${!S.notes.length ? 'Henüz not yok. “Yeni not” ile başlayın.' : nui.q.trim() ? 'Aramaya uyan not yok.' : `“${esc(nui.cat)}” kategorisinde not yok.`}</p>`;
     paintNoteEditor();
   }
   function paintNoteEditor(force) {
@@ -5270,14 +5274,14 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     return out.map((f, i) => /^image\.(png|jpe?g|gif|webp)$/i.test(f.name || '') || !f.name ? new File([f], `Ekran görüntüsü ${stamp}${out.length > 1 ? ' (' + (i + 1) + ')' : ''}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`, { type: f.type }) : f);
   }
   async function sendFile(file, url) {
-    if (STORE.mode !== 'api') { toast('Dosya eklemek için hesabınla giriş yapmalısın'); return null; }
+    if (STORE.mode !== 'api') { toast('Dosya eklemek için hesabınızla giriş yapmalısınız'); return null; }
     if (file.size > 10 * 1024 * 1024) { toast(`${file.name}: 10 MB’tan büyük`); return null; }
     try {
       const r = await fetch(url, { method: 'POST', body: file, headers: { ...authH(), 'content-type': file.type || 'application/octet-stream', 'x-file-name': encodeURIComponent(file.name) } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { toast(j.error || 'Dosya yüklenemedi'); if (r.status === 401) askLogin(); return null; }
       return j;
-    } catch (err) { toast('Dosya yüklenemedi — bağlantını kontrol et'); return null; }
+    } catch (err) { toast('Dosya yüklenemedi — bağlantınızı kontrol edin'); return null; }
   }
   const fileLi = (f, extra, href) => `<li data-fid="${esc(f.id)}"><a ${href ? `href="${href}" target="_blank" rel="noopener"` : 'role="button" tabindex="0"'} data-fopen="${esc(f.id)}">
       <span class="fi">${f.thumb ? `<img src="${f.thumb}" alt="" loading="lazy">` : esc(fileTag(f))}</span>
@@ -5344,10 +5348,10 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       if (!r.ok) { if (r.status === 401 && j.auth) askLogin(); e.textContent = j.error || 'Açılamadı.'; e.hidden = false; $('#vaultPw').select(); return; }
       vui.key = j.v; vui.exp = j.exp; clearTimeout(vui.lt); vui.lt = setTimeout(() => { if (vui.open) vaultLock('15 dakika doldu, yeniden kilitlendi.'); else vaultLock(); }, Math.max(0, j.exp - Date.now()));
       $('#vaultPw').value = ''; $('#vault').classList.remove('locked'); $('#vaultLock').hidden = true; loadVault();
-    } catch (_) { e.textContent = 'Bağlantı yok, yeniden dene.'; e.hidden = false; } finally { b.disabled = false; }
+    } catch (_) { e.textContent = 'Bağlantı yok, yeniden deneyin.'; e.hidden = false; } finally { b.disabled = false; }
   });
   async function loadVault() {
-    if (STORE.mode !== 'api') { vui.files = []; renderVault('Dosyalarım için hesabınla giriş yapmalısın.'); return; }
+    if (STORE.mode !== 'api') { vui.files = []; renderVault('Dosyalarım için hesabınızla giriş yapmalısınız.'); return; }
     if (!vui.files) renderVault('Yükleniyor…');
     try {
       const r = await fetch('/api/vault', { headers: vh() });
@@ -5432,7 +5436,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     const old = f.site; f.site = site; renderVault();
     try { const r = await fetch('/api/vault?id=' + encodeURIComponent(id), { method: 'PUT', headers: { ...vh(), 'content-type': 'application/json' }, body: JSON.stringify({ site }) }); if (!r.ok) throw new Error('x');
       toast(site ? `${f.name} → ${site} sahasına bağlandı` : 'Saha bağı kaldırıldı'); }
-    catch (err) { f.site = old; renderVault(); toast('Kaydedilemedi — bağlantını kontrol et'); }
+    catch (err) { f.site = old; renderVault(); toast('Kaydedilemedi — bağlantınızı kontrol edin'); }
   }
   $('#vaultList').addEventListener('submit', e => { const fm = e.target.closest('[data-vsf]'); if (!fm) return; e.preventDefault(); setVaultSite(fm.dataset.vsf, fm.querySelector('input').value); });
   $('#vaultList').addEventListener('focusout', e => { const fm = e.target.closest('[data-vsf]'); if (fm && vui.siteEd) setTimeout(() => { if (vui.siteEd === fm.dataset.vsf) setVaultSite(fm.dataset.vsf, fm.querySelector('input').value); }, 120); });
@@ -5448,7 +5452,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       const r = await fetch('/api/vault?id=' + encodeURIComponent(f.id), { method: 'DELETE', headers: vh() });
       if (!r.ok) throw new Error('x');
       vui.files = vui.files.filter(x => x.id !== f.id); vui.used = Math.max(0, vui.used - (f.size || 0)); renderVault(); toast(`${f.name} silindi`);
-    } catch (err) { toast('Silinemedi — bağlantını kontrol et'); }
+    } catch (err) { toast('Silinemedi — bağlantınızı kontrol edin'); }
   });
   $('#vaultList').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-fopen]')) { e.preventDefault(); e.target.click(); } });
 
@@ -5831,7 +5835,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   // Sık işler için hazır adımlar; kendi şablonun bu cihazda saklanır. Kira Takip'ten açılan görevlere sunucu "Kira yenileme"yi ekler.
   const TEMPLATES = [
     { id: 'kira', name: 'Kira yenileme', subs: ['Lehtarı ara', 'Kira teklifini al', 'Onaya gönder', 'Sözleşmeyi imzalat', 'ERP girişini yap'] },
-    { id: 'tekrar', name: 'Tekrarlama', subs: ['Artış oranını hesapla', 'Lehtara bildir', 'ERP girişini yap', 'Ödeme talimatını kontrol et'] },
+    { id: 'tekrar', name: 'Tekrarlama', subs: ['Artış oranını hesapla', 'Lehtara bildir', 'ERP girişini yap', 'Ödeme talimatını kontrol edin'] },
     { id: 'ziyaret', name: 'Saha ziyareti', subs: ['Randevu al', 'Sahayı fotoğrafla', 'Lehtarla görüş', 'Ziyaret notunu yaz'] },
     { id: 'fesih', name: 'İptal / fesih', subs: ['Fesih yazısını hazırla', 'Lehtara tebliğ et', 'Söküm planla', 'Teminat iadesini başlat'] },
   ];
@@ -5989,7 +5993,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   const uploading = new Map();   // görev id → yüklenen dosya adları
   function renderFiles(t) {
     const api = STORE.mode === 'api';
-    $('#dFileAdd').hidden = !api; $('#dFileHint').textContent = api ? 'Fotoğraf, PDF, Excel… Dosya başına en fazla 10 MB.' : 'Dosya eklemek için hesabınla giriş yapmalısın.';
+    $('#dFileAdd').hidden = !api; $('#dFileHint').textContent = api ? 'Fotoğraf, PDF, Excel… Dosya başına en fazla 10 MB.' : 'Dosya eklemek için hesabınızla giriş yapmalısınız.';
     const up = uploading.get(t.id) || [];
     setH($('#dFiles'), (t.files || []).map(f => `<li data-fid="${esc(f.id)}"><a href="${fileUrl(f)}" target="_blank" rel="noopener">
         <span class="fi">${/^image\/(jpeg|png|gif|webp)$/.test(f.type) ? `<img src="${fileUrl(f)}" alt="" loading="lazy">` : esc(fileTag(f))}</span>
@@ -6047,7 +6051,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
         const j = await r.json().catch(() => ({}));
         if (!r.ok) { toast(j.error || 'Dosya yüklenemedi'); if (r.status === 401) askLogin(); }
         else { const t = byId(tid); if (t) { (t.files = t.files || []).push({ id: j.id, k: j.k, name: j.name, type: j.type, size: j.size }); putTask(t); render(); } }
-      } catch (err) { toast('Dosya yüklenemedi — bağlantını kontrol et'); }
+      } catch (err) { toast('Dosya yüklenemedi — bağlantınızı kontrol edin'); }
       const left = (uploading.get(tid) || []); left.splice(left.indexOf(file.name), 1); uploading.set(tid, left);
       syncDrawer();
     }
@@ -6359,7 +6363,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       setH(tr, '<b>Gizlenenler</b>' + (L.hide.length ? L.hide.map(function(k){ return '<button type="button" class="sl-chip" data-sls="' + k + '">' + PLUS + esc(cfg.blocks[k].name) + '</button>'; }).join('') : '<small>Gizlediğin kartlar burada durur; dokununca geri gelir.</small>'));
       if (tr.nextSibling !== btn) anc.insertBefore(tr, btn);
       var bar = doc.getElementById('slBar'); if (!bar) { bar = doc.createElement('div'); bar.id = 'slBar'; bar.className = 'sl-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Kart düzenleme');
-        bar.innerHTML = '<div><b>Kartları düzenliyorsun</b><small>Tutamaçtan sürükle · gözle gizle</small></div><button type="button" class="sl-btn" data-slr="1">Sıfırla</button><button type="button" class="sl-btn p" data-sld="1">Bitti</button>'; }
+        bar.innerHTML = '<div><b>Kartları düzenliyorsunuz</b><small>Tutamaçtan sürükle · gözle gizle</small></div><button type="button" class="sl-btn" data-slr="1">Sıfırla</button><button type="button" class="sl-btn p" data-sld="1">Bitti</button>'; }
       var top = cfg.top ? cfg.top() : anc; if (bar.parentNode !== top) top.insertBefore(bar, top.firstChild); }
     else { if (tr) tr.remove(); var b2 = doc.getElementById('slBar'); if (b2) b2.remove(); }
     if (cfg.extra) cfg.extra(on, anc, btn); }
@@ -6414,7 +6418,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     var L = lay();
     if (t.dataset.slr) { var prev = all()[cfg.mod]; flip(function(){ save(null, true); apply(); }); return snack('Varsayılan düzene döndü', function(){ save(prev || null, true); apply(); }); }
     if (t.dataset.slh) { var k = t.dataset.slh; if (L.order.filter(function(x){ return L.hide.indexOf(x) < 0; }).length <= 1) return snack('En az bir kart açık kalmalı');
-      L.hide.push(k); flip(function(){ save(L, true); apply(); }, k); buzz(6); return snack('Gizlendi · tepsiden geri getirebilirsin', function(){ var L2 = lay(); L2.hide = L2.hide.filter(function(x){ return x !== k; }); save(L2, true); apply(); }); }
+      L.hide.push(k); flip(function(){ save(L, true); apply(); }, k); buzz(6); return snack('Gizlendi · tepsiden geri getirebilirsiniz', function(){ var L2 = lay(); L2.hide = L2.hide.filter(function(x){ return x !== k; }); save(L2, true); apply(); }); }
     if (t.dataset.sls) { var k2 = t.dataset.sls; L.hide = L.hide.filter(function(x){ return x !== k2; }); flip(function(){ save(L, true); apply(); }); buzz(6); var e2 = els()[k2]; if (e2) e2.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); } }, true);
   addEventListener('storage', function(e){ if (cfg && e.key === (cfg.key || KEY) && !drag) apply(); });
   addEventListener('message', function(e){ if (e.origin !== location.origin || !e.data || e.data.sa !== 'lay-edit' || !cfg) return; on ? exit() : enter(); });
