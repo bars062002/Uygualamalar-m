@@ -2,10 +2,10 @@ import { json } from '../../lib/http.js';
 
 // Kişisel iş takibi (Site Asistan › Kira › İşlerim): yalnız yönetici hesabı; kayıtlar hesaba özel, başka kullanıcıya hiç dönmez.
 // udocs (owner, col 'isler', id 'liste') içinde tek belge: { v, at, file, rows: { <Kayıt No>: { t, k, ad, il, ic, b, d, ay, s, dt, m, kn, ie, ks, e, x } } }
-//   d: son tarih (YYYY-AA-GG ya da boş) · ay: YYYY-AA | 'gecmis' | 'yok' · s: b | d | t (Bekliyor, Devam Ediyor, Tamamlandı) · dt: detay
+//   d: son tarih (YYYY-AA-GG ya da boş) · ay: YYYY-AA | 'gecmis' | 'yok' · s: b | d | t | p (NOK, Devam, OK, İptal) · dt: detay
 //   e: uygulamada değiştirildiği an (0 = dosyadaki gibi) · x: Kira'dan bilerek ayrı tutulan durum
 // GET → { v, at, file, rows } · POST { op: 'set', i, s, dt, x } → tek kayıt · POST { op: 'put', v, file, rows } → yüklenen kayıtları ekler/günceller (hiçbirini silmez)
-const I_RE = /^[YT]-[A-Za-z0-9._-]{1,40}$/, D_RE = /^(20\d{2}-[01]\d-[0-3]\d)?$/, AY_RE = /^(20\d{2}-[01]\d|gecmis|yok)$/, S = new Set(['b', 'd', 't']);
+const I_RE = /^[YT]-[A-Za-z0-9._-]{1,40}$/, D_RE = /^(20\d{2}-[01]\d-[0-3]\d)?$/, AY_RE = /^(20\d{2}-[01]\d|gecmis|yok)$/, S = new Set(['b', 'd', 't', 'p']);
 const T = { k: 20, ad: 120, il: 40, ic: 60, b: 40, m: 60, kn: 40, ie: 40, ks: 80 };
 const MAX = 1500;
 const allowed = async (env, u) => (!!env.OWNER_USER && u === env.OWNER_USER) || !!(await env.DB.prepare("SELECT 1 FROM members WHERE username = ? AND rol = 'admin' AND active = 1").bind(u).first());
