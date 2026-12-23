@@ -4144,9 +4144,10 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   });
 
   // ---------- Actions ----------
-  let lastToast;
+  let lastToast, hostAda = 0, adaId = 0, adaUndo = null; /* r859 · Site Asistan içinde bildirim kabuktaki siyah adadan çıkar (sa-insets.ada) */
   function toast(msg, undo) {
     clearTimeout(lastToast);
+    if (hostAda) { adaId++; adaUndo = undo || null; try { parent.postMessage({ type: 'rt-toast', id: adaId, t: String(msg), undo: !!undo }, hostOrigin); return; } catch (_) {} }
     $('#toastMsg').textContent = msg;
     const b = $('#toastBtn'); b.hidden = !undo; b.onclick = () => { undo(); hideToast(); };
     $('#toast').classList.toggle('has-action', !!undo);
@@ -4154,6 +4155,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     lastToast = setTimeout(hideToast, undo ? 5000 : 2600);
   }
   const hideToast = () => $('#toast').classList.remove('show');
+  addEventListener('message', e => { const d = e.data; if (!IN_HOST || !d || e.origin !== hostOrigin || e.source !== parent) return;
+    if (d.type === 'sa-insets') hostAda = d.ada ? 1 : 0;
+    else if (d.type === 'sa-toast-undo' && d.id === adaId && adaUndo) { const f = adaUndo; adaUndo = null; f(); } });
 
   function nextDue(due, rep) {
     const step = d => {
