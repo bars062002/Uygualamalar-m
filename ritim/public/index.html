@@ -3361,6 +3361,14 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 @NP label.field,@NP .field.aj-srch{border-radius:999px;background:var(--yt-fld);box-shadow:var(--yt-fsh);border:0}
 @NP #groups>section{border-radius:32px;background:var(--yt-card);box-shadow:var(--yt-sh);border:0}
 @NP .flow-bar{border-radius:28px}
+/* Site Asistan sa-v851 · Cam teması (kabuk ytv=c; ytg a = gündüz, k = akşam gökyüzü): zemin gökyüzü gradyanı, yüzeyler koyu cam; taban koyu. Diğer temalara dokunmaz */
+@C{--cs0:#171D27;--cs1:#3A2F34;--cs2:#8A5636;--cm:rgba(22,26,33,.56);--cm-pop:#2E3036;--cm-e:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.1);--cm-sh:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.1),0 14px 32px -18px rgba(0,0,0,.6);--cm-in:inset 0 1px 3px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.07);--bg:transparent;--surface:var(--cm);--page:transparent;--hi:transparent;--lo:transparent;--track:rgba(255,255,255,.16);--ink:#F6F4F1;--ink-2:#E6E2DD;--ink-3:#DAD6D1;--bad:#FFB3A8;--raise:var(--cm-sh);--raise-sm:var(--cm-e);--inset:var(--cm-in);--inset-sm:var(--cm-in);--k-surf:var(--cm);--k-strip:rgba(255,255,255,.12);--k-wbg:var(--cm);--k-tx:#F6F4F1;--k-tx2:#DAD6D1;--k-line:rgba(255,255,255,.14);--k-raise:var(--cm-sh);--k-in:var(--cm-in);--yt-card:var(--cm);--yt-sh:var(--cm-sh);--yt-sh-sm:var(--cm-e);--yt-fld:rgba(0,0,0,.24);--yt-fsh:var(--cm-in);--yt-sel:rgba(255,255,255,.2);--yt-line:rgba(255,255,255,.14);background:var(--cs0);background-color:var(--cs0)}
+@CG{--cs0:#34495B;--cs1:#445E73;--cs2:#587386;--cm:rgba(20,30,40,.5);--cm-pop:#3A4D5E}
+@C::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--cs0),var(--cs1) 38%,var(--cs2) 72%,var(--cs0))}
+@C body{background:transparent;background-image:none}
+@C :is(.drawer,.modal,.selbar,.reminders,.mini-timer,.rt-ed,.sl-bar){background:var(--cm-pop);background-image:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.1),0 30px 60px -24px rgba(0,0,0,.7)}
+@C :is(.toast,.sl-snk){background:#0E1116;color:#fff}
+@C select option{background:#2E3036;color:#F6F4F1}
 /* Site Asistan sa-v836 · koyu modda Gecikmiş başlığı 2,2 ve saatler 2,7 kontrasttaydı; seçili Akış | Ay 4,2 */
 @K .fday.late > h3,@K .fday.late h3{color:#FF8A7D}
 @P .tl-row .ft,@P .tl-row .ft small{color:var(--ink-2,inherit)}@K .tl-row .ft,@K .tl-row .ft small{color:#B4B6BE}
@@ -3371,20 +3379,20 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     if (ytDone) return; ytDone = true;
     const N = n => Array.from({ length: n }, (_, i) => ':not(#ytq' + i + ')').join('');
     const P = 'html.embed[data-yt]' + N(200), A = 'html.embed[data-yt="a"]' + N(200), K = 'html.embed[data-yt="k"]' + N(200);
-    const NP = 'html.embed[data-yt][data-ytv="n"]' + N(200), NA = 'html.embed[data-yt="a"][data-ytv="n"]' + N(200), NK = 'html.embed[data-yt="k"][data-ytv="n"]' + N(200);
-    const css = YT_CSS.replace(/@NP/g, NP).replace(/@NA/g, NA).replace(/@NK/g, NK).replace(/@P/g, P).replace(/@A/g, A).replace(/@K/g, K)
+    const NP = 'html.embed[data-yt][data-ytv="n"]' + N(200), NA = 'html.embed[data-yt="a"][data-ytv="n"]' + N(200), NK = 'html.embed[data-yt="k"][data-ytv="n"]' + N(200), CC = 'html.embed[data-yt][data-ytv="c"]' + N(200), CG = 'html.embed[data-yt][data-ytv="c"][data-ytg="a"]' + N(200);
+    const css = YT_CSS.replace(/@CG/g, CG).replace(/@C(?![\w-])/g, CC).replace(/@NP/g, NP).replace(/@NA/g, NA).replace(/@NK/g, NK).replace(/@P/g, P).replace(/@A/g, A).replace(/@K/g, K)
       .replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() && !/!important/.test(x) ? x + '!important' : x).join(';') + '}');
     const el = document.createElement('style'); el.id = 'rtYt'; el.textContent = css; document.head.appendChild(el);
   }
   function ytApply(d) {
     const R = document.documentElement, m = d.yt === 'a' || d.yt === 'k' ? d.yt : '';
     if (!m) { if (R.dataset.ytpn) delete R.dataset.ytpn; if (R.dataset.ytv) delete R.dataset.ytv; if (R.dataset.yt) { delete R.dataset.yt; ['--yt-ac', '--yt-tx', '--yt-fill', '--yt-on', '--yt-txon', '--yt-rgb'].forEach(k => R.style.removeProperty(k)); } return; }
-    ytCss(); R.dataset.yt = m; if (d.ytv === 'n') R.dataset.ytv = d.ytv; else if (R.dataset.ytv) delete R.dataset.ytv; /* sa-v809 · Yumuşak */ { const pn = d.ytpn ? '1' : ''; if ((R.dataset.ytpn || '') !== pn) { if (pn) R.dataset.ytpn = pn; else delete R.dataset.ytpn; try { renderTasks(); } catch (_) {} } } /* sa-v817 · Pano dili */
+    ytCss(); R.dataset.yt = m; if (d.ytg === 'a' || d.ytg === 'k') R.dataset.ytg = d.ytg; else if (R.dataset.ytg) delete R.dataset.ytg; if (d.ytv === 'n' || d.ytv === 'c') R.dataset.ytv = d.ytv; else if (R.dataset.ytv) delete R.dataset.ytv; /* sa-v809 · Yumuşak */ { const pn = d.ytpn ? '1' : ''; if ((R.dataset.ytpn || '') !== pn) { if (pn) R.dataset.ytpn = pn; else delete R.dataset.ytpn; try { renderTasks(); } catch (_) {} } } /* sa-v817 · Pano dili */
     const C = d.ytc && typeof d.ytc === 'object' ? d.ytc : {}, ok = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
     const ac = ok(C.ac) ? C.ac : '#E5432F', tx = ok(C.tx) ? C.tx : (m === 'k' ? '#F06A58' : '#C33928'), fill = ok(C.fill) ? C.fill : ac;
     const on = ok(C.on) ? C.on : (lum(fill) > .4 ? '#0B0C0E' : '#FFFFFF'), txon = ok(C.txon) ? C.txon : (lum(tx) > .4 ? '#0B0C0E' : '#FFFFFF');
     [['--yt-ac', ac], ['--yt-tx', tx], ['--yt-fill', fill], ['--yt-on', on], ['--yt-txon', txon], ['--yt-rgb', hexRgb(ac).join(',')], ['--pn-ac', ok(C.pn) ? C.pn : '#CFB07E'], ['--pn-ac2', ok(C.pn2) ? C.pn2 : '#9A7643'], ['--pn-acr', /^\d+,\d+,\d+$/.test(String(C.pnr || '').replace(/\s/g, '')) ? String(C.pnr).replace(/\s/g, '') : '207,176,126']].forEach(([k, v]) => { if (R.style.getPropertyValue(k) !== v) R.style.setProperty(k, v); });
-    const bg = d.ytv === 'n' ? (m === 'k' ? '#191A1C' : '#FFFFFF') : m === 'k' ? '#0B0C0E' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
+    const bg = d.ytv === 'c' ? (d.ytg === 'k' ? '#171D27' : '#34495B') : d.ytv === 'n' ? (m === 'k' ? '#191A1C' : '#FFFFFF') : m === 'k' ? '#0B0C0E' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
   }
   /* <<< sa-v795 yt */
   const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
