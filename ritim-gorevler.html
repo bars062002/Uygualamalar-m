@@ -3978,9 +3978,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     ui.calSel = d0; ui.calMonth = new Date(dt.getFullYear(), dt.getMonth(), 1); ui.flowFrom = today(); go('takvim'); setTimeout(() => { const s = $(`#flowDays [data-fday="${d0}"]`); if (s && s.offsetParent) { s.style.scrollMarginTop = '16px'; s.scrollIntoView({ block: 'start' }); } }, 80); });
   function renderTasks() {
     try { ajPano(); } catch (_) {}
-    const q = ui.q.trim().toLocaleLowerCase('tr-TR');
+    const q = ui.q.trim().toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); /* r868 · arama ı/i ve Türkçe harf farkını yok sayar */
     let list = S.tasks.filter(t => !ui.cat || t.cat === ui.cat);
-    if (q) list = list.filter(t => (t.title + ' ' + (t.site || '') + ' ' + t.notes + ' ' + (t.person || '') + ' ' + (t.phone || '') + ' ' + (t.addr || '') + ' ' + t.subs.map(s => s.t).join(' ')).toLocaleLowerCase('tr-TR').includes(q));
+    if (q) list = list.filter(t => (t.title + ' ' + (t.site || '') + ' ' + t.notes + ' ' + (t.person || '') + ' ' + (t.phone || '') + ' ' + (t.addr || '') + ' ' + t.subs.map(s => s.t).join(' ')).toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q));
     if (ui.filter === 'today') list = list.filter(isToday);
     if (ui.filter === 'star') list = list.filter(t => t.star);
     if (ui.filter === 'done') list = list.filter(t => t.done);
@@ -4200,7 +4200,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 
   function addTask(title, cat, pri, due, site, remind) {
     remind = /^\d{2}:\d{2}$/.test(remind || '') ? remind : null; if (remind && !due) due = today();
-    const t = { id: uid(), title, site: (site || '').trim().toLocaleUpperCase('tr-TR'), cat, pri, due: due || null, notes: '', star: false, done: false, doneAt: null, repeat: null, remind, subs: [], pomo: 0, createdAt: Date.now() };
+    const t = { id: uid(), title, site: (site || '').trim().toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'), cat, pri, due: due || null, notes: '', star: false, done: false, doneAt: null, repeat: null, remind, subs: [], pomo: 0, createdAt: Date.now() };
     S.tasks.push(t); putTask(t); render();
     toast(remind ? `“${title}” eklendi · ${remind}’de hatırlatılacak` : `“${title}” eklendi`);
     return t;
@@ -4385,7 +4385,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   let voiceFb = false;
   function parseVoice(txt) {
     let t = ' ' + txt.trim() + ' ', due = null, rem = null, site = '';
-    const sm = t.match(/\b([A-Za-zÇĞİÖŞÜçğıöşü]{3,6}\s?\d{3,6})/); if (sm) { site = sm[1].replace(/\s/g, '').toLocaleUpperCase('tr-TR'); t = t.replace(sm[1], ' '); }
+    const sm = t.match(/\b([A-Za-zÇĞİÖŞÜçğıöşü]{3,6}\s?\d{3,6})/); if (sm) { site = sm[1].replace(/\s/g, '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); t = t.replace(sm[1], ' '); }
     const low = () => t.toLocaleLowerCase('tr-TR');
     for (const [k, n] of [['yarından sonra', 2], ['öbür gün', 2], ['bugün', 0], ['yarın', 1]]) { const i = low().indexOf(k); if (i >= 0) { due = addDays(today(), n); t = t.slice(0, i) + ' ' + t.slice(i + k.length).replace(/^\S*/, ''); break; } }
     const tm = t.match(/(?:saat\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*'?(?:da|de|ta|te)(?=\s)/i);
@@ -4518,7 +4518,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     SF.addEventListener('input', () => { auto = false; });
     T.addEventListener('input', () => { const m = T.value.match(/^\s*([A-Za-zÇĞİÖŞÜçğıöşü]{3,6}\d{0,6})(\s*[·:\-]|\s|$)/), raw = m && m[1];
       const ok = !!raw && (/^[A-ZÇĞİÖŞÜ]{3,6}\d{2,6}$/.test(raw) || (/^[A-ZÇĞİÖŞÜ]{5}$/.test(raw) && (!siteSet().size || siteKnown(raw))) || (/[·:\-]/.test(m[2] || '') && raw.length >= 5)); /* sa-v551: liste varsa yalnız bilinen kod */
-      if (ok && (!SF.value.trim() || auto)) { SF.value = raw.toLocaleUpperCase('tr-TR'); auto = true; } else if (!ok && auto) { SF.value = ''; auto = false; } }); }
+      if (ok && (!SF.value.trim() || auto)) { SF.value = raw.toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); auto = true; } else if (!ok && auto) { SF.value = ''; auto = false; } }); }
   $('#addDue').value = today();
   $('#addForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -4537,9 +4537,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   let saQ = null;
   function applySaSearch(q) {
     if (!STORE.ready) { saQ = q; return; }
-    const lq = lowerTr(q);
-    const tHit = S.tasks.filter(t => lowerTr([t.title, t.site, t.notes, t.person, t.phone, t.addr, ...(t.subs || []).map(x => x.t)].filter(Boolean).join(' ')).includes(lq));
-    const nHit = S.notes.filter(n => lowerTr(n.title + ' ' + (n.site || '') + ' ' + n.body).includes(lq));
+    const lq = fz(q);
+    const tHit = S.tasks.filter(t => fz([t.title, t.site, t.notes, t.person, t.phone, t.addr, ...(t.subs || []).map(x => x.t)].filter(Boolean).join(' ')).includes(lq));
+    const nHit = S.notes.filter(n => fz(n.title + ' ' + (n.site || '') + ' ' + n.body).includes(lq));
     ui.q = q; $('#search').value = q; ui.filter = 'all'; ui.cat = null;
     nui.q = q; $('#noteQ').value = q;
     if (tHit.length || !nHit.length) go('gorevler'); else if (nHit.length === 1) openNote(nHit[0].id); else go('notlar');
@@ -4571,8 +4571,8 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     if (d.type === 'sa-site' && typeof d.code === 'string') {
       const reply = () => {
         if (!STORE.ready) return setTimeout(reply, 300);
-        const c = d.code.toLocaleUpperCase('tr-TR').replace(/\s+/g, ''), no = String(d.no || '');
-        const hit = x => { const v = String(x || '').toLocaleUpperCase('tr-TR').replace(/\s+/g, ''); return !!v && (v === c || (c.length >= 4 && v.startsWith(c)) || (no && v === no)); };
+        const c = d.code.toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/\s+/g, ''), no = String(d.no || '');
+        const hit = x => { const v = String(x || '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/\s+/g, ''); return !!v && (v === c || (c.length >= 4 && v.startsWith(c)) || (no && v === no)); };
         const tasks = S.tasks.filter(t => !t.sample && hit(t.site)).sort((a, b) => (a.done - b.done) || String(a.due || '9').localeCompare(String(b.due || '9'))).slice(0, 12)
           .map(t => ({ id: t.id, t: t.title || 'Görev', done: !!t.done, late: isLate(t), w: t.done ? 'Tamamlandı' : t.due ? dueLabel(t.due) : 'Tarihsiz', d: t.due || '', da: t.doneAt || '', ca: t.createdAt || 0 }));
         const notes = S.notes.filter(n => hit(n.site)).sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 8)
@@ -4592,7 +4592,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
         if (STORE.mode !== 'api') return reply({ err: 'login' });
         if (!vaultUnlocked()) return reply({ locked: true });
         if (!vui.files) await loadVaultQuiet();
-        const c = d.code.toLocaleUpperCase('tr-TR').replace(/\s+/g, ''), hit = x => { const v = String(x || '').toLocaleUpperCase('tr-TR').replace(/\s+/g, ''); return !!v && (v === c || (c.length >= 4 && v.startsWith(c))); };
+        const c = d.code.toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/\s+/g, ''), hit = x => { const v = String(x || '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/\s+/g, ''); return !!v && (v === c || (c.length >= 4 && v.startsWith(c))); };
         const img = f => /^image\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic)$/i.test(f.name || '');
         const L = (vui.files || []).filter(f => hit(f.site) && img(f)).sort((a, b) => String(b.created).localeCompare(String(a.created))).slice(0, 12), out = [];
         for (const f of L) { try { out.push({ id: f.id, n: f.name, at: f.created, blob: await vaultBlob(f) }); } catch (_) {} }
@@ -4638,13 +4638,13 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     if (d.type === 'sa-find' && typeof d.q === 'string' && d.rid) {
       const reply = () => {
         if (!STORE.ready) return setTimeout(reply, 300);
-        const q = lowerTr(d.q.trim()).slice(0, 60); if (!q) return;
-        const tasks = S.tasks.filter(t => !t.sample && lowerTr([t.title, t.site, t.notes, t.person, (t.subs || []).map(x => x.t).join(' ')].join(' ')).includes(q))
+        const q = fz(d.q.trim()).slice(0, 60); if (!q) return;
+        const tasks = S.tasks.filter(t => !t.sample && fz([t.title, t.site, t.notes, t.person, (t.subs || []).map(x => x.t).join(' ')].join(' ')).includes(q))
           .sort((a, b) => (a.done - b.done) || String(a.due || '9').localeCompare(String(b.due || '9'))).slice(0, 6)
           .map(t => ({ id: t.id, t: t.title || 'Görev', site: t.site || '', w: t.done ? 'Tamamlandı' : t.due ? dueLabel(t.due) : 'Tarihsiz' }));
-        const notes = S.notes.filter(n => lowerTr(n.title + ' ' + n.site + ' ' + n.body).includes(q)).slice(0, 4)
+        const notes = S.notes.filter(n => fz(n.title + ' ' + n.site + ' ' + n.body).includes(q)).slice(0, 4)
           .map(n => ({ id: n.id, t: noteTitle(n), site: n.site || '', at: String(n.updated).slice(0, 10) }));
-        const send = () => { const files = (vui.files || []).filter(f => lowerTr(f.name + ' ' + (f.site || '')).includes(q)).slice(0, 4).map(f => ({ id: f.id, n: f.name, site: f.site || '' }));
+        const send = () => { const files = (vui.files || []).filter(f => fz(f.name + ' ' + (f.site || '')).includes(q)).slice(0, 4).map(f => ({ id: f.id, n: f.name, site: f.site || '' }));
           try { e.source.postMessage({ type: 'rt-find', rid: d.rid, tasks, notes, files }, e.origin); } catch (_) {} };
         if (!vui.files && STORE.mode === 'api') loadVaultQuiet().then(send); else send();
       };
@@ -4679,7 +4679,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       const f = () => { if (!STORE.ready) return setTimeout(f, 300);
         const due = /^\d{4}-\d{2}-\d{2}$/.test(d.due || '') ? d.due : '', rem = /^\d{2}:\d{2}$/.test(d.remind || '') ? d.remind : '';
         /* sa-v640: saha alanı boş gelse de başlık bilinen saha koduyla başlıyorsa (ör. "ZAFKA sahası için…") görev o sahaya yazılır; liste yoksa büyük harfli 5 karakter */
-        let site0 = String(d.site || '').trim().slice(0, 24); if (!site0) { const w0 = (d.title.trim().match(/^([A-Za-z0-9ÇĞİÖŞÜçğıöşü]{5})(?=[\s·,:;.\-]|$)/) || [])[1]; if (w0) { const K0 = w0.toLocaleUpperCase('tr-TR'); if (siteKnown(K0) || (!siteSet().size && /^[A-ZÇĞİÖŞÜ0-9]{5}$/.test(w0) && /[A-ZÇĞİÖŞÜ]{3}/.test(w0))) site0 = K0; } }
+        let site0 = String(d.site || '').trim().slice(0, 24); if (!site0) { const w0 = (d.title.trim().match(/^([A-Za-z0-9ÇĞİÖŞÜçğıöşü]{5})(?=[\s·,:;.\-]|$)/) || [])[1]; if (w0) { const K0 = w0.toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); if (siteKnown(K0) || (!siteSet().size && /^[A-ZÇĞİÖŞÜ0-9]{5}$/.test(w0) && /[A-ZÇĞİÖŞÜ]{3}/.test(w0))) site0 = K0; } }
         const t = addTask(d.title.trim().slice(0, 140), ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, 'med', due, site0, rem);
         /* Site Asistan hızlı giriş: cümleden ayrılan not (ör. “yer sahibiyle görüşüldü”) görevin notuna yazılır, Saha 360 geçmişinde görünür */
         if (typeof d.note === 'string' && d.note.trim()) { t.notes = d.note.trim().slice(0, 2000); putTask(t); }
@@ -4705,7 +4705,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   }, true);
   /* Yeni görev taslağı: ayrıntı panelinde açılır; ad yazılmadan kapatılırsa iz bırakmadan silinir */
   function newTaskDrawer(site, due, title) {
-    const t = normTask({ id: uid(), title: typeof title === 'string' ? title.slice(0, 140) : '', site: (site || '').toLocaleUpperCase('tr-TR'), cat: ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, pri: 'med', due: due === undefined ? today() : due, remind: null, repeat: null, subs: [], createdAt: Date.now(), draft: true });
+    const t = normTask({ id: uid(), title: typeof title === 'string' ? title.slice(0, 140) : '', site: (site || '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'), cat: ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, pri: 'med', due: due === undefined ? today() : due, remind: null, repeat: null, subs: [], createdAt: Date.now(), draft: true });
     S.tasks.push(t); render(); openDrawer(t.id);
   }
   function openAdd() { const f = $('#addForm'); f.classList.add('open'); try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {} }
@@ -4965,7 +4965,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   // Markdown defter: başlık, gövde, sabitleme. Site Asistan'daki eski Görevler notları ilk açılışta buraya taşınır.
   function normNote(n) {
     const now = new Date().toISOString();
-    return { id: String(n.id), title: String(n.title || '').slice(0, 120), body: String(n.body || ''), site: String(n.site || '').toLocaleUpperCase('tr-TR'), pinned: !!n.pinned,
+    return { id: String(n.id), title: String(n.title || '').slice(0, 120), body: String(n.body || ''), site: String(n.site || '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'), pinned: !!n.pinned,
       created: n.created || now, updated: n.updated || n.created || now, src: n.src || '', files: Array.isArray(n.files) ? n.files.filter(f => f && f.id) : [], cat: String(n.cat || '').slice(0, 24) };
   }
   const putNote = n => write('notes', n.id, n);
@@ -5027,7 +5027,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
      'sa-sites' iletisiyle gelir ve bu cihazda saklanır (ritim.siteCodes); liste yoksa metinden saha önerilmez (saha alanı yine elle girilir). */
   let SITE_SET = null;
   const siteSet = () => { if (SITE_SET) return SITE_SET; try { const a = JSON.parse(lsGet('ritim.siteCodes') || '[]'); SITE_SET = new Set(Array.isArray(a) ? a : []); } catch (e) { SITE_SET = new Set(); } return SITE_SET; };
-  const siteKnown = w => siteSet().has(String(w || '').toLocaleUpperCase('tr-TR'));
+  const siteKnown = w => siteSet().has(String(w || '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'));
   if (IN_HOST) addEventListener('message', e => { const d = e.data; if (!d || d.type !== 'sa-sites' || !Array.isArray(d.codes) || !HOST_OK(e.origin)) return;
     const a = [...new Set(d.codes.filter(c => typeof c === 'string' && /^[A-Z0-9ÇĞİÖŞÜ]{5}$/.test(c)))].slice(0, 20000); if (!a.length) return;
     SITE_SET = new Set(a); lsSet('ritim.siteCodes', JSON.stringify(a), true); try { if (ui.route === 'notlar') { const n = noteOf(nui.sel); if (n) paintNoteCat(n); renderNoteCats(); } } catch (_) {} });
@@ -5054,9 +5054,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   }
   const noteCat = n => n.cat === '-' ? '' : (n.cat || ncInfer(n));
   function sortedNotes(noCat) {
-    const q = lowerTr(nui.q.trim());
+    const q = fz(nui.q.trim());
     return S.notes
-      .filter(n => !q || lowerTr(n.title + ' ' + (n.site || '') + ' ' + n.body + ' ' + noteCat(n)).includes(q))
+      .filter(n => !q || fz(n.title + ' ' + (n.site || '') + ' ' + n.body + ' ' + noteCat(n)).includes(q))
       .filter(n => noCat || !nui.cat || noteCat(n) === nui.cat)
       .sort((a, b) => (b.pinned - a.pinned) || String(b.updated).localeCompare(String(a.updated)));
   }
@@ -5220,7 +5220,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   });
   $('#neSugC').addEventListener('click', e => { const b = e.target.closest('[data-nesug]'), n = noteOf(nui.sel); if (b && n) setNoteCat(n, b.dataset.nesug, b.dataset.site); });
   $('#neBack').addEventListener('click', () => { nui.mobileOpen = false; if (matchMedia('(min-width: 901px)').matches) nui.sel = null; renderNotes(); });
-  $('#neSite').addEventListener('input', e => { const n = noteOf(nui.sel); if (!n) return; n.site = e.target.value.trim().toLocaleUpperCase('tr-TR'); touchNote(n); });
+  $('#neSite').addEventListener('input', e => { const n = noteOf(nui.sel); if (!n) return; n.site = e.target.value.trim().toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); touchNote(n); });
   $('#neTitle').addEventListener('input', e => { const n = noteOf(nui.sel); if (!n) return; n.title = e.target.value; touchNote(n); });
   $('#neBody').addEventListener('input', e => { const n = noteOf(nui.sel); if (!n) return; n.body = e.target.value; touchNote(n); $('#neMeta').textContent = `${n.body.length.toLocaleString('tr-TR')} karakter · şimdi`; });
   $('#neMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; nui.mode = b.dataset.m; paintNoteEditor(); });
@@ -5237,7 +5237,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     if (!rest) return;
     let site = '', due = null, remind = null;
     const sm = rest.match(/^\[?([A-Za-zÇĞİÖŞÜçğıöşü]{2,}-?\d{2,})\]?[\s:,-]+(.+)$/s);
-    if (sm) { site = sm[1].toLocaleUpperCase('tr-TR'); rest = sm[2]; }
+    if (sm) { site = sm[1].toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); rest = sm[2]; }
     else if (n.site) site = n.site;
     const dm = rest.match(/(^|\s)(bugün|yarın)(?=\s|$)/i);
     if (dm) { const d = new Date(); if (/yarın/i.test(dm[2])) d.setDate(d.getDate() + 1); due = ymd(d); rest = rest.replace(dm[0], ' '); }
@@ -5386,8 +5386,8 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     });
   }
   function renderVault(msg) {
-    const all = vui.files || [], q = lowerTr(vui.q.trim());
-    const list = all.filter(f => !q || lowerTr(f.name + ' ' + (f.site || '')).includes(q));
+    const all = vui.files || [], q = fz(vui.q.trim());
+    const list = all.filter(f => !q || fz(f.name + ' ' + (f.site || '')).includes(q));
     $('#vaultList').innerHTML = list.map(f => fileLi({ ...f, thumb: vui.thumbs.get(f.id) || '' }, fmtNote.format(new Date(f.created)))
       .replace('<button class="btn icon sm" data-fdel', vui.siteEd === f.id
         ? `<form class="vt-sf" data-vsf="${esc(f.id)}"><input value="${esc(f.site || '')}" placeholder="Saha kodu" maxlength="20" autocapitalize="characters" spellcheck="false" aria-label="Saha kodu"></form><button class="btn icon sm" data-fdel`
@@ -5524,7 +5524,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   const SA_PRI = { 'Acil': 'high', 'Yüksek': 'high', 'Normal': 'med', 'Düşük': 'low' };
   const SA_REP = { daily: 'daily', weekly: 'weekly', monthly: 'monthly', weekdays: 'weekdays' };
   const isoDay = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : null;
-  const siteCode = v => { const c = String(v || '').trim().toLocaleUpperCase('tr-TR'); return c === 'GENEL' ? '' : c.slice(0, 20); };
+  const siteCode = v => { const c = String(v || '').trim().toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); return c === 'GENEL' ? '' : c.slice(0, 20); };
   function importSaTasks(items) {
     if (!STORE.ready || (STORE.mode === 'api' && !lsGet(KEY_USER))) { taskImportQ = items; return; }
     let done = []; try { done = JSON.parse(lsGet(KEY_TIMP) || '[]'); } catch (e) {}
@@ -5663,6 +5663,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   }
   const aisleOf = id => AISLES.find(a => a.id === id) || AISLES[AISLES.length - 1];
   const lowerTr = x => String(x).toLocaleLowerCase('tr-TR').trim();
+  const fz = x => lowerTr(x).replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); /* r868 · aramalar: ı/i ve Türkçe harf farkı yok */
   // Document ids must be plain ASCII, so fold Turkish letters (Çay → cay).
   const histKey = name => lowerTr(name).replace(/[çğıöşüâîû]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' }[c]))
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || 'urun';
@@ -6147,9 +6148,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     edit(x => { x.files = x.files.filter(y => y.id !== f.id); });
     try { await fetch('/api/file?id=' + encodeURIComponent(f.id), { method: 'DELETE', headers: { authorization: 'Bearer ' + (lsGet(KEY_PW) || '') } }); } catch (err) {}
   });
-  $('#dSite').addEventListener('input', e => { edit(t => { t.site = e.target.value.trim().toLocaleUpperCase('tr-TR'); }); const b = $('#dS360'); if (b) b.hidden = !(window.parent !== window && e.target.value.trim()); });
+  $('#dSite').addEventListener('input', e => { edit(t => { t.site = e.target.value.trim().toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); }); const b = $('#dS360'); if (b) b.hidden = !(window.parent !== window && e.target.value.trim()); });
   /* Site Asistan içinde: saha kodunun bütün verisi (Saha 360) */
-  $('#dS360').addEventListener('click', e => { e.preventDefault(); const c = $('#dSite').value.trim().toLocaleUpperCase('tr-TR'); if (c) try { parent.postMessage({ type: 'rt-s360', code: c }, '*'); } catch (_) {} });
+  $('#dS360').addEventListener('click', e => { e.preventDefault(); const c = $('#dSite').value.trim().toLocaleUpperCase('tr-TR').replace(/İ/g, 'I'); if (c) try { parent.postMessage({ type: 'rt-s360', code: c }, '*'); } catch (_) {} });
   $('#dCat').addEventListener('change', e => edit(t => { t.cat = e.target.value; }));
   $('#dPri').addEventListener('change', e => edit(t => { t.pri = e.target.value; }));
   $('#dDue').addEventListener('change', e => edit(t => { t.due = e.target.value || null; t.reminded = null; delete t.order; }));
