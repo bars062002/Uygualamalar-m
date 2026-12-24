@@ -3989,7 +3989,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     } } catch (_) {}
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ajev]'); if (!b) return; const h = b.closest('#ajPn'); if (!h) return; h.querySelectorAll('[data-ajev].on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const s = h.querySelector('.pn-tlx'); if (s) s.textContent = b.dataset.ajev; });
-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pnday]'); if (!b) return; ui.calSel = b.dataset.pnday; const dt = parse(b.dataset.pnday); ui.calMonth = new Date(dt.getFullYear(), dt.getMonth(), 1); go('takvim'); });
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pnday]'); if (!b) return; const d0 = b.dataset.pnday, dt = parse(d0); /* r865 · seçilen gün ekrana gelir (hangi güne basılırsa basılsın takvim en baştan açılıyordu); boş günde takvime gidilmez */
+    if (!S.tasks.some(x => x.due === d0 && !x.done)) { toast('Bu günde görev yok'); return; }
+    ui.calSel = d0; ui.calMonth = new Date(dt.getFullYear(), dt.getMonth(), 1); ui.flowFrom = today(); go('takvim'); setTimeout(() => { const s = $(`#flowDays [data-fday="${d0}"]`); if (s && s.offsetParent) { s.style.scrollMarginTop = '16px'; s.scrollIntoView({ block: 'start' }); } }, 80); });
   function renderTasks() {
     try { ajPano(); } catch (_) {}
     const q = ui.q.trim().toLocaleLowerCase('tr-TR');
