@@ -4582,9 +4582,9 @@ html.embed[data-ytpn] .task .kick b[data-ajs3]{position:relative;cursor:pointer}
         const notes = S.notes.filter(n => hit(n.site)).sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 8)
           .map(n => ({ id: n.id, t: n.title || (n.body.split('\n')[0] || 'Not').slice(0, 80), s: n.body.replace(/\s+/g, ' ').slice(0, 120), at: String(n.updated).slice(0, 10) }));
         const send = () => { const files = (vui.files || []).filter(f => hit(f.site)).slice(0, 12).map(f => ({ id: f.id, n: f.name, at: f.created, sz: f.size }));
-          try { e.source.postMessage({ type: 'rt-site', rid: d.rid, tasks, notes, files }, e.origin); } catch (_) {} };
+          try { e.source.postMessage({ type: 'rt-site', rid: d.rid, tasks, notes, files, locked: STORE.mode === 'api' && !vaultUnlocked() }, e.origin); } catch (_) {} };
         send();
-        if (!vui.files && STORE.mode === 'api') loadVaultQuiet().then(send);
+        if (STORE.mode === 'api' && vaultUnlocked()) loadVaultQuiet().then(send); /* r873 · liste her açılışta tazelenir: Kira'dan yüklenen dosya görünmüyordu */
       };
       reply(); return;
     }
@@ -4655,6 +4655,17 @@ html.embed[data-ytpn] .task .kick b[data-ajs3]{position:relative;cursor:pointer}
       reply(); return;
     }
     /* Saha 360 › Dosyalar: Notlar › Dosyalarım bu sahaya süzülmüş açılır */
+    /* r873 · Kira › Dosya penceresi: liste, aç, sil. Kilit anahtarı yalnız burada durur; kilitliyse locked döner */
+    if (d.type === 'sa-vault' && d.rid) {
+      const reply = x => { try { e.source.postMessage(Object.assign({ type: 'rt-vault', rid: d.rid }, x), e.origin); } catch (_) {} };
+      const run = async () => { if (!STORE.ready) return setTimeout(run, 300); if (STORE.mode !== 'api') return reply({ login: true }); if (!vaultUnlocked()) return reply({ locked: true });
+        try { await loadVaultQuiet(); const f = (vui.files || []).find(x => x.id === d.id);
+          if (d.op === 'blob') return reply(f ? { ok: true, blob: await vaultBlob(f) } : { err: 'Dosya bulunamadı.' });
+          if (d.op === 'del') { const r = await fetch('/api/vault?id=' + encodeURIComponent(String(d.id || '')), { method: 'DELETE', headers: vh() }); if (r.ok) vui.files = (vui.files || []).filter(x => x.id !== d.id); return reply(r.ok ? { ok: true } : { err: 'Silinemedi.' }); }
+          reply({ ok: true, files: (vui.files || []).map(x => ({ id: x.id, name: x.name, type: x.type, size: x.size, created: x.created, site: x.site || '' })) });
+        } catch (_) { reply({ err: 'Dosyalar alınamadı.' }); } };
+      run(); return;
+    }
     if (d.type === 'sa-open-vault') {
       const f = () => { if (!STORE.ready) return setTimeout(f, 300); vui.q = String(d.q || '').slice(0, 30); $('#vaultQ').value = vui.q; location.hash = '#notlar'; setTimeout(() => setVault(true), 60); };
       f(); return;
@@ -5362,7 +5373,7 @@ html.embed[data-ytpn] .task .kick b[data-ajs3]{position:relative;cursor:pointer}
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { if (r.status === 401 && j.auth) askLogin(); e.textContent = j.error || 'Açılamadı.'; e.hidden = false; $('#vaultPw').select(); return; }
       vui.key = j.v; vui.exp = j.exp; clearTimeout(vui.lt); vui.lt = setTimeout(() => { if (vui.open) vaultLock('15 dakika doldu, yeniden kilitlendi.'); else vaultLock(); }, Math.max(0, j.exp - Date.now()));
-      $('#vaultPw').value = ''; $('#vault').classList.remove('locked'); $('#vaultLock').hidden = true; loadVault();
+      $('#vaultPw').value = ''; $('#vault').classList.remove('locked'); $('#vaultLock').hidden = true; loadVault(); if (window.parent !== window) try { parent.postMessage({ type: 'rt-vault-open' }, hostOrigin); } catch (_) {}
     } catch (_) { e.textContent = 'Bağlantı yok, yeniden deneyin.'; e.hidden = false; } finally { b.disabled = false; }
   });
   async function loadVault() {
