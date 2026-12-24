@@ -2501,61 +2501,57 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Görev ayrıntıları" aria-hidden="true">
+  <!-- r863 · kısa ayrıntı (Barış: "aşağı doğru çok kaydırıyorum"; önizleme 2 · Dolu olanlar): üstte tarih ve hatırlatma, not, kişi ve telefon; boş alanlar altta + düğmesi. Alan kimlikleri aynı, kayıt kodu değişmedi. -->
   <div class="d-head">
-    <span class="eyebrow" id="dEyebrow">Görev</span>
-    <button class="btn icon sm" id="dClose" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="eyebrow" id="dEyebrow">Görev</span><span class="d-saved" id="dSaved" role="status"><span id="dSavedT"></span></span>
+    <button type="button" class="dk-ib" id="dStar" role="switch" aria-checked="false" aria-label="Önemli"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.800l-5.300 2.800 1-5.800L3.500 9.700l5.900-.9z"/></svg></button>
+    <button type="button" class="dk-ib" id="dClose" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="d-body">
     <textarea class="d-title" id="dTitle" aria-label="Görev başlığı" maxlength="140" rows="1" enterkeyhint="done"></textarea>
-    <div class="d-age" id="dAge"></div>
-    <div><span class="lbl">Saha kodu</span><label class="field" for="dSite"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="dSite" placeholder="Örn. KSEMR32087" maxlength="20" autocapitalize="characters" spellcheck="false"><button type="button" class="d-s360" id="dS360" hidden aria-label="Saha 360: sahanın bütün verisi"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Saha 360</span></button></label></div>
-    <div class="ct" id="dCt">
-      <div><span class="lbl">Ad soyad</span><label class="field" for="dPerson"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="dPerson" autocomplete="off" placeholder="Görüşülecek kişi" maxlength="80"></label></div>
-      <div><span class="lbl">Telefon</span><div class="ct-row"><label class="field" for="dPhone"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><input id="dPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx" maxlength="24"></label>
-        <a class="btn icon sm ct-go" id="dCall" aria-label="Ara" title="Ara" hidden><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="btn icon sm ct-go wa" id="dWa" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp ile yaz" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3 2.4 5.9 5.6 6.4.6.1 1.4-.3 1.6-.9l.2-.7-2-1-.8.8c-1.2-.5-2.1-1.4-2.6-2.6l.8-.8-1-2h-.7c-.6.1-1.1.6-1.1 1.2z"/></svg></a><a class="btn icon sm ct-go bip" id="dBip" aria-label="BiP" title="BiP ile yaz" hidden><b>BiP</b></a></div></div>
-      <div><span class="lbl">E-posta</span><div class="ct-row"><label class="field" for="dMail"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><input id="dMail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ornek@firma.com" maxlength="120"></label>
-        <a class="btn icon sm ct-go" id="dMailGo" aria-label="Mail at" title="Mail at" hidden><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a></div></div>
-      <div><span class="lbl">Adres</span><div class="ct-row"><label class="field" for="dAddr"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="dAddr" autocomplete="off" placeholder="Mahalle, cadde, no, ilçe/il" maxlength="240"></label>
-        <a class="btn icon sm ct-go" id="dNav" target="_blank" rel="noopener" aria-label="Yol tarifi" title="Yol tarifi" hidden><svg class="i" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8z"/></svg></a></div>
-        <a class="addr-link" id="dAddrLink" target="_blank" rel="noopener" hidden><svg class="i" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8z"/></svg><span></span></a></div>
-      <div><span class="lbl">Dosyalar</span><ul class="files" id="dFiles"></ul>
-        <label class="btn sm file-add" id="dFileAdd" for="dFileIn"><svg class="i" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><span>Dosya ekle</span></label><input type="file" id="dFileIn" multiple hidden>
-        <button type="button" class="btn sm file-add" id="dFilePaste" title="Panodaki görseli ya da dosyayı ekle (Ctrl+V / ⌘V)"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><span>Yapıştır</span></button>
-        <div class="paste-zone" id="dPasteZone" contenteditable="true" role="textbox" aria-label="Fotoğrafı buraya yapıştırın" hidden></div>
-        <p class="hint-txt" id="dFileHint">Fotoğraf, PDF, Excel… Kopyaladığınız fotoğrafı Yapıştır ile (bilgisayarda Ctrl+V / ⌘V) ekleyebilirsiniz; büyük fotoğraflar otomatik küçültülür.</p></div>
-    </div>
-    <label class="toggle-row" for="dDone"><button class="switch" id="dDone" role="switch" aria-checked="false"></button>Tamamlandı</label>
-    <div class="two">
-      <div><span class="lbl">Liste</span><label class="field" for="dCat"><select id="dCat"></select></label></div>
-      <div><span class="lbl">Öncelik</span><label class="field" for="dPri"><select id="dPri"><option value="high">Yüksek</option><option value="med">Orta</option><option value="low">Düşük</option></select></label></div>
-    </div>
-    <div class="two">
-      <div><span class="lbl">Son tarih</span><label class="field" for="dDue"><input type="date" id="dDue"></label></div>
-      <div><span class="lbl">Hatırlatıcı</span><label class="field" for="dRemind"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><input type="time" id="dRemind"></label></div>
-    </div>
-    <div class="two">
-      <div><span class="lbl">Tekrar</span><label class="field" for="dRepeat"><svg class="i" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><select id="dRepeat"><option value="">Tekrar yok</option><option value="daily">Her gün</option><option value="weekdays">Hafta içi her gün</option><option value="weekly">Her hafta</option><option value="monthly">Her ay</option></select></label></div>
-      <div><span class="lbl">Önemli</span><label class="toggle-row" for="dStar" style="height:52px"><button class="switch" id="dStar" role="switch" aria-checked="false"></button>Yıldızlı</label></div>
+    <div class="dk-q" role="group" aria-label="Zaman ve liste">
+      <label class="dk-c" id="dkDue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b></b><input type="date" id="dDue" aria-label="Son tarih"></label>
+      <span class="dk-c" id="dkRem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b></b><input type="time" id="dRemind" aria-label="Hatırlatıcı"><button type="button" id="dkRemX" aria-label="Hatırlatıcıyı kaldır" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+      <label class="dk-c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2.5h6a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><b></b><select id="dCat" aria-label="Liste"></select></label>
+      <label class="dk-c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.5 4L17 12H6"/></svg><b></b><select id="dPri" aria-label="Öncelik"><option value="high">Yüksek</option><option value="med">Orta</option><option value="low">Düşük</option></select></label>
+      <label class="dk-c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><b></b><select id="dRepeat" aria-label="Tekrar"><option value="">Tekrar yok</option><option value="daily">Her gün</option><option value="weekdays">Hafta içi her gün</option><option value="weekly">Her hafta</option><option value="monthly">Her ay</option></select></label>
     </div>
     <p class="hint-txt" id="dHint"></p>
-    <div>
-      <span class="lbl" id="dSubsLbl">Alt görevler</span>
+    <textarea class="dk-n" id="dNotes" rows="2" aria-label="Not" placeholder="Not yazın…"></textarea>
+    <div class="dk-k" id="dCt">
+      <div class="dk-r" data-r="person"><label class="dk-l"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Kişi</span><input id="dPerson" autocomplete="off" placeholder="Görüşülecek kişi" maxlength="80"></label></div>
+      <div class="dk-r" data-r="phone"><label class="dk-l"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Telefon</span><input id="dPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="05xx xxx xx xx" maxlength="24"></label><a class="ct-go dk-go" id="dCall" aria-label="Ara" title="Ara" hidden><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="ct-go dk-go wa" id="dWa" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp ile yaz" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3 2.4 5.9 5.6 6.4.6.1 1.4-.3 1.6-.9l.2-.7-2-1-.8.8c-1.2-.5-2.1-1.4-2.6-2.6l.8-.8-1-2h-.7c-.6.1-1.1.6-1.1 1.2z"/></svg></a><a class="ct-go dk-go bip" id="dBip" aria-label="BiP" title="BiP ile yaz" hidden><b>BiP</b></a></div>
+      <div class="dk-r" data-r="site"><label class="dk-l"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Saha</span><input id="dSite" placeholder="Saha kodu" maxlength="20" autocapitalize="characters" spellcheck="false"></label><button type="button" class="dk-go t" id="dS360" hidden aria-label="Site 360: sahanın bütün verisi">Site 360</button></div>
+      <div class="dk-r" data-r="addr"><label class="dk-l"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8z"/></svg><span>Adres</span><input id="dAddr" autocomplete="off" placeholder="Mahalle, cadde, no, ilçe" maxlength="240"></label><a class="ct-go dk-go" id="dNav" target="_blank" rel="noopener" aria-label="Yol tarifi" title="Yol tarifi" hidden><svg class="i" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8z"/></svg></a></div>
+      <div class="dk-r" data-r="mail"><label class="dk-l"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>E-posta</span><input id="dMail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ornek@firma.com" maxlength="120"></label><a class="ct-go dk-go" id="dMailGo" aria-label="Mail at" title="Mail at" hidden><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a></div>
+      <a id="dAddrLink" hidden><span></span></a>
+    </div>
+    <div class="dk-k" id="dkFile">
+      <ul class="files" id="dFiles"></ul>
+      <div class="dk-f"><label class="dk-t" id="dFileAdd" for="dFileIn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><span>Dosya ekle</span></label><input type="file" id="dFileIn" multiple hidden><button type="button" class="dk-t" id="dFilePaste" title="Panodaki görseli ya da dosyayı ekle (Ctrl+V / ⌘V)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><span>Yapıştır</span></button></div>
+      <div class="paste-zone" id="dPasteZone" contenteditable="true" role="textbox" aria-label="Fotoğrafı buraya yapıştırın" hidden></div>
+      <p class="hint-txt" id="dFileHint"></p>
+    </div>
+    <div class="dk-k" id="dkSub">
+      <span class="dk-s" id="dSubsLbl">Alt görevler</span>
       <ul class="subs" id="dSubs"></ul>
-      <form id="dSubForm" autocomplete="off"><label class="field" for="dSubIn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input id="dSubIn" placeholder="Alt görev ekle ve Enter'a basın" maxlength="120"></label></form>
+      <form id="dSubForm" autocomplete="off"><label class="dk-l"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input id="dSubIn" placeholder="Alt görev ekle" maxlength="120" enterkeyhint="done"></label></form>
       <div class="tpl" id="dTpl" role="group" aria-label="Alt görev şablonları"></div>
     </div>
-    <div>
-      <span class="lbl">Notlar</span>
-      <textarea class="area" id="dNotes" placeholder="Bağlantı, ayrıntı ya da hatırlatma yazın…"></textarea>
-    </div>
+    <div class="dk-a" id="dkAdd" role="group" aria-label="Bilgi ekle"></div>
+    <p class="dk-m"><span id="dAge"></span><span id="dMeta"></span></p>
   </div>
   <div class="d-foot">
-    <div class="d-meta"><span class="num" id="dMeta"></span><span class="d-saved" id="dSaved" title="Değişiklikler yazdıkça kaydedilir"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="dSavedT">Otomatik kaydedilir</span></span></div>
-    <button class="btn sm" id="dToNote" title="Görevi nota aktar"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Nota aktar</span></button>
-    <button class="btn sm" id="dFocus"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Odaklan</span></button>
-    <button class="btn sm primary" id="dSaveNew" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Görevi kaydet</span></button>
-    <button class="btn sm" id="dCancelNew" hidden><span>Vazgeç</span></button>
-    <button class="btn sm danger" id="dDelete"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg><span>Sil</span></button>
+    <button type="button" class="dk-done" id="dDone" role="switch" aria-checked="false">Tamamla</button>
+    <button type="button" class="dk-done" id="dSaveNew" hidden><span>Görevi kaydet</span></button>
+    <button type="button" class="dk-t" id="dCancelNew" hidden><span>Vazgeç</span></button>
+    <button type="button" class="dk-ib dk-more" id="dkMore" aria-label="Diğer işlemler" aria-haspopup="menu" aria-expanded="false" aria-controls="dkMenu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+    <div class="dk-menu" id="dkMenu" role="menu" hidden>
+      <button type="button" role="menuitem" id="dkNoDue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Tarihi kaldır</span></button>
+      <button type="button" role="menuitem" id="dToNote"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Nota aktar</span></button>
+      <button type="button" role="menuitem" id="dFocus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Odaklan</span></button>
+      <button type="button" role="menuitem" id="dDelete" class="danger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg><span>Sil</span></button>
+    </div>
   </div>
 </aside>
 
@@ -4006,7 +4002,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 
     $('#taskEyebrow').textContent = ui.cat ? 'Liste' : 'Tüm listeler';
     if (EMBED) ajMark();
-    $('#h-gorevler').textContent = ui.cat ? catName(ui.cat) : 'Görevler';
+    $('#h-gorevler').textContent = ui.cat ? catName(ui.cat) : EMBED ? 'Ajandam' : 'Görevler'; /* r863 · Barış: altta Ajandam, üstte Görevler yazıyordu; bölüm adı seçili sekmede */
     $$('#segFilter button').forEach(b => b.classList.toggle('on', b.dataset.f === ui.filter));
     $('#catFilter').innerHTML = ui.cat ? `<span class="active-filter">${catDot(ui.cat)}${esc(catName(ui.cat))}<button data-clear-cat aria-label="Liste filtresini kaldır">${ico('x')}</button></span>` : '';
 
@@ -4691,7 +4687,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       api('kira', opts).then(r => (isJson(r) ? r.json() : Promise.resolve({ error: 'Sunucu yanıt vermedi.' })).then(j => reply(r.ok, j))).catch(err => reply(false, { error: String(err && err.message || err) }));
       return;
     }
-    if (d.type === 'sa-new-task' && typeof d.site === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); go('gorevler'); openAdd(); setTimeout(() => { $('#addSite').value = d.site.slice(0, 24); if (typeof d.title === 'string' && d.title) $('#addTitle').value = d.title.slice(0, 140); if (typeof d.due === 'string') $('#addDue').value = d.due; $('#addTitle').focus(); }, 120); }; f(); return; }
+    if (d.type === 'sa-new-task' && typeof d.site === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); go('gorevler'); if (matchMedia('(max-width: 860px)').matches) return newTaskDrawer(d.site.slice(0, 24), typeof d.due === 'string' && d.due ? d.due : undefined, d.title); /* r863 · telefonda + eski altı kutulu form yerine kısa ayrıntı paneli */ openAdd(); setTimeout(() => { $('#addSite').value = d.site.slice(0, 24); if (typeof d.title === 'string' && d.title) $('#addTitle').value = d.title.slice(0, 140); if (typeof d.due === 'string') $('#addDue').value = d.due; $('#addTitle').focus(); }, 120); }; f(); return; }
     /* Site Asistan › hızlı görev: Ritim'e geçmeden doğrudan ekle (saat verilirse hatırlatma) */
     if (d.type === 'sa-add-task' && typeof d.title === 'string' && d.title.trim()) {
       const f = () => { if (!STORE.ready) return setTimeout(f, 300);
@@ -4722,8 +4718,8 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     try { parent.postMessage({ type: 'rt-site-open', code }, hostOrigin); } catch (_) {}
   }, true);
   /* Yeni görev taslağı: ayrıntı panelinde açılır; ad yazılmadan kapatılırsa iz bırakmadan silinir */
-  function newTaskDrawer(site, due) {
-    const t = normTask({ id: uid(), title: '', site: (site || '').toLocaleUpperCase('tr-TR'), cat: ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, pri: 'med', due: due === undefined ? today() : due, remind: null, repeat: null, subs: [], createdAt: Date.now(), draft: true });
+  function newTaskDrawer(site, due, title) {
+    const t = normTask({ id: uid(), title: typeof title === 'string' ? title.slice(0, 140) : '', site: (site || '').toLocaleUpperCase('tr-TR'), cat: ui.cat && lists().some(l => l.id === ui.cat) ? ui.cat : lists()[0].id, pri: 'med', due: due === undefined ? today() : due, remind: null, repeat: null, subs: [], createdAt: Date.now(), draft: true });
     S.tasks.push(t); render(); openDrawer(t.id);
   }
   function openAdd() { const f = $('#addForm'); f.classList.add('open'); try { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {} }
@@ -5892,7 +5888,55 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   });
 
   // ---------- Drawer ----------
-  const drawer = $('#drawer');
+  /* r863 · kısa ayrıntı stilleri: eski tema kuralları (yüksek öncelikli .field / .btn) bu parçalara dokunmasın diye tek yerde üretilir */
+  function dkCss() { if ($('#dkCss')) return; const H = 'html:not(' + '#dk'.repeat(250) + ')', el = document.createElement('style'); el.id = 'dkCss';
+    el.textContent = String.raw`@#drawer{--dkf:color-mix(in srgb,var(--ink) 7%,var(--surface));--dkl:color-mix(in srgb,var(--ink) 12%,transparent);--dka:var(--yt-tx,var(--accent))}
+@#drawer .d-head{padding:10px 8px 2px 20px;gap:2px;align-items:center}
+@#drawer #dEyebrow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+@#drawer .d-saved{font-size:14px;color:var(--ink-3);opacity:0;transition:opacity .2s;margin-right:6px}@#drawer .d-saved.on{opacity:1}
+@#drawer .dk-ib{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--ink-3)}
+@#drawer .dk-ib svg.i{width:22px;height:22px}@#drawer #dStar[aria-checked="true"]{color:var(--dka)}@#drawer #dStar[aria-checked="true"] svg{fill:currentColor}
+@#drawer .d-body{padding:0 16px 14px;gap:12px}
+@#drawer .d-title{outline:0;margin:0;width:100%;min-height:0;padding:3px 6px 1px;font-size:22px;line-height:1.24;font-weight:700;letter-spacing:-.01em}
+@#drawer .dk-q{display:flex;flex-wrap:wrap;gap:7px;flex:none}
+@#drawer .dk-c{position:relative;min-width:44px;justify-content:center;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border:0;border-radius:999px;background:var(--dkf);box-shadow:none;color:var(--ink-3);cursor:pointer}
+@#drawer .dk-c b{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:600;color:var(--ink-3)}@#drawer .dk-c b[hidden]{display:none}@#drawer .dk-c.set b{color:var(--ink)}@#drawer .dk-c.late,@#drawer .dk-c.late b{color:var(--bad)}
+@#drawer .dk-c svg.i{width:18px;height:18px;flex:none}
+@#drawer .dk-c :is(input,select){position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;padding:0;opacity:0;font-size:16px;cursor:pointer;appearance:none;-webkit-appearance:none}
+@#drawer .dk-c:focus-within{outline:2px solid var(--dka);outline-offset:1px}
+@#drawer #dkRemX{position:relative;z-index:1;width:36px;height:44px;margin:0 -10px 0 -6px;display:grid;place-items:center;padding:0;border:0;background:transparent;box-shadow:none;color:var(--ink-3)}@#drawer #dkRemX[hidden]{display:none}@#drawer #dkRemX svg{width:15px;height:15px}
+@#drawer .hint-txt{margin:0;padding:0 6px;font-size:13px;line-height:1.4}@#drawer .hint-txt:empty{display:none}
+@#drawer .dk-n{flex:none;display:block;width:100%;min-height:70px;height:70px;margin:0;padding:12px 15px;border:0;border-radius:20px;background:var(--dkf);box-shadow:none;resize:none;outline:0;overflow-y:auto;color:var(--ink);font-size:16px;font-weight:500;line-height:1.45;font-family:inherit}@#drawer .dk-n::placeholder,@#drawer .dk-l input::placeholder{color:var(--ink-3);opacity:1;font-weight:500}
+@#drawer .dk-n:focus{box-shadow:inset 0 0 0 1.5px var(--dka)}
+@#drawer .dk-k{flex:none;display:block;overflow:hidden;border:0;border-radius:20px;background:var(--dkf);box-shadow:none}@#drawer .dk-k[hidden],@#drawer .dk-r[hidden],@#drawer .dk-a[hidden],@#drawer .d-foot [hidden]{display:none}
+@#drawer .dk-r{display:flex;align-items:center;gap:6px;min-height:50px;padding-right:7px;border-top:1px solid var(--dkl)}@#drawer .dk-r[hidden] + .dk-r.f,@#drawer .dk-r.f{border-top:0}
+@#drawer .dk-l{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:50px;margin:0;padding:0 6px 0 14px;border:0;background:transparent;box-shadow:none;cursor:text}
+@#drawer .dk-l svg.i{flex:none;width:20px;height:20px;color:var(--ink-3)}@#drawer .dk-l span{flex:none;width:62px;font-size:15px;font-weight:500;color:var(--ink-3)}
+@#drawer .dk-l input{flex:1;min-width:0;width:100%;height:48px;margin:0;padding:0;border:0;outline:0;background:transparent;box-shadow:none;color:var(--ink);font-size:16px;font-weight:600;text-overflow:ellipsis}
+@#drawer .dk-r:focus-within{box-shadow:inset 0 0 0 1.5px var(--dka);border-radius:20px}
+@#drawer .dk-r[data-r="phone"]:has(.ct-go:not([hidden])) .dk-l span{display:none}
+@#drawer .dk-go{flex:none;width:44px;min-width:44px;height:44px;display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--dka);text-decoration:none;font-size:15px;font-weight:600;line-height:1;font-family:inherit}@#drawer .dk-go[hidden]{display:none}@#drawer .dk-go svg.i{width:21px;height:21px}
+@#drawer .dk-go.t{width:auto;padding:0 13px;height:36px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,var(--surface));white-space:nowrap;position:relative}@#drawer .dk-go.t::after{content:"";position:absolute;inset:-6px 0}
+@#drawer #dAddrLink{display:none}
+@#drawer .files{margin:0;gap:0}@#drawer .files li{padding:8px 8px 8px 12px;border:0;border-bottom:1px solid var(--dkl);border-radius:0;background:transparent;box-shadow:none}@#drawer .files li .btn{background:transparent;box-shadow:none}
+@#drawer .dk-f{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}@#drawer .dk-t{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;margin:0;padding:0 10px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--dka);font-size:15px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer}@#drawer .dk-t[hidden]{display:none}@#drawer .dk-t svg.i{width:19px;height:19px}@#drawer .dk-t + input + .dk-t{border-left:1px solid var(--dkl)}
+@#drawer #dFileHint{display:none}@#drawer #dFileAdd[hidden] ~ #dFilePaste{display:none}@#drawer #dkFile:has(#dFileAdd[hidden]) #dFileHint{display:block;padding:12px 14px}@#drawer .paste-zone:not([hidden]){margin:0 12px 12px}
+@#drawer .dk-s{display:block;padding:11px 14px 2px;font-size:14px;font-weight:500;color:var(--ink-3)}@#drawer .dk-s[hidden]{display:none}
+@#drawer .subs{margin:0;gap:0}@#drawer .subs li{gap:10px;min-height:48px;padding:3px 4px 3px 12px;font-size:16px;border-bottom:1px solid var(--dkl)}@#drawer .subs .check{position:relative}@#drawer .subs .check::after{content:"";position:absolute;inset:-10px}@#drawer .subs .rm{width:44px;height:44px}@#drawer .subs .sub-at{display:none}
+@#drawer #dSubForm{margin:0}@#drawer .tpl{margin:0;padding:0 12px 12px}@#drawer .tpl[hidden]{display:none}@#drawer .tpl button{border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,var(--surface));box-shadow:none;font-size:14px}@#drawer .tpl > small{font-size:14px;font-weight:500}
+@#drawer .dk-a{display:flex;flex-wrap:wrap;gap:8px;flex:none}@#drawer .dk-a button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 11px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 20%,transparent);color:var(--ink-2);font-size:15px;font-weight:600;line-height:1;font-family:inherit}@#drawer .dk-a svg.i{width:17px;height:17px;color:var(--dka)}
+@#drawer .dk-m{display:flex;flex-wrap:wrap;gap:2px 12px;margin:0;padding:0 6px;font-size:13px;color:var(--ink-3)}@#drawer .dk-m > *{display:inline;font-size:13px}
+@#drawer .d-foot{position:relative;flex-wrap:nowrap;gap:10px;padding:10px 16px 16px}
+@#drawer .dk-done{flex:1 1 auto;min-width:0;min-height:50px;margin:0;padding:0 16px;border:0;border-radius:999px;background:var(--ink);box-shadow:none;color:var(--surface);-webkit-text-fill-color:currentColor;font-size:16px;font-weight:700;line-height:1;font-family:inherit;transition:transform .2s cubic-bezier(.22,1,.36,1)}@#drawer .dk-done:active{transform:scale(.98)}
+@@[data-ytv="r"] #drawer .dk-done{background:var(--yt-fill);color:var(--yt-on)}@#drawer #dDone[aria-checked="true"]{background:#1F7A3A;color:#fff}
+@#drawer .dk-done::after,@#drawer .dk-done::before,@#drawer #dStar::after,@#drawer #dStar::before{content:none}
+@#drawer .dk-more{width:50px;height:50px;background:var(--dkf);color:var(--ink)}@#drawer .dk-more svg.i{stroke-width:3.4}
+@#drawer #dCancelNew{flex:0 0 auto;padding:0 16px;color:var(--ink-2)}
+@#drawer .dk-menu{position:absolute;right:16px;bottom:calc(100% + 2px);z-index:3;display:grid;width:230px;padding:6px;border-radius:20px;background:color-mix(in srgb,var(--ink) 13%,var(--surface));box-shadow:0 0 0 1px var(--dkl),0 18px 44px -8px rgba(0,0,0,.5);transform-origin:92% 100%;animation:dkIn .18s cubic-bezier(.22,1,.36,1)}@#drawer .dk-menu[hidden]{display:none}
+@#drawer .dk-menu button{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;padding:0 12px;border:0;border-radius:14px;background:transparent;box-shadow:none;color:var(--ink);font-size:16px;font-weight:600;line-height:1.2;font-family:inherit;text-align:left}@#drawer .dk-menu svg.i{width:20px;height:20px;flex:none}@#drawer .dk-menu .danger{color:var(--bad)}@#drawer .dk-menu .armed{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+@#drawer :is(button,a):focus-visible{outline:2px solid var(--dka);outline-offset:2px}`.replace(/@@\[/g, H + '[').replace(/@#drawer/g, H + ' #drawer').replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() ? x + '!important' : x).join(';') + '}')
+      + '\n@keyframes dkIn{from{transform:scale(.92);opacity:0}}\nhtml.embed:not(' + '#dk'.repeat(251) + ') #drawer .d-foot{padding-bottom:calc(var(--sa-bottom,0px) + 14px)!important}\n@media (prefers-reduced-motion:reduce){' + H + ' #drawer .dk-menu{animation:none!important}' + H + ' #drawer .dk-done{transition:none!important}}'; document.head.appendChild(el); }
+  const drawer = $('#drawer'), DK = { op: new Set() }; dkCss();
   if (window.parent !== window) { let sOn = null; addEventListener('scroll', () => { const on = scrollY > 2; if (on !== sOn) { sOn = on; try { parent.postMessage({ type: 'rt-scr', on }, '*'); } catch (_) {} } }, { passive: true }); }
   if (window.parent !== window) { let dOpen = null; new MutationObserver(() => { const o = drawer.classList.contains('open'); if (o === dOpen) return; dOpen = o; if (!o) { const z = $('#dPasteZone'); if (z) z.hidden = true; } try { parent.postMessage({ type: 'rt-ui', drawer: o }, '*'); } catch (e) {} }).observe(drawer, { attributes: true, attributeFilter: ['class'] }); }
   // Alt görev kutusunda Enter'a basılmadan kalan yazı: panel kapanırken ya da başka göreve geçerken
@@ -5906,6 +5950,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   function openDrawer(id) {
     if (ui.open !== id) commitPendingSub();
     { const t0 = byId(id); if (t0 && isInbox(t0)) { t0.seen = true; putTask(t0); setTimeout(render, 450); } }
+    if (ui.open !== id) DK.op.clear();
     ui.open = id; syncDrawer();
     /* Telefonda kart büyüyerek detay ekranına dönüşür (kartın yerinden açılır) */
     const os = ui.openSrc; ui.openSrc = null;
@@ -5924,7 +5969,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     }
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); $('#scrim').hidden = false;
     if (motionOK()) $$('#drawer .d-body > *').forEach((el, i) => el.animate(ENTER, { duration: 480, delay: 90 + i * 45, easing: EASE, fill: 'backwards' }));
-    setTimeout(() => $('#dTitle').focus(), 60);
+    dkOpen(); { const t1 = byId(id); if ((t1 && t1.draft) || matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => $('#dTitle').focus({ preventScroll: true }), 60); } /* dokunmatikte klavye kendiliğinden açılıp ekranı örtmez */
   }
   function closeDrawer() {
     commitPendingSub();
@@ -5960,11 +6005,11 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     $('#dRemind').value = t.remind || ''; $('#dRepeat').value = t.repeat || '';
     $('#dDone').setAttribute('aria-checked', String(t.done));
     $('#dStar').setAttribute('aria-checked', String(t.star));
-    $('#dEyebrow').textContent = `${catName(t.cat)} · ${t.done ? 'Tamamlandı' : t.due ? dueLabel(t.due) : 'Tarihsiz'}`;
+    $('#dEyebrow').textContent = t.done ? 'Tamamlandı' : 'Görev';
     { const dr = !!t.draft; drawer.classList.toggle('is-draft', dr); $('#dSaveNew').hidden = !dr; $('#dCancelNew').hidden = !dr; $('#dTitle').placeholder = dr ? 'Görev adı yazın…' : '';
-      if (dr) $('#dEyebrow').textContent = 'Yeni görev · ' + catName(t.cat); }
+      if (dr) $('#dEyebrow').textContent = 'Yeni görev'; }
     $('#dHint').textContent = t.remind && !t.due ? 'Hatırlatıcının çalışması için bir son tarih seçin.'
-      : t.repeat ? `Tamamladığınızda bir sonraki görev otomatik oluşturulur (${REPEAT[t.repeat].toLocaleLowerCase('tr-TR')}).`
+      : t.repeat ? 'Tamamlayınca sonraki görev kendiliğinden eklenir.'
       : t.remind ? 'Hatırlatıcı, sayfa açıkken seçtiğiniz saatte ekranda çıkar.' : '';
     const sd = t.subs.filter(s => s.d).length;
     $('#dSubsLbl').textContent = t.subs.length ? `Alt görevler · ${sd}/${t.subs.length}` : 'Alt görevler';
@@ -5972,19 +6017,42 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     setH($('#dSubs'), t.subs.map(s => `<li class="${s.d ? 'done' : ''}" data-sub="${s.id}">
       <button class="check" data-subtoggle aria-label="Alt görevi işaretle">${ico('check')}</button><span>${esc(s.t)}${s.at && validAt(s.at) ? `<time class="sub-at" datetime="${new Date(s.at).toISOString()}">${fmtNote.format(new Date(s.at))}</time>` : ''}</span>
       <button class="rm" data-subrm aria-label="Alt görevi sil">${ico('x')}</button></li>`).join(''));
-    const created = new Date(t.createdAt);
-    const okAge = validAt(t.createdAt), n = okAge ? ageDays(t.createdAt) : 0, done = t.done && t.doneAt ? new Date(t.doneAt) : null;
-    const took = done && okAge ? Math.max(0, Math.round((new Date(done).setHours(0, 0, 0, 0) - new Date(t.createdAt).setHours(0, 0, 0, 0)) / 864e5)) : null;
-    $('#dAge').hidden = !okAge;
-    setH($('#dAge'), !okAge ? '' : `<div><small>${t.src === 'quick' ? 'Eylem Düğmesi ile' : t.src === 'note' ? 'Nottan' : 'Kayıt tarihi'}</small><b>${fmtAge.format(created)}<i>saat ${fmtTime.format(created)}</i></b></div>`
-      + (done ? `<div class="n"><small>Tamamlandı</small><b>${took === 0 ? 'Aynı gün' : took + '<em>günde</em>'}</b></div><div class="full"><small>Bitiş</small><b>${fmtAge.format(done)}<i>saat ${fmtTime.format(done)}</i></b></div>`
-      : `<div class="n ${ageCls(n)}"><small>Geçen süre</small><b>${n === 0 ? 'Bugün' : n === 1 ? '1<em>gün</em>' : n + '<em>gün</em>'}</b></div>`));
+    { const c = new Date(t.createdAt), ok = validAt(t.createdAt), n = ok ? ageDays(t.createdAt) : 0, dn = t.done && t.doneAt ? new Date(t.doneAt) : null; $('#dAge').hidden = !ok;
+      $('#dAge').textContent = ok ? `${t.src === 'quick' ? 'Eylem Düğmesi ile' : t.src === 'note' ? 'Nottan' : 'Kayıt'} ${fmtAge.format(c)} ${fmtTime.format(c)}` + (dn ? ` · bitiş ${fmtAge.format(dn)}` : n ? ` · ${n} gün oldu` : '') : ''; }
     $('#dMeta').textContent = t.pomo ? `${t.pomo} odak seansı` : '';
+    dkPaint(t);
   }
+  /* r863 · kısa ayrıntı: dolu alanlar satır, boşlar + düğmesi; açılan boş satır panel kapanana kadar yerinde kalır */
+  const DK_F = [['person', 'Kişi', 'dPerson'], ['phone', 'Telefon', 'dPhone'], ['site', 'Saha', 'dSite'], ['addr', 'Adres', 'dAddr'], ['mail', 'E-posta', 'dMail']], DK_V = { mail: 'email' };
+  function dkFit() { const n = $('#dNotes'); if (!n || !n.offsetParent) return; n.style.setProperty('height', 'auto', 'important'); n.style.setProperty('height', Math.min(n.scrollHeight, Math.round(innerHeight * .4)) + 'px', 'important'); }
+  function dkPaint(t) {
+    const chip = (el, tx, cls) => { const c = el.closest('.dk-c'), b = c.querySelector('b'); b.textContent = tx; b.hidden = !tx; c.classList.toggle('late', cls === 'late'); c.classList.toggle('set', cls === 'set'); };
+    chip($('#dDue'), t.due ? dueLabel(t.due) : 'Tarih', t.due ? (!t.done && t.due < today() ? 'late' : 'set') : ''); chip($('#dRemind'), t.remind || 'Saat', t.remind ? 'set' : ''); $('#dkRemX').hidden = !t.remind;
+    chip($('#dCat'), catName(t.cat), 'set'); chip($('#dPri'), { high: 'Yüksek', med: 'Orta', low: 'Düşük' }[t.pri] || 'Orta', 'set'); chip($('#dRepeat'), t.repeat ? { daily: 'Her gün', weekdays: 'Hafta içi', weekly: 'Her hafta', monthly: 'Her ay' }[t.repeat] || '' : '', t.repeat ? 'set' : '');
+    const add = []; let any = 0;
+    DK_F.forEach(([k, n, id]) => { const on = !!String(t[DK_V[k] || k] || '').trim() || DK.op.has(k) || document.activeElement === $('#' + id); if (on) { DK.op.add(k); any++; } else add.push([k, n]); $(`#dCt [data-r="${k}"]`).hidden = !on; });
+    $('#dCt').hidden = !any; { let f0 = 0; $$('#dCt .dk-r').forEach(x => { x.classList.toggle('f', !x.hidden && !f0); if (!x.hidden) f0 = 1; }); }
+    const fl = (t.files || []).length || (uploading.get(t.id) || []).length || DK.op.has('file'), sb = t.subs.length || DK.op.has('sub');
+    $('#dkFile').hidden = !fl; if (!fl) add.push(['file', 'Dosya']); $('#dkSub').hidden = !sb; if (!sb) add.push(['sub', 'Alt görev']); $('#dTpl').hidden = !!t.subs.length; $('#dSubsLbl').hidden = !t.subs.length;
+    setH($('#dkAdd'), add.map(([k, n]) => `<button type="button" data-dk="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${n}</button>`).join('')); $('#dkAdd').hidden = !add.length;
+    $('#dDone').textContent = t.done ? 'Tamamlandı' : 'Tamamla'; $('#dDone').hidden = $('#dkMore').hidden = !!t.draft; $('#dkNoDue').hidden = !t.due; dkFit();
+  }
+  function dkOpen() { $('.d-body', drawer).scrollTop = 0; dkMenu(false); requestAnimationFrame(() => { dtFit(); dkFit(); }); }
+  const dkMenu = on => { $('#dkMenu').hidden = !on; $('#dkMore').setAttribute('aria-expanded', String(on)); if (!on) disarm(); };
+  $('#dkMore').addEventListener('click', e => { e.stopPropagation(); const on = $('#dkMenu').hidden; dkMenu(on); if (on && matchMedia('(hover:hover)').matches) { const f = $('#dkMenu button:not([hidden])'); f && f.focus(); } });
+  drawer.addEventListener('click', e => { if ($('#dkMenu').hidden) return; const b = e.target.closest('#dkMenu button'); if (b && b.id === 'dDelete') return; dkMenu(false); });
+  drawer.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dkMenu').hidden) { e.stopPropagation(); e.preventDefault(); dkMenu(false); $('#dkMore').focus(); } });
+  $('#dkNoDue').addEventListener('click', () => edit(t => { t.due = null; t.reminded = null; delete t.order; }));
+  $('#dkRemX').addEventListener('click', e => { e.preventDefault(); edit(t => { t.remind = null; t.reminded = null; }); });
+  ['#dDue', '#dRemind'].forEach(q => $(q).addEventListener('click', e => { try { e.target.showPicker && e.target.showPicker(); } catch (_) {} })); /* bilgisayarda çipe basınca takvim açılır */
+  $('#dkAdd').addEventListener('click', e => { const b = e.target.closest('[data-dk]'); if (!b) return; const k = b.dataset.dk; DK.op.add(k); dkPaint(cur());
+    if (k === 'file') { if (!$('#dFileAdd').hidden) $('#dFileIn').click(); $('#dkFile').scrollIntoView({ block: 'nearest' }); return; }
+    const i = k === 'sub' ? $('#dSubIn') : $('#' + DK_F.find(x => x[0] === k)[2]); i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'nearest' }); });
+  addEventListener('resize', dkFit);
   const cur = () => byId(ui.open);
   let savedTm;
   const flashSaved = () => { const b = $('#dSaved'); if (!b) return; b.classList.add('on'); $('#dSavedT').textContent = 'Kaydedildi';
-    clearTimeout(savedTm); savedTm = setTimeout(() => { b.classList.remove('on'); $('#dSavedT').textContent = 'Otomatik kaydedilir'; }, 1600); };
+    clearTimeout(savedTm); savedTm = setTimeout(() => { b.classList.remove('on'); $('#dSavedT').textContent = ''; }, 1600); };
   const edit = fn => { const t = cur(); if (!t) return; fn(t); putTask(t); render(); syncDrawer(); flashSaved(); };
   $('#dClose').addEventListener('click', closeDrawer);
   $('#scrim').addEventListener('click', closeDrawer);
