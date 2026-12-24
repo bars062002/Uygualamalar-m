@@ -2142,6 +2142,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y) .shop-item .more{width:44px!important;height:44px!important;margin:-6px -8px -6px 0}
 html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y) .shop-item .nm{min-height:44px;margin:-10px 0}
 @media (prefers-reduced-motion:reduce){#ajPn *{transition:none!important}}
+html.embed[data-ytpn] .task .kick b[data-ajs3]{position:relative;cursor:pointer}html.embed[data-ytpn] .task .kick b[data-ajs3]::after{content:"";position:absolute;inset:-10px -10px -10px -6px} /* r873 */
 </style>
 
 <script>
@@ -3951,7 +3952,7 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       <span class="grip" aria-hidden="true" title="Sürükleyerek taşıyın">${ico('grip')}</span>
       <button class="check" data-toggle aria-label="${t.done ? 'Tamamlanmadı olarak işaretle' : 'Tamamlandı olarak işaretle'}">${ico('check')}</button>
       <button class="tbody" data-open="${t.id}" aria-label="${esc((t.site ? t.site + ' · ' : '') + t.title)}">
-        ${t.site || (t.remind && t.due && !t.done) ? `<span class="kick${t.site ? '' : ' nosite'}" aria-hidden="true">${t.site ? `<b>${esc(t.site)}</b>` : ''}${t.remind && t.due && !t.done ? `<time class="num">${t.remind}</time>` : ''}</span>` : ''}
+        ${t.site || (t.remind && t.due && !t.done) ? `<span class="kick${t.site ? '' : ' nosite'}" aria-hidden="true">${t.site ? `<b data-ajs3="${esc(t.site)}">${esc(t.site)}</b>` : ''}${t.remind && t.due && !t.done ? `<time class="num">${t.remind}</time>` : ''}</span>` : ''}
         <span class="ttl">${isInbox(t) && t.due ? '<span class="pill newp">Yeni</span>' : ''}<span class="ttx">${esc(t.title)}</span></span>
         ${(() => { const m = [sdays >= 2 ? `<span class="pill stale num" title="Son değişiklikten bu yana ${sdays} gün geçti">${ico('bell')}${sdays} gündür bekliyor</span>` : '',
             t.subs.length ? `<span class="chip num">${ico('subs')}${sd}/${t.subs.length}</span>` : '',
@@ -3988,6 +3989,9 @@ html.embed:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       el.querySelector('.pn-nums').outerHTML = `<div class="pn-tl"><div class="pn-tla"></div>${nowH >= H0 && nowH <= H1 ? `<div class="pn-tln" style="left:${pos(nowH).toFixed(1)}%"></div>` : ''}${ev}<div class="pn-tlh">${hrs}</div></div><div class="pn-tlf"><span class="pn-tlx">${evs.length ? 'Noktaya dokunun' : 'Bugün saatli görev yok'}</span><span>${untimed ? `${untimed} saatsiz` : ''}</span></div>`;
     } } catch (_) {}
   }
+  /* r873 · Site Asistan içinde listedeki saha koduna dokununca sahanın kartı ekranın üstünde açılır (kabuk çizer); satırın kalanı görevi açar */
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ajs3]'); if (!b || sel || window.parent === window || !document.documentElement.dataset.ytpn) return; const c = b.dataset.ajs3.trim(); if (!c) return;
+    e.preventDefault(); e.stopPropagation(); try { navigator.vibrate && navigator.vibrate(6); parent.postMessage({ type: 'rt-s360', code: c, top: 1 }, '*'); } catch (_) {} }, true);
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ajev]'); if (!b) return; const h = b.closest('#ajPn'); if (!h) return; h.querySelectorAll('[data-ajev].on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const s = h.querySelector('.pn-tlx'); if (s) s.textContent = b.dataset.ajev; });
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-pnday]'); if (!b) return; const d0 = b.dataset.pnday, dt = parse(d0); /* r865 · seçilen gün ekrana gelir (hangi güne basılırsa basılsın takvim en baştan açılıyordu); boş günde takvime gidilmez */
     if (!S.tasks.some(x => x.due === d0 && !x.done)) { toast('Bu günde görev yok'); return; }
