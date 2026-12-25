@@ -4672,6 +4672,8 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
         S.notes.push(n); putNote(n); if (ui.route === 'notlar') renderNotes(); reply(true, { note: n.id }); sumSent = ''; try { postSum(); } catch (_) {} };
       run(); return;
     }
+    /* Site Asistan sa-v884 · Konuşarak not'un Geri al'ı: o kayıtla eklenen notu kaldırır */
+    if (d.type === 'sa-drop-note' && typeof d.id === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); const i = S.notes.findIndex(n => n.id === d.id && n.src === 'sa'); if (i >= 0) { S.notes.splice(i, 1); write('notes', d.id, null); if (ui.route === 'notlar') renderNotes(); } sumSent = ''; postSum(); }; f(); return; }
     if (d.type === 'sa-visit' && d.rid && typeof d.site === 'string') {
       const reply = (ok, extra) => { try { e.source.postMessage(Object.assign({ type: 'rt-visit', rid: d.rid, ok }, extra || {}), e.origin); } catch (_) {} };
       const run = async () => {
