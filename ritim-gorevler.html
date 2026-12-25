@@ -3125,6 +3125,9 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   const isLate = t => !t.done && t.due && t.due < today();
   // Site Asistan ana sayfası "Günün özeti" için bugünün/gecikenlerin kısa özeti (yalnız Site Asistan içinde)
   let sumSent = '';
+  /* r883 · Kira işi ertelenince eklenen görev ("CAMMA · Yenileme"): verilmiş söz değildir, Açık geri dönüşler'e girmez */
+  const snzTask = t => /^\S+ · (Yenileme|Tekrarlama|Kira işi)( · |$)/.test(t.title || '');
+  const saUndo = new Map(); /* r883 · Site Asistan'dan toplu taşıma / erteleme / not: Geri al için görevlerin önceki hâli */
   function postSum() {
     if (!IN_HOST || !STORE.ready) return;
     const open = S.tasks.filter(t => !t.done && !t.sample && t.due && t.due <= today())
@@ -3147,6 +3150,9 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       sum.nn = S.notes.length; }
     /* Site Asistan sa-v691 · Haftalık ajanda: ileri tarihli açık görevler (8 hafta, en çok 80) */
     { const lim = addDays(today(), 63); sum.up = S.tasks.filter(t => !t.done && !t.sample && t.due && t.due > today() && t.due <= lim).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0) || String(a.remind || '99').localeCompare(String(b.remind || '99'))).slice(0, 80).map(t => ({ id: t.id, t: t.title || 'Görev', due: t.due, rem: t.remind || '', site: t.site || '' })); }
+    /* Site Asistan sa-v883 · Kalanları taşı: bugünün ve gecikenlerin tamamı (items 6 ile sınırlı); Açık geri dönüşler: sahaya bağlı açık görevler */
+    sum.td = open.slice(0, 60).map(t => ({ id: t.id, t: String(t.title || 'Görev').slice(0, 120), due: t.due, late: isLate(t), rem: t.remind || '', site: t.site || '' }));
+    sum.gd = S.tasks.filter(t => !t.done && !t.sample && t.site && !snzTask(t)).sort((a, b) => String(a.due || '9').localeCompare(String(b.due || '9'))).slice(0, 40).map(t => ({ id: t.id, t: String(t.title || 'Görev').slice(0, 120), due: t.due || '', site: t.site }));
     /* Site Asistan "Sıradaki" şeridi: bugünün sıradaki saatli görevi ayrı alan (gecikmişler 6'lık listeyi doldursa da gelsin) */
     { const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       const nx = S.tasks.filter(t => !t.done && !t.sample && t.due === today() && /^\d{2}:\d{2}$/.test(t.remind || '') && t.remind >= hm).sort((a, b) => a.remind.localeCompare(b.remind))[0];
@@ -4612,6 +4618,13 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     }
     /* Site Asistan sa-v620 · kira işi ertelemesinin Geri al'ı: o ertelemeyle eklenen görevi kaldırır */
     if (d.type === 'sa-drop-task' && typeof d.id === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); const i = S.tasks.findIndex(t => t.id === d.id); if (i >= 0) { S.tasks.splice(i, 1); dropTask(d.id); render(); } sumSent = ''; postSum(); }; f(); return; }
+    /* Site Asistan sa-v883 · bir ya da çok görevin gününü taşı, nota ekle; Geri al önceki hâli (geçmiş tarih ve hatırlatma dahil) olduğu gibi yazar */
+    if (d.type === 'sa-task-set' && typeof d.rid === 'string' && Array.isArray(d.L)) { const f = () => { if (!STORE.ready) return setTimeout(f, 300); const old = [];
+      d.L.slice(0, 80).forEach(x => { const t = x && byId(x.id); if (!t || t.done) return; old.push({ id: t.id, due: t.due, remind: t.remind, reminded: t.reminded, notes: t.notes });
+        if (/^\d{4}-\d{2}-\d{2}$/.test(x.due || '') && x.due >= today()) { t.due = x.due; t.reminded = null; }
+        if (typeof x.note === 'string' && x.note.trim()) t.notes = [t.notes, x.note.trim().slice(0, 500)].filter(Boolean).join('\n'); putTask(t); });
+      saUndo.set(d.rid, old); if (saUndo.size > 20) saUndo.delete(saUndo.keys().next().value); render(); sumSent = ''; postSum(); }; f(); return; }
+    if (d.type === 'sa-task-undo' && typeof d.rid === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); (saUndo.get(d.rid) || []).forEach(o => { const t = byId(o.id); if (t) { Object.assign(t, o); putTask(t); } }); saUndo.delete(d.rid); render(); sumSent = ''; postSum(); }; f(); return; }
     /* Site Asistan ana sayfası: tamamlanan görevi geri al */
     if (d.type === 'sa-undone-task' && typeof d.id === 'string') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); const t = byId(d.id); if (t && t.done) toggleDone(d.id); sumSent = ''; postSum(); }; f(); return; }
     if (d.type === 'sa-open-task' && typeof d.id === 'string') { const go = () => { if (!STORE.ready) return setTimeout(go, 300); location.hash = '#gorevler'; if (S.tasks.some(t => t.id === d.id)) setTimeout(() => openDrawer(d.id), 120); }; go(); return; }
@@ -4621,8 +4634,8 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
         if (!STORE.ready) return setTimeout(reply, 300);
         const c = d.code.toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/\s+/g, ''), no = String(d.no || '');
         const hit = x => { const v = String(x || '').toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/\s+/g, ''); return !!v && (v === c || (c.length >= 4 && v.startsWith(c)) || (no && v === no)); };
-        const tasks = S.tasks.filter(t => !t.sample && hit(t.site)).sort((a, b) => (a.done - b.done) || String(a.due || '9').localeCompare(String(b.due || '9'))).slice(0, 12)
-          .map(t => ({ id: t.id, t: t.title || 'Görev', done: !!t.done, late: isLate(t), w: t.done ? 'Tamamlandı' : t.due ? dueLabel(t.due) : 'Tarihsiz', d: t.due || '', da: t.doneAt || '', ca: t.createdAt || 0 }));
+        const tasks = S.tasks.filter(t => !t.sample && hit(t.site)).sort((a, b) => (a.done - b.done) || String(a.due || '9').localeCompare(String(b.due || '9'))).slice(0, 24)
+          .map(t => ({ id: t.id, t: t.title || 'Görev', g: t.gd ? 1 : 0, z: snzTask(t) ? 1 : 0, n: String(t.notes || '').replace(/\s+/g, ' ').trim().slice(0, 200), done: !!t.done, late: isLate(t), w: t.done ? 'Tamamlandı' : t.due ? dueLabel(t.due) : 'Tarihsiz', d: t.due || '', da: t.doneAt || '', ca: t.createdAt || 0 }));
         const notes = S.notes.filter(n => hit(n.site)).sort((a, b) => String(b.updated).localeCompare(String(a.updated))).slice(0, 8)
           .map(n => ({ id: n.id, t: n.title || (n.body.split('\n')[0] || 'Not').slice(0, 80), s: n.body.replace(/\s+/g, ' ').slice(0, 120), at: String(n.updated).slice(0, 10) }));
         const send = () => { const files = (vui.files || []).filter(f => hit(f.site)).slice(0, 12).map(f => ({ id: f.id, n: f.name, at: f.created, sz: f.size }));
@@ -4743,6 +4756,7 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
         /* Site Asistan hızlı giriş: cümleden ayrılan not (ör. “yer sahibiyle görüşüldü”) görevin notuna yazılır, Saha 360 geçmişinde görünür */
         if (typeof d.note === 'string' && d.note.trim()) { t.notes = d.note.trim().slice(0, 2000); putTask(t); }
         if (d.prio === 'high') { t.pri = 'high'; putTask(t); }
+        if (d.gd) { t.gd = 1; putTask(t); } /* r883 · Site 360 › Açık geri dönüşler'den yazılan söz */
         try { e.source.postMessage({ type: 'rt-added', rid: d.rid, ok: true, id: t.id, due: t.due, remind: t.remind }, e.origin); } catch (_) {} };
       f(); return;
     }
