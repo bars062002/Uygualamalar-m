@@ -3420,16 +3420,27 @@ html.embed[data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       .replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() && !/!important/.test(x) ? x + '!important' : x).join(';') + '}');
     const el = document.createElement('style'); el.id = 'rtYt'; el.textContent = css; document.head.appendChild(el);
   }
+  /* r882 · Kurumsal tema (lacivert, elektrik mavisi, sarı): Yumuşak'ın kuralları aynı renk hesabıyla çevrilir (Site Asistan tools/yt/kur.py ile aynı); kökte data-kur */
+  const kurRenk = (r, g, b) => { const M = Math.max(r, g, b), m = Math.min(r, g, b); if (M - m > 22) return null; let l = (M + m) / 510, s; if (l < .36) { s = .66 - .25 * l; l = .085 + l * .72; } else if (l < .8) s = .34; else return null;
+    const a = s * Math.min(l, 1 - l), f = n => { const k = (n + 7.5) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return [f(0), f(8), f(4)]; };
+  const kurCevir = t => t.replace(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)\s*([,/][^)]*)?\)/g, (m, r, g, b, a) => { const c = a && +r + +g + +b < 20 ? null : kurRenk(+r, +g, +b); return c ? (a ? 'rgba(' : 'rgb(') + c.join(', ') + (a || '') + ')' : m; })
+    .replace(/#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])/gi, (m, h) => { if (h.length === 3) h = h.replace(/./g, '$&$&'); const c = kurRenk(...[0, 2, 4].map(i => parseInt(h.substr(i, 2), 16))); return c ? 'rgb(' + c.join(', ') + ')' : m; });
+  function kurCss() { if (document.getElementById('rtKur')) return; const PX = /^(--|color|background|border|box-shadow|outline|fill|stroke|text-shadow|-webkit-text-fill|caret)/;
+    const go = L => { let o = ''; for (const x of L) { if (x.cssRules && x.conditionText) { const g = go(x.cssRules); if (g) o += (x.media ? '@media ' : '@supports ') + x.conditionText + '{' + g + '}\n'; continue; } const q = x.selectorText; if (!q || !/data-yt/.test(q) && !/#ajPn/.test(q) || /^(?!.*,).*data-ytv="?r/.test(q)) continue;
+      const bol = (y, k) => { const c = []; let d = 0, i0 = 0; for (let i = 0; i <= y.length; i++) { const h = y[i]; if (h === '(' || h === '[') d++; else if (h === ')' || h === ']') d--; else if (i === y.length || h === k && !d) { c.push(y.slice(i0, i).trim()); i0 = i + 1; } } return c; };
+      const b = bol(x.style.cssText, ';').filter(y => PX.test(y)).map(kurCevir).join(';'); if (!b) continue;
+      o += bol(q, ',').map(k => /^(html|:root)/.test(k) ? k.replace(/^(html|:root)/, '$1[data-kur]') : 'html[data-kur] ' + k).join(',') + '{' + b + '}\n'; } return o; };
+    let t = ''; for (const S of document.styleSheets) { if (S.href) continue; try { t += go(S.cssRules); } catch (_) {} } const e = document.createElement('style'); e.id = 'rtKur'; const Q = 'html[data-kur][data-yt][data-yt]:not(' + '#y'.repeat(250) + ') #dDone'; t += Q + ',' + Q + ' *{color:var(--yt-on)!important;-webkit-text-fill-color:var(--yt-on)!important}' + Q + '{background:var(--yt-fill)!important}'; e.textContent = t; document.head.appendChild(e); }
   function ytApply(d) {
     const R = document.documentElement, m = d.yt === 'a' || d.yt === 'k' ? d.yt : '';
-    if (!m) { if (R.dataset.ytpn) delete R.dataset.ytpn; if (R.dataset.ytv) delete R.dataset.ytv; if (R.dataset.yt) { delete R.dataset.yt; ['--yt-ac', '--yt-tx', '--yt-fill', '--yt-on', '--yt-txon', '--yt-rgb'].forEach(k => R.style.removeProperty(k)); } return; }
+    if (!m) { delete R.dataset.kur; if (R.dataset.ytpn) delete R.dataset.ytpn; if (R.dataset.ytv) delete R.dataset.ytv; if (R.dataset.yt) { delete R.dataset.yt; ['--yt-ac', '--yt-tx', '--yt-fill', '--yt-on', '--yt-txon', '--yt-rgb'].forEach(k => R.style.removeProperty(k)); } return; }
     if (Array.isArray(d.ink)) ['--ink1', '--ink2'].forEach((k, i) => { const v = String(d.ink[i] || '').trim(); if (/^#[0-9a-f]{6}$/i.test(v)) R.style.setProperty(k, v); else R.style.removeProperty(k); }); /* r875 · koyu kart rengi */
-    ytCss(); R.dataset.yt = m; if (d.ytv === 'n' || d.ytv === 'r') R.dataset.ytv = d.ytv; else if (R.dataset.ytv) delete R.dataset.ytv; /* sa-v809 · Yumuşak */ { const pn = d.ytpn ? '1' : ''; if ((R.dataset.ytpn || '') !== pn) { if (pn) R.dataset.ytpn = pn; else delete R.dataset.ytpn; try { renderTasks(); } catch (_) {} } } /* sa-v817 · Pano dili */
+    ytCss(); R.dataset.yt = m; if (d.ytv === 'n' || d.ytv === 'r') R.dataset.ytv = d.ytv; else if (R.dataset.ytv) delete R.dataset.ytv; if (d.kur) { kurCss(); R.dataset.kur = '1'; } else if (R.dataset.kur) delete R.dataset.kur; /* sa-v809 · Yumuşak */ { const pn = d.ytpn ? '1' : ''; if ((R.dataset.ytpn || '') !== pn) { if (pn) R.dataset.ytpn = pn; else delete R.dataset.ytpn; try { renderTasks(); } catch (_) {} } } /* sa-v817 · Pano dili */
     const C = d.ytc && typeof d.ytc === 'object' ? d.ytc : {}, ok = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
     const ac = ok(C.ac) ? C.ac : '#E5432F', tx = ok(C.tx) ? C.tx : (m === 'k' ? '#F06A58' : '#C33928'), fill = ok(C.fill) ? C.fill : ac;
     const on = ok(C.on) ? C.on : (lum(fill) > .4 ? '#0B0C0E' : '#FFFFFF'), txon = ok(C.txon) ? C.txon : (lum(tx) > .4 ? '#0B0C0E' : '#FFFFFF');
     [['--yt-ac', ac], ['--yt-tx', tx], ['--yt-fill', fill], ['--yt-on', on], ['--yt-txon', txon], ['--yt-rgb', hexRgb(ac).join(',')], ['--pn-ac', ok(C.pn) ? C.pn : '#CFB07E'], ['--pn-ac2', ok(C.pn2) ? C.pn2 : '#9A7643'], ['--pn-acr', /^\d+,\d+,\d+$/.test(String(C.pnr || '').replace(/\s/g, '')) ? String(C.pnr).replace(/\s/g, '') : '207,176,126']].forEach(([k, v]) => { if (R.style.getPropertyValue(k) !== v) R.style.setProperty(k, v); });
-    const bg = d.ytv === 'n' ? (m === 'k' ? '#000000' : '#FFFFFF') : d.ytv === 'r' && m === 'a' ? '#F4F4F5' : m === 'k' ? '#000000' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
+    const bg = d.ytv === 'n' ? (m === 'k' ? (d.kur ? '#070F24' : '#000000') : '#FFFFFF') : d.ytv === 'r' && m === 'a' ? '#F4F4F5' : m === 'k' ? '#000000' : '#ECEDF1'; $$('meta[name="theme-color"]').forEach(x => x.setAttribute('content', bg));
   }
   /* <<< sa-v795 yt */
   const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
