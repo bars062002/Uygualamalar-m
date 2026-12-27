@@ -2471,12 +2471,11 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       </header>
       <div class="gn" id="gn" hidden></div>
       <div class="flow" id="flow" hidden>
-        <div class="flow-bar">
-          <button class="btn icon sm" id="flowPrev" aria-label="Önceki 2 hafta"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button class="btn sm" id="flowToday">Bugün</button>
-          <button class="btn icon sm" id="flowNext" aria-label="Sonraki 2 hafta"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-          <b class="flow-range num" id="flowRange"></b>
-          <span class="flow-sum" id="flowSum"></span>
+        <div class="ak-bar">
+          <button class="btn icon" id="flowPrev" aria-label="Önceki 2 hafta"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div><b class="num" id="flowRange"></b><small id="flowSum"></small></div>
+          <button class="btn" id="flowToday" hidden>Bugün</button>
+          <button class="btn icon" id="flowNext" aria-label="Sonraki 2 hafta"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
         <div class="flow-days" id="flowDays"></div>
       </div>
@@ -2495,8 +2494,8 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
           <div class="cal-sum" id="calSum" aria-live="polite"></div>
         </div>
         <div class="card daypanel">
-          <div><p class="eyebrow" id="dayEyebrow">Seçili gün</p><h2 id="dayTitle" style="font-size:1.2rem">Bugün</h2></div>
-          <form id="dayAdd" autocomplete="off"><label class="field" for="dayAddIn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input id="dayAddIn" placeholder="Bu güne görev ekleyin" maxlength="140"></label></form>
+          <div class="ak-h"><h2 id="dayTitle">Bugün</h2><small id="dayEyebrow"></small><button type="button" id="dayNew">+ Görev</button></div>
+          <form id="dayAdd" autocomplete="off" hidden><label class="field" for="dayAddIn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input id="dayAddIn" placeholder="Bu güne görev ekleyin" maxlength="140"></label></form>
           <ul class="tlist" id="dayList"></ul>
         </div>
       </div>
@@ -2608,6 +2607,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     <button type="button" class="dk-t" id="dCancelNew" hidden><span>Vazgeç</span></button>
     <button type="button" class="dk-ib dk-more" id="dkMore" aria-label="Diğer işlemler" aria-haspopup="menu" aria-expanded="false" aria-controls="dkMenu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
     <div class="dk-menu" id="dkMenu" role="menu" hidden>
+      <button type="button" role="menuitem" id="dkSnz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Ertele</span></button>
       <button type="button" role="menuitem" id="dkNoDue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Tarihi kaldır</span></button>
       <button type="button" role="menuitem" id="dToNote"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>Nota aktar</span></button>
       <button type="button" role="menuitem" id="dFocus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Odaklan</span></button>
@@ -4181,7 +4181,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
         <span class="dn num">${dt.getDate()}</span>
         ${items.slice(0, 3).map(x => `<span class="cal-chip ${x.done ? 'done' : ''}" style="border-color:${catColor(x.cat)}">${esc(x.title)}</span>`).join('')}
         ${items.length > 3 ? `<span class="cal-more">+${items.length - 3} daha</span>` : ''}
-        <span class="cal-dots">${items.slice(0, 4).map(x => `<i style="background:${catColor(x.cat)}"></i>`).join('')}</span>
+        <span class="cal-n num" aria-hidden="true">${items.length ? items.length + ' iş' : ''}</span>
       </button>`;
     }
     $('#cal').innerHTML = html;
@@ -4189,16 +4189,15 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
        gömülü üç kutu — bu hafta görev · tamamlanan oranı · gecikmiş (kırmızı yalnız sayı > 0) */
     { const p = parse(ui.calSel), ws = addDays(ui.calSel, -((p.getDay() + 6) % 7)), we = addDays(ws, 6);
       const W = S.tasks.filter(x => x.due && x.due >= ws && x.due <= we), dn = W.filter(x => x.done).length, lt = W.filter(x => isLate(x)).length;
-      const pc = W.length ? Math.round(dn / W.length * 1000) / 10 : 0, pcs = String(pc).replace('.', ',');
       const thisW = ws <= t && t <= we, fR = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' });
-      $('#calSum').innerHTML = `<div><small>${thisW ? 'Bu hafta' : esc(fR.format(parse(ws)) + ' – ' + fR.format(parse(we)))}</small><b class="num">${W.length}</b><span>görev</span></div>`
-        + `<div><small>Biten</small><b class="num">%${pcs}</b><span>${dn} / ${W.length}</span></div>`
-        + `<div class="${lt ? 'bad' : ''}"><small>Gecikmiş</small><b class="num">${lt}</b><span>${lt ? 'bu haftadan' : 'yok'}</span></div>`; }
+      /* r902: üç kutu yerine tek satır (Barış, üç örnekten 2) */
+      $('#calSum').innerHTML = `<span>${thisW ? 'Bu hafta' : esc(fR.format(parse(ws)) + ' – ' + fR.format(parse(we)))} ${W.length ? `${W.length} görev${dn ? `, ${dn} bitti` : ''}` : 'görev yok'}</span>${lt ? `<b>${lt} gecikmiş</b>` : ''}`;
+      const n0 = new Date(); $('#calToday').hidden = ui.calSel === t && mo === n0.getMonth() && m.getFullYear() === n0.getFullYear(); }
     const sel = ui.calSel, items = (byDay[sel] || []).sort(sortTasks), n = diffDays(sel);
-    $('#dayEyebrow').textContent = n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : n === -1 ? 'Dün' : cap(fmtWeekday.format(parse(sel)));
-    $('#dayTitle').textContent = fmtLong.format(parse(sel));
-    $('#dayList').innerHTML = items.length ? items.map(x => taskHTML(x, false)).join('')
-      : `<li class="empty" style="padding:24px"><b>${STORE.ready ? 'Bu gün boş' : 'Yükleniyor…'}</b>${STORE.ready ? 'Yukarıdan bu tarihe görev ekleyebilirsiniz.' : ''}</li>`;
+    const ey = n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : n === -1 ? 'Dün' : '';
+    $('#dayTitle').textContent = fmtLong.format(parse(sel)); $('#dayEyebrow').textContent = ey; $('#dayEyebrow').hidden = !ey;
+    $('#dayList').innerHTML = items.length ? items.map(x => akRow(x)).join('')
+      : `<li class="empty" style="padding:24px"><b>${STORE.ready ? 'Bu gün boş' : 'Yükleniyor…'}</b>${STORE.ready ? '“+ Görev” ile bu tarihe ekleyebilirsiniz.' : ''}</li>`;
   }
   const shiftMonth = n => {
     ui.calMonth = new Date(ui.calMonth.getFullYear(), ui.calMonth.getMonth() + n, 1); renderCal();
@@ -4207,6 +4206,8 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   $('#calPrev').addEventListener('click', () => shiftMonth(-1));
   $('#calNext').addEventListener('click', () => shiftMonth(1));
   $('#calToday').addEventListener('click', () => { const n = new Date(); ui.calMonth = new Date(n.getFullYear(), n.getMonth(), 1); ui.calSel = today(); renderCal(); });
+  $('#dayNew').addEventListener('click', () => { const f = $('#dayAdd'); f.hidden = false; $('#dayAddIn').focus(); });
+  $('#dayAddIn').addEventListener('blur', () => { if (!$('#dayAddIn').value.trim()) $('#dayAdd').hidden = true; });
   $('#dayAdd').addEventListener('submit', e => {
     e.preventDefault();
     const v = $('#dayAddIn').value.trim(); if (!v) return;
@@ -4216,6 +4217,12 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 
   // ---------- Takvim · Akış: görevler gün gün zaman çizelgesi (saatliler saat sırasıyla, saatsizler "Gün boyu") ----------
   const FLOW_DAYS = 14;
+  /* r902 · görev satırı: Akış ve Ay günü aynı satırı kullanır */
+  function akRow(x, showDate) {
+    const sd = x.subs.filter(s => s.d).length, L = isLate(x);
+    const sub = [x.site ? `<span class="ak-s">${esc(x.site)}</span>` : '', esc(catName(x.cat)), x.person ? esc(x.person) : '', x.subs.length ? `${sd}/${x.subs.length} adım` : '', x.repeat ? esc(REPEAT[x.repeat].toLocaleLowerCase('tr-TR')) : ''].filter(Boolean).join(' · ');
+    return `<li class="ak-r${x.done ? ' done' : ''}${L ? ' late' : ''}"><button type="button" class="ak-c" data-ftoggle="${x.id}" aria-label="${x.done ? 'Tamamlanmadı yap' : 'Tamamla'}: ${esc(x.title)}"><i>${ico('check')}</i></button><button type="button" class="ak-x" data-open="${x.id}"><b>${esc(x.title)}</b><small>${sub}</small></button><time class="num">${showDate ? fmtShort.format(parse(x.due)) : x.remind || ''}</time></li>`;
+  }
   function renderFlow() {
     const t = today(); if (!ui.flowFrom) ui.flowFrom = t;
     const from = ui.flowFrom, to = addDays(from, FLOW_DAYS - 1);
@@ -4225,31 +4232,21 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     S.tasks.forEach(x => { if (x.due && x.due >= from && x.due <= to) (byDay[x.due] ||= []).push(x); });
     const late = from === t ? S.tasks.filter(x => isLate(x)).sort((a, b) => a.due.localeCompare(b.due)) : [];
     const ord = (a, b) => (a.done - b.done) || ((a.remind || '') ? (b.remind ? a.remind.localeCompare(b.remind) : 1) : (b.remind ? -1 : 0)) || sortTasks(a, b);
-    const row = (x, showDate) => {
-      const c = x.done ? 'var(--ink-3)' : isLate(x) ? 'var(--bad)' : catColor(x.cat);
-      const sd = x.subs.filter(s => s.d).length;
-      const sub = [x.site ? `<span class="chip site num">${esc(x.site)}</span>` : '', `<span>${esc(catName(x.cat))}</span>`, x.person ? `<span>${ico('user')}${esc(x.person)}</span>` : '',
-        x.subs.length ? `<span class="num">${ico('subs')}${sd}/${x.subs.length}</span>` : '', x.repeat ? `<span>${ico('repeat')}${REPEAT[x.repeat]}</span>` : '',
-        showDate ? `<span class="num">${fmtShort.format(parse(x.due))}</span>` : ''].filter(Boolean).join('');
-      return `<li class="tl-row${x.done ? ' done' : ''}" data-fid="${x.id}" style="--c:${c}">
-        <span class="ft">${x.remind ? `${x.remind}${x.pomo ? '' : ''}` : '<small>Tüm gün</small>'}</span>
-        <span class="fbar" aria-hidden="true"></span>
-        <span class="fb"><button class="fchk" data-ftoggle="${x.id}" aria-label="${x.done ? 'Tamamlanmadı yap' : 'Tamamla'}: ${esc(x.title)}"><i>${ico('check')}</i></button>
-          <button class="fx" data-open="${x.id}"><b>${esc(x.title)}</b>${sub ? `<small>${sub}</small>` : ''}</button>${x.done ? '' : `<button type="button" class="fsnz" data-fsnz="${x.id}" aria-label="Ertele: ${esc(x.title)}" title="Ertele">${ico('clock')}<span>Ertele</span></button>`}</span></li>`;
-    };
     let html = '', open = 0, done = 0;
-    if (late.length) html += `<section class="fday late"><h3>Gecikmiş <span class="fd-tag">${late.length} iş</span></h3><ul>${late.map(x => row(x, true)).join('')}</ul></section>`;
+    /* r902 · Barış, üç örnekten 2 "Tarih solda": tek kart, gün sol sütunda, satırlar ince çizgili */
+    const grp = (d, cls, a, b, L, w) => { html += `<section class="ak-g ${cls}"${d ? ` data-fday="${d}" aria-label="${esc(fmtLong.format(parse(d)))}"` : ' aria-label="Gecikmiş"'}><div class="ak-d"><b class="num">${a}</b><small>${b}</small></div>${L.length ? `<ul>${L.map(x => akRow(x, w)).join('')}</ul>` : '<p class="ak-e">Bugün için planlanmış iş yok.</p>'}</section>`; };
+    if (late.length) grp('', 'ak-l', late.length, 'gecikmiş', late, true);
+    const wd = new Intl.DateTimeFormat('tr-TR', { weekday: 'short' });
     for (let i = 0; i < FLOW_DAYS; i++) {
       const d = addDays(from, i), items = (byDay[d] || []).sort(ord), n = diffDays(d);
       items.forEach(x => x.done ? done++ : open++);
       if (!items.length && d !== t) continue;
-      const tag = n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : '';
-      html += `<section class="fday${n === 0 ? ' today' : ''}" data-fday="${d}"><h3>${cap(fmtLong.format(parse(d)))}${tag ? `<span class="fd-tag">${tag}</span>` : ''}${items.length ? `<span class="fd-n num">${items.filter(x => x.done).length}/${items.length}</span>` : ''}</h3>
-        ${items.length ? `<ul>${items.map(x => row(x)).join('')}</ul>` : '<p class="fday-empty">Bugün için planlanmış iş yok.</p>'}</section>`;
+      grp(d, n === 0 ? 'ak-t' : '', parse(d).getDate(), n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : wd.format(parse(d)), items);
     }
+    if (html) html = `<div class="ak">${html}</div>`;
     if (!html) html = `<p class="flow-none">${STORE.ready ? 'Bu iki haftada tarihli görev yok.' : 'Yükleniyor…'}</p>`;
     $('#flowDays').innerHTML = html;
-    $('#flowSum').textContent = `${open} açık · ${done} tamamlandı${late.length ? ` · ${late.length} gecikmiş` : ''}`;
+    $('#flowSum').textContent = `${open} açık${done ? ` · ${done} tamamlandı` : ''}`; $('#flowToday').hidden = from === t;
   }
   // ---------- Takvim · Gün (r896, Barış: "1 · Şimdi + akış"): şimdiki iş üstte, günün saatleri ve boşlukları altta, saati olmayanlar sonda ----------
   // Toplantılar ve Kira işleri kabuktan iletiyle gelir (sa-gun), saklanmaz. Şimdiki iş aşağıda yinelenmez.
@@ -4372,6 +4369,25 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 @media(prefers-reduced-motion:reduce){@ .gn-ok{transition:none}}`.replace(/@(?!media)/g, Y + ' #gn').replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() ? x + '!important' : x).join(';') + '}')
       + `html.embed[data-ytv="n"][data-yt="a"]:not(${'#y'.repeat(251)}) #gn .gn-w{background:var(--yt-fld)!important;box-shadow:var(--ym-trk)!important}html.embed[data-ytv="n"][data-yt="a"]:not(${'#y'.repeat(251)}) #gn .gn-on{box-shadow:var(--ym-seg)!important}html.embed[data-ytv="r"][data-yt="a"]:not(${'#y'.repeat(251)}) #gn .gn-w{background:var(--kr-trk)!important;box-shadow:none!important}html.embed[data-ytv="r"][data-yt="a"]:not(${'#y'.repeat(251)}) #gn .gn-on{box-shadow:var(--yt-sh-sm)!important}#snzList #gnTime{margin-left:auto;width:auto;min-width:104px;min-height:44px;border:0;background:transparent!important;box-shadow:none!important;color:var(--ink)!important;font:inherit;font-size:16px!important;text-align:right;border-radius:12px!important}`
       + `html.embed[data-kur][data-yt="k"]:not(${'#y'.repeat(252)}) #gn .gn-on{background:#1B2F6B!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 3px rgba(0,0,0,.45)!important}`; document.head.appendChild(e); }
+  { const Y = ':root:not(' + '#y'.repeat(250) + ')', e = document.createElement('style'); e.id = 'akCss'; e.textContent = String.raw`
+@ .ak-bar{display:flex;align-items:center;gap:8px;margin:0 0 12px}@ .ak-bar>div{flex:1;min-width:0;text-align:center}@ .ak-bar b{display:block;font-size:16px;line-height:20px;font-weight:600}@ .ak-bar small{display:block;font-size:13px;line-height:18px;color:var(--ink-3)}@ .ak-bar .btn{flex:none;min-height:44px;height:44px;border-radius:22px;padding:0 14px;font-size:14px;font-weight:600}@ .ak-bar .btn.icon{width:44px;padding:0;border-radius:50%}@ .ak-bar [hidden],@ .ak-h [hidden],@ #dayAdd[hidden],@ #calToday[hidden]{display:none}
+@[data-bas][data-bas] .ak-bar :is(b,small){color:#fff}@[data-bas][data-bas] .ak-bar .btn{color:#fff;-webkit-text-fill-color:#fff;background:rgba(14,17,22,.46);border-color:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}@ .flow{margin-top:0}
+@ .ak{padding:0 16px;border-radius:28px;background:var(--yt-card,var(--surface));box-shadow:var(--yt-sh,var(--raise-sm))}@ .ak-g{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;border-top:1px solid var(--yt-line,var(--track));break-inside:avoid}@ .ak-g:first-child{border-top-color:transparent}
+@ .ak-d{padding:9px 0 8px;text-align:center}@ .ak-d b{display:block;font-size:22px;line-height:24px;font-weight:600;color:var(--ink)}@ .ak-d small{display:block;font-size:13px;line-height:18px;color:var(--ink-3);white-space:nowrap}@ .ak-t .ak-d :is(b,small){color:var(--accent)}@ .ak-l .ak-d :is(b,small){color:var(--bad)}
+@ .ak-e{margin:0;padding:20px 0;font-size:14px;color:var(--ink-3)}
+@ :is(.ak-g ul,#dayList){display:block;list-style:none;margin:0;padding:0}@ .ak-r{display:flex;align-items:center;gap:0;margin:0;padding:0;border-top:1px solid var(--yt-line,var(--track))}@ .ak-r:first-child{border-top:0}
+@ .ak-r button{border:0;margin:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}@ .ak-c{flex:none;display:grid;place-items:center start;width:38px;min-height:56px;padding:0}@ .ak-c i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:transparent;box-shadow:inset 0 0 0 1.8px var(--yt-chk,var(--ink-3))}@ .ak-c .i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@ .ak-r.late .ak-c i{box-shadow:inset 0 0 0 1.8px var(--bad)}@ .ak-r.done .ak-c i{background:var(--yt-fill,var(--accent));color:var(--yt-on,#fff);box-shadow:none}
+@ .ak-x{flex:1;min-width:0;min-height:56px;padding:9px 0}@ .ak-x b{display:block;font-size:15px;line-height:20px;font-weight:600;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}@ .ak-x small{display:block;font-size:13px;line-height:18px;color:var(--ink-3)}@ .ak-s{font-weight:700;color:var(--accent)}@ .ak-r.done .ak-x b{color:var(--ink-3);font-weight:500;text-decoration:line-through}
+@ .ak-r time{flex:none;padding-left:10px;font-size:14px;line-height:18px;color:var(--ink-2)}@ .ak-r.late time{color:var(--bad)}@ .ak-r button:focus-visible,@ #dayNew:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+@ .cal-sum{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--yt-line,var(--track));border-radius:0;background:none;box-shadow:none;font-size:13px;line-height:18px;color:var(--ink-3)}@ .cal-sum>*{padding:0;margin:0;background:none;box-shadow:none;border:0;font-size:13px;line-height:18px}@ .cal-sum b{font-weight:600;color:var(--bad)}
+@ .ak-h{display:flex;align-items:baseline;gap:8px;min-height:44px}@ .ak-h h2{font-size:16px;line-height:44px;font-weight:600;letter-spacing:0;margin:0}@ .ak-h small{font-size:13px;color:var(--accent);font-weight:600}@ .ak-h button{margin-left:auto;min-height:44px;padding:0 0 0 12px;border:0;background:none;box-shadow:none;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+@ .calwrap{gap:14px}@ .calwrap>.card{margin:0}@ .calwrap .daypanel{gap:0;padding:4px 16px 8px;align-self:start}@ #dayAdd{margin:0 0 8px}@ #dayList .empty{border:0;background:none;box-shadow:none}
+@ .calwrap .card-head{display:flex;align-items:center;gap:4px;margin:0 0 4px}@ .calwrap .cal-nav{display:contents}@ #calTitle{order:-1;flex:1;text-align:left;font-size:18px;line-height:24px;font-weight:600;letter-spacing:0;margin:0}@ #calToday{order:0;min-height:44px;border-radius:22px;padding:0 14px}@ :is(#calPrev,#calNext){order:1;width:44px;height:44px;min-height:44px;border-radius:50%;background:none;box-shadow:none;border:0}
+@media (max-width:900px){@ .cal{gap:0}@ .cal-week{gap:0;margin:0 0 2px}@ .cal-week span{font-size:13px;font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0}
+@ .cal-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-height:54px;height:54px;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;outline-offset:-2px;aspect-ratio:auto}@ .cal-day.out{opacity:.45}@ .cal-day .dn{display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;font-size:16px;line-height:20px;font-weight:500;color:var(--ink)}
+@ .cal-day.today .dn{color:var(--accent);font-weight:700}@ .cal-day.sel .dn{background:var(--yt-fill,var(--accent));color:var(--yt-on,#fff);font-weight:700}@ .cal-n{font-size:13px;line-height:15px;color:var(--ink-3)}@ .cal-day.sel .cal-n{color:var(--accent)}@ .cal-chip,@ .cal-more{display:none}@ .calwrap>.card:first-child{padding:10px 16px 14px}}
+@media (min-width:901px){@ .cal-n{display:none}@ .ak{columns:2;column-gap:40px}}`.replace(/@(?!media)/g, Y).replace(/\{([^{}]*)\}/g, (m, b) => '{' + b.split(';').map(x => x.trim() ? x + '!important' : x).join(';') + '}'); document.head.appendChild(e); }
   function setCalMode(m) {
     ui.calMode = m; lsSet('ritim.calMode', m);
     $$('#calMode button').forEach(b => { const on = b.dataset.cm === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
@@ -4383,10 +4399,9 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   $('#flowPrev').addEventListener('click', () => shiftFlow(-1));
   $('#flowNext').addEventListener('click', () => shiftFlow(1));
   $('#flowToday').addEventListener('click', () => { ui.flowFrom = today(); renderFlow(); });
-  $('#flowDays').addEventListener('click', e => {
-    const sz = e.target.closest('[data-fsnz]'); if (sz) { e.stopPropagation(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (_) {} openSnooze(sz.dataset.fsnz); return; }
+  for (const id of ['#flowDays', '#dayList']) $(id).addEventListener('click', e => {
     const b = e.target.closest('[data-ftoggle]'); if (!b) return;
-    e.stopPropagation(); const r = b.closest('.tl-row'); r.classList.toggle('done');   // basışta anında geri bildirim
+    e.stopPropagation(); const r = b.closest('.ak-r'); r.classList.toggle('done');   // basışta anında geri bildirim
     setTimeout(() => toggleDone(b.dataset.ftoggle), 160);
   });
 
@@ -4970,7 +4985,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   function focusNew() {
     if (ui.route === 'alisveris') return $('#shopIn').focus();
     if (ui.route === 'notlar') return newNote();
-    if (ui.route === 'takvim') return $('#dayAddIn').focus();
+    if (ui.route === 'takvim' && ui.calMode === 'month') { $('#dayAdd').hidden = false; return $('#dayAddIn').focus(); }
     go('gorevler');
     /* Telefonda + tam görev formunu açar (kişi, telefon, e-posta, adres, dosya, tarih, hatırlatma…) */
     if (matchMedia('(max-width: 860px)').matches) return newTaskDrawer();
@@ -6302,13 +6317,14 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     const fl = (t.files || []).length || (uploading.get(t.id) || []).length || DK.op.has('file'), sb = t.subs.length || DK.op.has('sub');
     $('#dkFile').hidden = !fl; if (!fl) add.push(['file', 'Dosya']); $('#dkSub').hidden = !sb; if (!sb) add.push(['sub', 'Alt görev']); $('#dTpl').hidden = !!t.subs.length; $('#dSubsLbl').hidden = !t.subs.length;
     setH($('#dkAdd'), add.map(([k, n]) => `<button type="button" data-dk="${k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${n}</button>`).join('')); $('#dkAdd').hidden = !add.length;
-    $('#dDone').textContent = t.done ? 'Tamamlandı' : 'Tamamla'; $('#dDone').hidden = $('#dkMore').hidden = !!t.draft; $('#dkNoDue').hidden = !t.due; dkFit();
+    $('#dDone').textContent = t.done ? 'Tamamlandı' : 'Tamamla'; $('#dDone').hidden = $('#dkMore').hidden = !!t.draft; $('#dkNoDue').hidden = !t.due; $('#dkSnz').hidden = t.done; dkFit();
   }
   function dkOpen() { $('.d-body', drawer).scrollTop = 0; dkMenu(false); requestAnimationFrame(() => { dtFit(); dkFit(); }); }
   const dkMenu = on => { $('#dkMenu').hidden = !on; $('#dkMore').setAttribute('aria-expanded', String(on)); if (!on) disarm(); };
   $('#dkMore').addEventListener('click', e => { e.stopPropagation(); const on = $('#dkMenu').hidden; dkMenu(on); if (on && matchMedia('(hover:hover)').matches) { const f = $('#dkMenu button:not([hidden])'); f && f.focus(); } });
   drawer.addEventListener('click', e => { if ($('#dkMenu').hidden) return; const b = e.target.closest('#dkMenu button'); if (b && b.id === 'dDelete') return; dkMenu(false); });
   drawer.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dkMenu').hidden) { e.stopPropagation(); e.preventDefault(); dkMenu(false); $('#dkMore').focus(); } });
+  $('#dkSnz').addEventListener('click', () => { const t = cur(); if (t) { closeDrawer(); openSnooze(t.id); } });
   $('#dkNoDue').addEventListener('click', () => edit(t => { t.due = null; t.reminded = null; delete t.order; }));
   $('#dkRemX').addEventListener('click', e => { e.preventDefault(); edit(t => { t.remind = null; t.reminded = null; }); });
   ['#dDue', '#dRemind'].forEach(q => $(q).addEventListener('click', e => { try { e.target.showPicker && e.target.showPicker(); } catch (_) {} })); /* bilgisayarda çipe basınca takvim açılır */
