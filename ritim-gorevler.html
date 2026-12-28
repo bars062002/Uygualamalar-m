@@ -1229,14 +1229,6 @@ html.sunum a[href^="tel:"],html.sunum a[href^="mailto:"],html.sunum #dAddrLink,h
 .vt-sf{flex:none; width:120px}
 .vt-sf input{width:100%; height:38px; border:0; border-radius:10px; padding:0 10px; font:inherit; font-size:16px; text-transform:none; color:var(--ink); background:transparent; box-shadow:var(--inset-sm); outline:none}
 .vt-sf input:focus-visible{box-shadow:var(--inset-sm), 0 0 0 2px var(--accent)}
-.bk-auto{display:flex; flex-direction:column; gap:10px}
-.bk-h{display:flex; align-items:center; justify-content:space-between; gap:10px}
-.bk-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
-.bk-list li{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:var(--r-sm); box-shadow:var(--inset-sm)}
-.bk-list li span{flex:1; min-width:0; display:flex; flex-direction:column}
-.bk-list li b{font-size:.86rem; font-weight:600}
-.bk-list li small{font-size:.74rem; color:var(--ink-3)}
-.bk-list li.bk-none{font-size:.8rem; color:var(--ink-3)}
 .vt-none{margin:0; padding:18px 8px; text-align:center; color:var(--ink-3); font-size:.86rem}
 .vt-none[hidden]{display:none}
 .lightbox{position:fixed; inset:0; z-index:400; display:grid; place-items:center; padding:24px; background:rgba(10,12,16,.82); cursor:zoom-out}
@@ -2229,7 +2221,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       </div>
       <button class="btn ghost look-btn" data-look style="height:40px; padding:0 8px; justify-content:flex-start; font-size:.85rem; color:var(--ink-2)"><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg><span>Görünüm · <span id="lookName">Otomatik</span></span></button>
       <div class="sync" id="syncState"><i></i><span>Bağlanıyor…</span></div>
-      <button class="btn ghost" data-backup>Yedekle ve taşı</button>
+      <button class="btn ghost" data-backup>Yedekler</button>
     </div>
   </aside>
 
@@ -2251,7 +2243,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
           <h1 class="emboss" id="h-pano">İyi günler</h1>
         </div>
         <div class="vhead-actions">
-          <button class="btn m-only bk-open" data-backup aria-label="Yedekler: yedekle ve taşı"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span>Yedekler</span></button>
+          <button class="btn m-only bk-open" data-backup aria-label="Yedekler"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg><span>Yedekler</span></button>
           <a class="btn icon m-only" href="#notlar" aria-label="Notlar"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a>
           <a class="btn icon m-only" href="#odak" aria-label="Odak zamanlayıcısı"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></a>
           <button class="btn icon m-only" data-look aria-label="Görünüm: tema ve vurgu rengi"><svg class="i" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg></button>
@@ -2611,29 +2603,9 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
 </div>
 
 <div class="modal" id="backupModal" hidden role="dialog" aria-modal="true" aria-labelledby="bkTitle">
-  <div class="card modal-card">
-    <h2 id="bkTitle">Yedekle ve taşı</h2>
-    <p class="hint-txt" style="font-size:.86rem">Görevlerinizi başka bir cihaza ya da sürüme taşımak için burada dışa aktarın, diğer tarafta aynı pencereye yapıştırıp içe aktarın. İçe aktarma mevcut görevleri silmez; aynı görevleri günceller, yenilerini ekler.</p>
-    <textarea class="area" id="bkText" placeholder="Yedek metnini buraya yapıştırın" spellcheck="false" style="font-size:.78rem; min-height:140px"></textarea>
-    <div class="modal-foot">
-      <button type="button" class="btn sm" id="bkExport">Dışa aktar ve kopyala</button>
-      <button type="button" class="btn sm primary live" id="bkImport">İçe aktar</button>
-    </div>
-    <div class="qk-box bk-auto" id="bkAuto" hidden>
-      <div class="bk-h"><span class="lbl">Otomatik yedekler</span><button type="button" class="btn sm" id="bkNow">Şimdi yedekle</button></div>
-      <p class="hint-txt" style="font-size:.8rem; margin:0">Her pazar 03:00'te görev ve notların otomatik yedeklenir; son 4 yedek saklanır. İndirdiğiniz dosyanın içeriğini yukarıdaki kutuya yapıştırıp içe aktarabilirsiniz.</p>
-      <ul class="bk-list" id="bkList"></ul>
-    </div>
-    <div class="qk-box" id="qkBox" hidden>
-      <span class="lbl">iPhone kestirmesi · Eylem Düğmesi</span>
-      <p class="hint-txt" style="font-size:.8rem; margin:0">Bu adres <b>size özeldir</b>, kimseyle paylaşma. Kestirmede “URL içeriğini al” eylemi bu adrese <b>POST</b> ile <b>{"text": "…"}</b> gönderir. “not …” ile başlayan metin Notlar’a, diğerleri görev olarak eklenir; başta saha kodu, “yarın 14:30” gibi ifadeler anlaşılır.</p>
-      <div style="display:flex; gap:10px; align-items:center"><label class="field" style="flex:1; height:44px"><input id="qkUrl" readonly></label><button type="button" class="btn sm" id="qkCopy">Kopyala</button></div>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="btn sm ghost danger" id="bkLogout" hidden>Bu cihazda çıkış yap</button>
-      <span style="flex:1"></span>
-      <button type="button" class="btn sm ghost" id="bkClose">Kapat</button>
-    </div>
+  <div class="card modal-card yd">
+    <div class="yd-h"><h2 id="bkTitle">Yedekler</h2><button type="button" id="bkClose">Bitti</button></div>
+    <div id="bkBody"></div>
   </div>
 </div>
 
@@ -2982,7 +2954,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   async function flushApi() {
     if (flushing || !pending.size || !lsGet(KEY_PW)) return;
     flushing = true;
-    const sent = new Map(pending);
+    const sent = new Map([...pending].slice(0, 400)); /* r909 · sunucu bir istekte en çok 500 kayıt alır; yedekten dönüşte kalanı sıradaki istekle gider */
     let retry = false;
     try {
       const r = await api('batch', { method: 'POST', body: JSON.stringify([...sent].map(([p, data]) => { const [col, id] = p.split('/'); return { col, id, data }; })) });
@@ -3104,7 +3076,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       $('#loginForm').hidden = true; $('#lgLegacy').hidden = false;
       $('#lgLegacyYes').onclick = async () => {
         $('#lgLegacyYes').disabled = true;
-        try { const n = await uploadLegacy(legacy); toast(`${n} kayıt hesabına aktarıldı`); } catch (err) { toast('Aktarım tamamlanamadı; Yedekle ve taşı ile tekrar deneyebilirsiniz'); }
+        try { const n = await uploadLegacy(legacy); toast(`${n} kayıt hesabına aktarıldı`); } catch (err) { toast('Aktarım tamamlanamadı; Yedekler’den tekrar deneyebilirsiniz'); }
         $('#lgLegacyYes').disabled = false; [KEY, KEY_REV].forEach(k => lsSet(k, null)); await finish();
       };
       $('#lgLegacyNo').onclick = async () => { [KEY, KEY_REV, KEY_PENDING].forEach(k => lsSet(k, null)); pending.clear(); S.tasks = []; S.notes = []; S.shop = []; await finish(); };
@@ -4899,7 +4871,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
       };
       run(); return;
     }
-    if (d.type === 'sa-open-backup') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); location.hash = '#pano'; setTimeout(() => { openBackup(); setTimeout(() => { const b = $('#bkAuto'); if (b && !b.hidden) b.scrollIntoView({ block: 'center', behavior: motionOK() ? 'smooth' : 'auto' }); }, 260); }, 120); }; f(); return; }
+    if (d.type === 'sa-open-backup') { const f = () => { if (!STORE.ready) return setTimeout(f, 300); location.hash = '#pano'; setTimeout(openBackup, 120); }; f(); return; }
     /* Site Asistan genel arama: görev, not ve Dosyalarım'da eşleşenler */
     if (d.type === 'sa-find' && typeof d.q === 'string' && d.rid) {
       const reply = () => {
@@ -5084,95 +5056,94 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     });
   }
 
-  // ---------- Backup: move data between devices or versions ----------
+  // ---------- Yedekler ----------
+  /* r909 · Barış, üç örnekten 1 "Önce durum": yedek alınmış mı ilk satırda; yedeğe dokununca neyin değişeceği yazar, İndir | Geri yükle.
+     Otomatik yedek { docs: [{ col, id, data }] }, elle dışa aktarılan { tasks, lists… } biçimindedir; ikisi de okunur (eskiden otomatik yedek geri yüklenemiyordu).
+     Geri yükleme yedekteki kaydı yazar, sonradan eklenenleri silmez; Geri al bütün kayıtları eski hâline getirir */
+  const YD = { L: null, op: '', d: {}, busy: 0 };
+  const ydOk = () => STORE.mode === 'api' && !!lsGet(KEY_PW);
+  const ydGun = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }), ydSaat = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  const YD_COL = { tasks: { get: id => S.tasks.find(x => x.id === id), norm: normTask }, notes: { get: id => S.notes.find(x => x.id === id), norm: x => normNote(x) }, shop: { get: id => S.shop.find(x => x.id === id), norm: x => normShop(x) }, lists: { get: id => S.lists.find(x => x.id === id), norm: x => ({ ...x }) }, focus: { get: id => S.focus[id], norm: x => x }, shophist: { get: id => S.shophist[id], norm: x => x } };
+  /* iki biçimi de kayıt listesine çevirir; tanınmayan bölümler (ortak tablolar vb.) atlanır */
+  function ydDocs(d) {
+    if (!d || d.app !== 'ritim') return null; let L = [];
+    if (Array.isArray(d.docs)) L = d.docs;
+    else if (Array.isArray(d.tasks)) { ['tasks', 'notes', 'shop', 'lists'].forEach(c => (d[c] || []).forEach(x => x && L.push({ col: c, id: x.id, data: x }))); ['focus', 'shophist'].forEach(c => Object.entries(d[c] || {}).forEach(([k, v]) => L.push({ col: c, id: k, data: v }))); }
+    else return null;
+    return L.filter(x => x && Object.hasOwn(YD_COL, x.col) && x.id && x.data && typeof x.data === 'object' && (x.col !== 'tasks' || x.data.title) && (x.col !== 'lists' && x.col !== 'shop' || x.data.name))
+      .map(x => ({ col: x.col, id: String(x.id), data: x.col === 'focus' || x.col === 'shophist' ? x.data : YD_COL[x.col].norm({ ...x.data, id: x.id }) }));
+  }
+  const ydKey = o => { const f = v => Array.isArray(v) ? v.map(f) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).filter(k => k !== 'touched' && v[k] != null && v[k] !== '' && v[k] !== false && !(Array.isArray(v[k]) && !v[k].length)).sort().map(k => [k, f(v[k])])) : v; return JSON.stringify(f(o)); };
+  const ydFark = L => L.map(x => { const c = YD_COL[x.col].get(x.id); return !c ? { ...x, k: 'yeni' } : ydKey(c) !== ydKey(x.data) ? { ...x, k: 'fark' } : null; }).filter(Boolean);
+  function ydPut(col, id, v) {
+    if (col === 'focus' || col === 'shophist') { if (v) S[col][id] = v; else delete S[col][id]; }
+    else { const i = S[col].findIndex(x => x.id === id); if (!v) { if (i >= 0) S[col].splice(i, 1); } else if (i >= 0) S[col][i] = v; else S[col].push(v); }
+    write(col, id, v || null);
+  }
+  function ydLoad(L) {
+    const F = ydFark(L); if (!F.length) return toast('Kayıtlarınız bu yedekle aynı, değişen bir şey yok');
+    const eski = F.map(x => { const c = YD_COL[x.col].get(x.id); return { col: x.col, id: x.id, v: c ? clone(c) : null }; });
+    materializeLists(); F.forEach(x => { if (x.col === 'tasks') x.data.touched = Date.now(); ydPut(x.col, x.id, x.data); });
+    closeBackup(); render(); toast(`${F.length} kayıt yedekten geri geldi`, () => { eski.forEach(x => ydPut(x.col, x.id, x.v)); render(); });
+  }
+  const ydOku = t => { let d = null; try { d = JSON.parse(t); } catch (e) {} const L = ydDocs(d); if (!L || !L.length) { toast('Bu dosya bir Ajandam yedeği değil'); return null; } return L; };
+  const ydNe = L => { const F = ydFark(L), y = F.filter(x => x.k === 'yeni').length, f = F.length - y; return !F.length ? 'Kayıtlarınız bu yedekle aynı.' : [y && `${y} silinmiş kayıt geri gelir`, f && `${f} kayıt o günkü hâline döner`].filter(Boolean).join(', ') + '. Sonradan ekledikleriniz silinmez.'; };
+  const ydInd = (blob, ad) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); };
+  const ydHep = () => JSON.stringify({ app: 'ritim', v: 1, exportedAt: new Date().toISOString(), lists: lists(), tasks: S.tasks, focus: S.focus, shop: S.shop, shophist: S.shophist, notes: S.notes });
+  function ydCiz() {
+    const ok = ydOk(), L = YD.L, son = L && L[0], ac = k => YD.op === k, C = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+    const row = (k, t, r) => `<button type="button" class="yd-r" data-yd="${k}" aria-expanded="${ac(k)}"><span>${t}</span>${r ? `<em>${r}</em>` : ''}${C}</button>`, two = (a, b) => `<div class="yd-2">${a}${b}</div>`, dg = (k, t, p) => `<button type="button" data-ydo="${k}"${p ? ' class="p"' : ''}>${t}</button>`;
+    const gun = at => { const d = new Date(at), g = ydGun.format(d); return (d.toDateString() === new Date().toDateString() ? 'Bugün' : g) + ' ' + ydSaat.format(d); };
+    const h = !ok ? ['Otomatik yedek kapalı', 'Hesabınızla giriş yapınca her pazar kendiliğinden yedeklenir'] : L === null ? ['Yedekler yükleniyor', ''] : L === false ? ['Yedekler alınamadı', 'Bağlantınızı kontrol edip yeniden deneyin'] : son ? [Date.now() - son.at > 9 * 864e5 ? 'Son yedek eski kaldı' : 'Görevleriniz yedekli', `Son yedek ${gun(son.at)}, ${son.n} kayıt`] : ['Henüz yedek yok', 'İlki pazar gecesi alınır, isterseniz şimdi alın'];
+    $('#bkBody').innerHTML = `<div class="yd-s"><b>${h[0]}</b>${h[1] ? `<small>${h[1]}</small>` : ''}</div>
+      ${ok && L && L.length ? `<div class="yd-k">${L.map(b => { const k = 'b' + b.at, L2 = YD.d[b.at]; return row(k, ydGun.format(new Date(b.at)), b.n + ' kayıt') + (ac(k) ? `<div class="yd-x"><p>${L2 === false ? 'Yedek alınamadı. Bağlantınızı kontrol edin.' : L2 ? ydNe(L2) : 'Bugünle karşılaştırılıyor…'}</p>${two(dg('i' + b.at, 'İndir'), dg('g' + b.at, 'Geri yükle', 1))}</div>` : ''); }).join('')}</div>` : ''}
+      <div class="yd-k">${row('tasi', 'Başka cihaza taşı')}${ac('tasi') ? `<div class="yd-x"><p>Aynı hesapla giriş yapınca görevler kendiliğinden gelir. Başka bir hesap için dosyayı indirip orada geri yükleyin.</p>${two(dg('kop', 'Kopyala'), dg('dos', 'Dosyayı indir', 1))}</div>` : ''}
+      ${row('yuk', 'Dosyadan geri yükle')}${ac('yuk') ? `<div class="yd-x">${YD.f ? `<p>${ydNe(YD.f)}</p>${two(dg('fx', 'Vazgeç'), dg('fg', 'Geri yükle', 1))}` : YD.y ? `<textarea id="ydT" aria-label="Yedek metni" placeholder="Kopyaladığınız yedeği yapıştırın" spellcheck="false"></textarea>${two(dg('yx', 'Vazgeç'), dg('yo', 'Oku', 1))}` : `<p>İndirdiğiniz yedek dosyasını seçin ya da kopyaladığınız metni yapıştırın.</p>${two(dg('yap', 'Yapıştır'), '<label class="p">Dosya seç<input type="file" id="ydF" accept=".json,application/json"></label>')}`}</div>` : ''}
+      ${!EMBED && YD.q ? row('qk', 'Kestirme adresini kopyala') : ''}${!EMBED && ok ? `<button type="button" class="yd-r red" data-yd="cik"><span>Bu cihazda çıkış yap</span></button>` : ''}</div>
+      ${ok ? `<button type="button" class="yd-g" data-yd="simdi"${YD.busy ? ' disabled' : ''}>${YD.busy ? 'Yedekleniyor…' : L === false ? 'Yeniden dene' : 'Şimdi yedekle'}</button>` : ''}`;
+  }
+  async function loadBackups() { try { const r = await api('backup'); if (!r.ok) throw 0; YD.L = (await r.json()).list || []; } catch (e) { YD.L = false; } if (!$('#backupModal').hidden) ydCiz(); }
   function openBackup() {
-    $('#bkText').value = '';
-    $('#bkLogout').hidden = STORE.mode !== 'api' || !lsGet(KEY_PW);
-    $('#bkLogout').textContent = `Çıkış yap · ${lsGet('ritim.name') || lsGet(KEY_USER) || ''}`;
-    $('#qkBox').hidden = true;
-    if (STORE.mode === 'api' && lsGet(KEY_PW)) api('me').then(r => r.ok ? r.json() : null).then(m => { if (m && m.quickUrl) { $('#qkUrl').value = m.quickUrl; $('#qkBox').hidden = false; } }).catch(() => {});
-    $('#bkAuto').hidden = !(STORE.mode === 'api' && lsGet(KEY_PW));
-    if (!$('#bkAuto').hidden) loadBackups();
-    $('#backupModal').hidden = false;
+    ydCss(); Object.assign(YD, { L: null, op: '', d: {}, f: null, y: 0, busy: 0, q: '' }); $('#backupModal').hidden = false; ydHost(1); ydCiz();
+    if (ydOk()) { loadBackups(); if (!EMBED) api('me').then(r => r.ok ? r.json() : null).then(m => { if (m && m.quickUrl) { YD.q = m.quickUrl; ydCiz(); } }).catch(() => {}); }
   }
-  const fmtBk = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'short', hour: '2-digit', minute: '2-digit' });
-  async function loadBackups() {
-    const ul = $('#bkList'); ul.innerHTML = '<li class="bk-none">Yükleniyor…</li>';
-    try { const r = await api('backup'); const j = await r.json(); const L = j.list || [];
-      ul.innerHTML = L.length ? L.map(b => `<li><span><b>${fmtBk.format(new Date(b.at))}</b><small>${b.n} kayıt · ${fmtSize(b.size)}</small></span><button type="button" class="btn sm" data-bkat="${b.at}">İndir</button></li>`).join('')
-        : '<li class="bk-none">Henüz otomatik yedek yok. İlki pazar gecesi alınır; “Şimdi yedekle” ile hemen alabilirsiniz.</li>';
-    } catch (e) { ul.innerHTML = '<li class="bk-none">Yedekler alınamadı — bağlantınızı kontrol edin.</li>'; }
-  }
-  $('#bkNow').addEventListener('click', async e => {
-    const b = e.currentTarget; b.disabled = true; b.textContent = 'Yedekleniyor…';
-    try { const r = await fetch('/api/backup', { method: 'POST', headers: { authorization: 'Bearer ' + (lsGet(KEY_PW) || '') } }); const j = await r.json().catch(() => ({}));
-      toast(r.ok ? `Yedek alındı · ${j.n} kayıt` : (j.error || 'Yedek alınamadı')); } catch (err) { toast('Yedek alınamadı — bağlantınızı kontrol edin'); }
-    b.disabled = false; b.textContent = 'Şimdi yedekle'; loadBackups();
-  });
-  $('#bkList').addEventListener('click', async e => {
-    const b = e.target.closest('[data-bkat]'); if (!b) return;
-    try { const r = await fetch('/api/backup?at=' + b.dataset.bkat, { headers: { authorization: 'Bearer ' + (lsGet(KEY_PW) || '') } }); if (!r.ok) throw new Error('x');
-      const blob = await r.blob(), u = URL.createObjectURL(blob), a = document.createElement('a'), d = new Date(+b.dataset.bkat);
-      a.href = u; a.download = `ritim-yedek-${ymd(d)}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
-    } catch (err) { toast('Yedek indirilemedi'); }
-  });
-  const closeBackup = () => { $('#backupModal').hidden = true; };
+  const closeBackup = () => { $('#backupModal').hidden = true; ydHost(0); };
+  function ydHost(on) { if (IN_HOST) try { parent.postMessage({ type: 'rt-pnl', on: !!on }, hostOrigin); } catch (e) {} }
   $('#bkClose').addEventListener('click', closeBackup);
-  $('#backupModal').addEventListener('click', e => { if (e.target.id === 'backupModal') closeBackup(); });
-  $('#bkExport').addEventListener('click', () => {
-    const text = JSON.stringify({ app: 'ritim', v: 1, exportedAt: new Date().toISOString(), lists: lists(), tasks: S.tasks, focus: S.focus, shop: S.shop, shophist: S.shophist, notes: S.notes });
-    const ta = $('#bkText'); ta.value = text;
-    const done = () => toast(`${S.tasks.length} görev dışa aktarıldı ve kopyalandı`);
-    const fallback = () => { ta.focus(); ta.select(); toast('Metin seçildi; kopyalayıp diğer cihaza yapıştırın'); };
-    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  $('#backupModal').addEventListener('click', async e => {
+    if (e.target.id === 'backupModal') return closeBackup();
+    const r = e.target.closest('[data-yd]'), o = e.target.closest('[data-ydo]');
+    if (r) { const k = r.dataset.yd;
+      if (k === 'qk') { try { await navigator.clipboard.writeText(YD.q); toast('Kestirme adresi kopyalandı'); } catch (x) { toast('Kopyalanamadı'); } return; }
+      if (k === 'cik') { try { await api('me', { method: 'POST', body: '{}' }); } catch (x) {} [KEY_PW, KEY_PENDING, KEY_REV, KEY, KEY_USER, 'ritim.name'].forEach(q => lsSet(q, null)); return location.reload(); }
+      if (k === 'simdi') { if (YD.L === false) { YD.L = null; ydCiz(); return loadBackups(); } YD.busy = 1; ydCiz(); let m = 'Yedek alınamadı, bağlantınızı kontrol edin';
+        try { const q = await api('backup', { method: 'POST' }), j = await q.json().catch(() => ({})); if (q.ok) m = `Yedek alındı, ${j.n} kayıt`; else if (q.status === 413) m = 'Yedek alınamadı, kayıtlar çok büyük'; } catch (x) {} YD.busy = 0; toast(m); return loadBackups(); }
+      YD.op = YD.op === k ? '' : k; YD.f = null; YD.y = 0; ydCiz(); const n = $(`#bkBody [data-yd="${k}"]`); if (n) n.focus({ preventScroll: true });
+      if (k[0] === 'b' && YD.op && !YD.d[k.slice(1)]) { const at = k.slice(1); try { const q = await api('backup?at=' + at); if (!q.ok) throw 0; YD.d[at] = ydDocs(await q.json()) || false; } catch (x) { YD.d[at] = false; } if (!$('#backupModal').hidden) ydCiz(); }
+      return; }
+    if (!o) return; const k = o.dataset.ydo;
+    if (k === 'kop') { try { await navigator.clipboard.writeText(ydHep()); toast('Yedek kopyalandı'); } catch (x) { toast('Kopyalanamadı, Dosyayı indir’i deneyin'); } }
+    else if (k === 'dos') ydInd(new Blob([ydHep()], { type: 'application/json' }), `ajandam-yedek-${ymd(new Date())}.json`);
+    else if (k === 'yap') { let t = ''; try { t = await navigator.clipboard.readText(); } catch (x) {} const L = t.trim()[0] === '{' ? ydDocs((() => { try { return JSON.parse(t); } catch (x) { return null; } })()) : null; if (L && L.length) YD.f = L; else YD.y = 1; ydCiz(); const ta = $('#ydT'); if (ta) ta.focus(); }
+    else if (k === 'yo') { const L = ydOku($('#ydT').value); if (L) { YD.f = L; YD.y = 0; ydCiz(); } }
+    else if (k === 'yx' || k === 'fx') { YD.y = 0; YD.f = null; ydCiz(); }
+    else if (k === 'fg') ydLoad(YD.f);
+    else if (k[0] === 'g') { const L = YD.d[k.slice(1)]; if (L) ydLoad(L); }
+    else if (k[0] === 'i') { try { const q = await api('backup?at=' + k.slice(1)); if (!q.ok) throw 0; ydInd(await q.blob(), `ajandam-yedek-${ymd(new Date(+k.slice(1)))}.json`); } catch (x) { toast('Yedek indirilemedi'); } }
   });
-  $('#bkImport').addEventListener('click', () => {
-    let d;
-    try { d = JSON.parse($('#bkText').value); } catch (e) { return toast('Yedek metni okunamadı. Tamamını yapıştırdığınızdan emin olun.'); }
-    if (!d || d.app !== 'ritim' || !Array.isArray(d.tasks)) return toast('Bu metin bir Ritim yedeği değil.');
-    materializeLists();
-    (d.lists || []).forEach(l => {
-      if (!l || !l.id || !l.name) return;
-      const cur = S.lists.find(x => x.id === l.id);
-      if (cur) Object.assign(cur, l); else S.lists.push({ ...l });
-      putList(cur || l);
-    });
-    let n = 0;
-    d.tasks.forEach(t => {
-      if (!t || !t.id || !t.title) return;
-      const task = normTask(t);
-      if (!lists().some(l => l.id === task.cat)) task.cat = lists()[0].id;
-      const i = S.tasks.findIndex(x => x.id === task.id);
-      if (i >= 0) S.tasks[i] = task; else S.tasks.push(task);
-      putTask(task); n++;
-    });
-    Object.entries(d.focus || {}).forEach(([day, v]) => {
-      const have = S.focus[day]?.sessions || [], seen = new Set(have.map(x => x.at));
-      const merged = have.concat((v.sessions || []).filter(x => x && !seen.has(x.at)));
-      if (merged.length !== have.length) { S.focus[day] = { sessions: merged }; putFocus(day); }
-    });
-    (d.shop || []).forEach(i => {
-      if (!i || !i.id || !i.name) return;
-      const item = normShop(i), k = S.shop.findIndex(x => x.id === item.id);
-      if (k >= 0) S.shop[k] = item; else S.shop.push(item);
-      putShop(item);
-    });
-    Object.entries(d.shophist || {}).forEach(([key, h]) => {
-      if (!h || !h.name) return;
-      const cur = S.shophist[key];
-      S.shophist[key] = cur ? { ...h, count: Math.max(cur.count || 0, h.count || 0) } : h;
-      putHist(key);
-    });
-    (d.notes || []).forEach(x => { if (!x || !x.id) return; const nt = normNote(x), k = S.notes.findIndex(y => y.id === nt.id); if (k >= 0) S.notes[k] = nt; else S.notes.push(nt); putNote(nt); });
-    closeBackup(); render();
-    toast(`${n} görev içe aktarıldı`);
-  });
-  $('#qkCopy').addEventListener('click', () => { const u = $('#qkUrl').value; try { navigator.clipboard.writeText(u).then(() => toast('Kestirme adresi kopyalandı'), () => { $('#qkUrl').select(); }); } catch (e) { $('#qkUrl').select(); } });
-  $('#bkLogout').addEventListener('click', async () => {
-    try { await api('me', { method: 'POST', body: '{}' }); } catch (e) {}
-    [KEY_PW, KEY_PENDING, KEY_REV, KEY, KEY_USER, 'ritim.name'].forEach(k => lsSet(k, null));
-    location.reload();
-  });
+  $('#backupModal').addEventListener('change', async e => { if (e.target.id !== 'ydF' || !e.target.files[0]) return; let t = ''; try { t = await e.target.files[0].text(); } catch (x) {} const L = ydOku(t); if (L) { YD.f = L; ydCiz(); } });
+  function ydCss() { if ($('#ydCss')) return; const el = document.createElement('style'); el.id = 'ydCss'; el.textContent = String.raw`
+@{--ydc:var(--yt-card,color-mix(in srgb,var(--ink) 6%,var(--surface)));--ydl:color-mix(in srgb,var(--ink) 12%,transparent);--ydt:var(--yt-tx,var(--accent))}
+@ .yd{gap:12px;width:min(480px,100%);padding:16px;border-radius:30px;background:var(--bg)}@ .yd-h{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 4px}@ .yd-h h2{margin:0;font-size:19px;line-height:25px;font-weight:600;letter-spacing:0;color:var(--ink)}
+@ .yd-h button{min-width:44px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:600;color:var(--ydt);cursor:pointer}@ #bkBody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@ .yd-s{display:grid;gap:4px;padding:18px 16px;border-radius:26px;background:linear-gradient(160deg,var(--ink1,#1B2026),var(--ink2,#121519));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}@ .yd-s b{font-size:20px;line-height:26px;font-weight:600;color:#FFFFFF}@ .yd-s small{font-size:15px;line-height:21px;color:#C6C8CE}
+@ .yd-k{padding:2px 16px;border-radius:26px;background:var(--ydc);box-shadow:var(--yt-sh,none)}@ .yd-r{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;margin:0;padding:0;border:0;border-top:1px solid var(--ydl);border-radius:0;background:none;box-shadow:none;font:inherit;font-size:16px;font-weight:500;text-align:left;color:var(--ink);-webkit-text-fill-color:currentColor;cursor:pointer}@ .yd-k > .yd-r:first-child{border-top:0}
+@ .yd-r span{flex:1;min-width:0}@ .yd-r em{flex:none;font-size:15px;font-style:normal;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}@ .yd-r svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}@ .yd-r[aria-expanded="true"] svg{transform:rotate(90deg)}@ .yd-r.red{color:var(--bad)}
+@ .yd-x{display:grid;gap:12px;padding:0 0 14px}@ .yd-x p{margin:0;font-size:15px;line-height:21px;color:var(--ink-2)}@ .yd-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@ .yd-2 > *,@ .yd-g{display:grid;place-items:center;box-sizing:border-box;min-height:46px;margin:0;padding:0 10px;border:0;border-radius:23px;background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);-webkit-text-fill-color:currentColor;cursor:pointer}@ .yd-2 > .p,@ .yd-g{background:var(--yt-fill,var(--accent));color:var(--yt-on,#fff)}@ .yd-g{width:100%;min-height:50px;border-radius:25px}@ .yd-g:disabled{opacity:.55}
+@ .yd-2 input{position:absolute;width:1px;height:1px;opacity:0}@ .yd-x textarea{box-sizing:border-box;width:100%;min-height:88px;padding:12px 14px;border:0;border-radius:18px;background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:none;font:inherit;font-size:16px;color:var(--ink);resize:none}
+@ :is(button,label,textarea):focus-visible,@ label:focus-within{outline:2px solid var(--ydt);outline-offset:2px}
+@media (max-width:599px){@{place-items:end center;padding-left:8px;padding-right:8px;padding-bottom:calc(var(--sa-bottom,0px) + 10px)}@ > .modal-card{margin:auto 0 0}}@media (prefers-reduced-motion:reduce){@ .yd-r svg{transition:none}}`.replace(/@(?=[ {])(?!media)/g, 'html:not(' + '#y'.repeat(250) + ') #backupModal').replace(/([^;{}]+):([^;{}]+)(?=[;}])/g, (m, a, b) => /!important/.test(m) || /^\s*[@#.]/.test(a) ? m : a + ':' + b + '!important'); document.head.appendChild(el); }
 
 
   // ---------- Büyüyerek açılan pencereler ----------
