@@ -4169,7 +4169,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     let h = `<div class="gn-g"><div class="gn-h"><b>${dl}, ${open.length ? open.length + ' iş' : fin.length ? fin.length + ' iş bitti' : 'iş yok'}</b>${td ? '' : `<button type="button" data-gnd="${T}">Bugüne dön</button>`}</div>${open.map(row).join('')}`;
     if (!open.length && !fin.length) h += `<p class="gn-em">${STORE.ready ? '+ ile bu güne görev ekleyebilirsiniz.' : 'Yükleniyor…'}</p>`;
     if (fin.length) h += open.length ? `<button type="button" class="gn-fin" data-gnfin aria-expanded="${!!GN.done}">${fin.length} iş bitti${ico('chev')}</button>${GN.done ? fin.map(row).join('') : ''}` : fin.map(row).join('');
-    h += '</div>'; if (late.length) h += `<div class="gn-g"><div class="gn-h"><b>Geciken</b><small>${late.length} iş</small></div>${late.slice(0, N).map(row).join('')}${late.length > N ? `<button type="button" class="gn-more" data-gnall>${late.length - N} iş daha</button>` : ''}</div>`;
+    h += '</div>'; if (late.length) h += `<div class="gn-g"><div class="gn-h"><b>Gecikmiş</b><small>${late.length} iş</small></div>${late.slice(0, N).map(row).join('')}${late.length > N ? `<button type="button" class="gn-more" data-gnall>${late.length - N} iş daha</button>` : ''}</div>`;
     setH($('#gnL'), h);
   }
   /* bir saate al: boş saatlerden seçilir ya da saat yazılır; görevde saat, Kira işinde aynı güne saha kodlu görev (kabuktaki Ertele yolu) */
@@ -5319,10 +5319,10 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
   }
   /* r905 · Barış, üç örnekten 1 "Tek kart, düz satır": Görevler ve Alışveriş ile aynı düzen; arama simge, yeni not alttaki + ile, saha kodu başlıkta renkli */
   function nkList(list) {
-    const side = $('.notes-side'); let H = $('#nkH'); if (!H) { H = document.createElement('div'); H.id = 'nkH'; H.innerHTML = '<h2>Notlar</h2><button type="button" data-nkq aria-label="Notlarda ara"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>'; side.prepend(H);
+    const side = $('.notes-side'); let H = $('#nkH'); if (!H) { H = document.createElement('div'); H.id = 'nkH'; H.innerHTML = '<h2>Son notlar</h2><button type="button" data-nkq aria-label="Notlarda ara"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>'; side.prepend(H);
       const sb = document.createElement('p'); sb.id = 'nkSub'; $('#h-notlar').after(sb);
       H.querySelector('[data-nkq]').addEventListener('click', () => { nui.qo = !(nui.qo || nui.q.trim()); const i = $('#noteQ'); if (!nui.qo) { nui.q = ''; i.value = ''; } renderNotes(); if (nui.qo) i.focus({ preventScroll: true }); }); }
-    const q = nui.q.trim(), qo = !!(nui.qo || q); side.classList.toggle('nk-q', qo); H.querySelector('button').setAttribute('aria-expanded', String(qo)); H.querySelector('h2').textContent = nui.cat || 'Notlar';
+    const q = nui.q.trim(), qo = !!(nui.qo || q); side.classList.toggle('nk-q', qo); H.querySelector('button').setAttribute('aria-expanded', String(qo)); H.querySelector('h2').textContent = nui.cat || 'Son notlar';
     $('#nkSub').textContent = !STORE.ready ? 'Yükleniyor…' : S.notes.length ? S.notes.length + ' not' : '';
     const T = today(), Y = addDays(T, -1), W = addDays(T, -6), when = d => { const k = ymd(d); return k === T ? d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : k === Y ? 'Dün' : k > W ? cap(d.toLocaleDateString('tr-TR', { weekday: 'short' })) : d.toLocaleDateString('tr-TR', d.getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }); };
     $('#noteList').innerHTML = list.length ? list.map(n => { const t = noteTitle(n), body = n.title.trim() ? plain(n.body) : plain(n.body).slice(t.length).trim(); let sn = body; if (q) { const i = lowerTr(body).indexOf(lowerTr(q)); if (i > 30) sn = '…' + body.slice(i - 20); }
