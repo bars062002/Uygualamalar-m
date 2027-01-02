@@ -3976,7 +3976,6 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     const sd = t.subs.filter(s => s.d).length, w = whenTx(t), st = staleDays(t);
     const sub = [t.site ? `<b data-ajs3="${esc(t.site)}">${esc(t.site)}</b>` : '', isInbox(t) ? 'Yeni' : '', esc(catName(t.cat)), t.person ? `<span data-sunum="gizli">${esc(t.person)}</span>` : t.phone ? esc(t.phone) : '', t.subs.length ? `${sd}/${t.subs.length} adım` : '', !isLate(t) && st >= 2 ? `${st} gündür bekliyor` : ''].filter(Boolean).join(' · ');
     return `<li class="task gl-r ${t.done ? 'done' : ''} ${isLate(t) ? 'gl-lt' : ''} ${drag ? '' : 'nodrag'} ${sel && sel.has(t.id) ? 'picked' : ''}" data-id="${t.id}"${sel ? ` aria-selected="${sel.has(t.id)}"` : ''}>
-      <span class="grip" aria-hidden="true" title="Sürükleyerek taşıyın">${ico('grip')}</span>
       <button class="check" data-toggle aria-label="${t.done ? 'Tamamlanmadı olarak işaretle' : 'Tamamlandı olarak işaretle'}">${ico('check')}</button>
       <button class="tbody" data-open="${t.id}" aria-label="${esc([t.site, t.title, w].filter(Boolean).join(', '))}"><span class="ttl">${esc(t.title)}</span><span class="gl-s">${sub}</span></button>
       ${w ? `<time class="num">${w}</time>` : ''}<span class="tactions"><button class="star ${t.star ? 'on' : ''}" data-star aria-label="${t.star ? 'Önemli işaretini kaldır' : 'Önemli olarak işaretle'}" aria-pressed="${t.star}">${ico('star')}</button></span>
@@ -4015,7 +4014,7 @@ html.embed[data-kur][data-bas]:not(#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#y#
     }
     const by = {}; list.forEach(t => (by[groupOf(t)] ||= []).push(t));
     NEWEST_GROUPS.forEach(k => by[k] && by[k].sort(newestFirst));
-    const dragOn = !!window.Sortable && !q && ui.filter === 'all' && !sel && !(EMBED && (gd || innerWidth < 900)); /* r907 · telefonda tutamak yok, gün Ertele ile değişir */
+    const dragOn = !EMBED && !!window.Sortable && !q && ui.filter === 'all' && !sel; /* r957 · Site Asistan içinde tutamaç yok; gün, görevin gün seçicisinden değişir */
     // While dragging is possible, keep "Bugün" and "Yarın" visible as drop targets even when empty.
     const show = GROUPS.filter(([k]) => by[k] || (dragOn && ['today', 'tomorrow'].includes(k)));
     $('#groups').innerHTML = show.map(([k, label]) => {
